@@ -11,6 +11,7 @@
     "embed": "tsx scripts/embed-assets.ts",
     "deploy": "npm run build -w web && tsx scripts/embed-assets.ts && cd apps/api && wrangler deploy",
     "shots": "tsx e2e/shots.ts",
+    "parcours": "playwright test e2e/parcours.spec.ts --trace off",
     "e2e": "playwright test",
     "typecheck:e2e": "tsc -p e2e"
   },

@@ -20,6 +20,7 @@ export type Accounts = {
   tess: Account; // fonctions.spec : échauffement passé
   apercu: Account; // tous-les-cours.spec : compte « aperçu », tous les cours ouverts
   capture: Account; // captures.spec : compte « aperçu », captures des cours d'une pull request
+  parcours: Record<'jamais' | 'moitie' | 'toujours' | 'prof', Account>; // parcours.spec : un compte « aperçu » par profil
 };
 
 export const accounts = (): Accounts => JSON.parse(readFileSync(ACCOUNTS_FILE, 'utf8')) as Accounts;
