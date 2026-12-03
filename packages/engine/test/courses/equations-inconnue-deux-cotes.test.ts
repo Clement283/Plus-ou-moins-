@@ -51,6 +51,8 @@ describe('Cours 5 — Résoudre ax + b = cx + d', () => {
     expect(c.feedbackText?.(sq(mkEx(5, 3, 2, 12)), o('5'))).toContain('Tu as ajouté 3');
     expect(c.feedbackText?.(sq(mkEx(5, -3, 2, 9)), o('2'))).toContain('au lieu de l’ajouter');
     expect(c.feedbackText?.(sq(mkEx(4, 9, 1, -3)), o('4'))).toContain('Le signe de x est faux');
+    // q positif : le message ne parle pas d'un nombre négatif
+    expect(c.feedbackText?.(sq(mkEx(5, -3, 2, 9)), o('-4'))).toContain('Un nombre positif divisé par un nombre positif');
     expect(c.feedbackText?.(sq(mkEx(4, 9, 1, -3)), o('100'))).toContain('on retire x des deux côtés');
     expect(c.feedbackText?.(sq(mkEx(4, 9, 1, -3)), o('−4', true))).toBeNull();
   });
