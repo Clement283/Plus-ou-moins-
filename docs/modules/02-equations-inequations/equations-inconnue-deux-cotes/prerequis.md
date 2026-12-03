@@ -1,6 +1,6 @@
 # Prérequis — Résoudre ax + b = cx + d
 
-*Repris exercice par exercice : leçon, exemple guidé (4x + 9 = x − 3) et exercices de fin (niveau 1 : nombre devant x de 3 à 6, x de 1 à 6, nombre seul de ±1 à ±9, membre de droite positif ; niveaux 2 et 3 : nombres plus grands, x négatif possible).*
+*Repris exercice par exercice : leçon, exemple guidé (5x − 2 = 2x − 14) et exercices de fin (niveau 1 : nombre devant x de 3 à 6, x de 1 à 6, nombre seul de ±1 à ±9, membre de droite positif ; niveaux 2 et 3 : nombres plus grands, x négatif possible).*
 
 - Retirer un nombre des deux côtés avec une ligne pour l'opération — *Équations › Retirer ou ajouter le même nombre des deux côtés*
 - Retirer ou ajouter le nombre seul, puis diviser par le nombre devant x : 3x + 5 = 14 donne 3x = 9, puis x = 3 — *Équations › Résoudre ax + b = c*

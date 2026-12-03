@@ -134,66 +134,66 @@ function feedbackText(qu: Question, o: Outcome): string | null {
   return found ? found.text(qu.ex) : OTHER(qu.ex);
 }
 
-// ——— Leçon (relecture du 2026-12-03) ———
+// ——— Leçon, réécrite le 2026-12-03 avec d'autres cas ———
 const REGLE1 = '**Je retire les x de droite des deux côtés : ils disparaissent à droite.**';
 const REGLE2 = '**Je compte les x qui restent à gauche : je soustrais les nombres devant x. x veut dire 1x.**';
 const REGLE3 = '**Je finis comme avant : je retire le nombre seul, puis je divise par le nombre devant x.**';
 
 const guess = choix(
-  mk(1, 4, 2, 2, 8),
-  'À ton avis, quel nombre cache x ?',
+  mk(1, 5, 1, 2, 10),
+  'À ton avis, quel nombre cache x dans 5x + 1 = 2x + 10 ?',
   options3(
-    ['6', '6 donne 4 × 6 + 2 = 26 à gauche, mais 2 × 6 + 8 = 20 à droite. Les deux côtés doivent être égaux.'],
-    ['3', 'Oui : 4 × 3 + 2 = 14 et 2 × 3 + 8 = 14. Le cours te montre comment le trouver à coup sûr.'],
-    ['8', '8 donne 4 × 8 + 2 = 34 à gauche, mais 2 × 8 + 8 = 24 à droite. Les deux côtés doivent être égaux.'],
+    ['9', '9 donne 5 × 9 + 1 = 46 à gauche, mais 2 × 9 + 10 = 28 à droite. Les deux côtés doivent être égaux.'],
+    ['2', '2 donne 5 × 2 + 1 = 11 à gauche, mais 2 × 2 + 10 = 14 à droite. Les deux côtés doivent être égaux.'],
+    ['3', 'Oui : 5 × 3 + 1 = 16 et 2 × 3 + 10 = 16. Le cours te montre comment le trouver à coup sûr.'],
   ),
-  1,
-  '4x + 2 = 2x + 8',
+  2,
+  '5x + 1 = 2x + 10',
 );
 
 const retirer: EtapeStep[] = [
   step('Il y a des x des deux côtés. Pour résoudre, je veux **tous les x du même côté**.', {
-    scene: linesScene(['', hl('5x'), ' + 3 = ', hl('2x'), ' + 18']),
+    scene: linesScene(['', hl('6x'), ' + 2 = ', hl('2x'), ' + 14']),
   }),
-  step('L’opération contraire de « plus 2x », c’est retirer 2x. On le fait des deux côtés.', {
-    scene: linesScene(['5x + 3 = 2x + 18']),
-    after: linesScene(['5x + 3 = 2x + 18'], ['5x + 3 ', hl('− 2x'), ' = 2x + 18 ', hl('− 2x')]),
-    action: trouOf('Pour faire disparaître 2x à droite, je [ ? ] 2x des deux côtés.', ['ajoute', 'retire'], 1, {
-      0: 'Ajouter 2x ferait 4x à droite, au lieu de le faire disparaître. Il faut retirer 2x.',
+  step('Pour faire disparaître 2x à droite, on fait le contraire de « plus 2x » : on le retire, des deux côtés.', {
+    scene: linesScene(['6x + 2 = 2x + 14']),
+    after: linesScene(['6x + 2 = 2x + 14'], ['6x + 2 ', hl('− 2x'), ' = 2x + 14 ', hl('− 2x')]),
+    action: trouOf('Pour faire disparaître 2x à droite, je [ ? ] 2x des deux côtés.', ['retire', 'ajoute'], 0, {
+      1: 'Ajouter 2x ferait 4x à droite, au lieu de le faire disparaître. Il faut retirer 2x.',
     }),
   }),
-  step(undefined, { scene: linesScene(['5x + 3 = 2x + 18'], ['5x + 3 − 2x = 2x + 18 − 2x'], ['5x + 3 − 2x = 18']), rule: { n: 1, text: REGLE1 } }),
+  step(undefined, { scene: linesScene(['6x + 2 = 2x + 14'], ['6x + 2 − 2x = 2x + 14 − 2x'], ['6x + 2 − 2x = 14']), rule: { n: 1, text: REGLE1 } }),
 ];
 
 const compter: EtapeStep[] = [
-  step('Prenons **6x + 1 = x + 11**. Je retire x des deux côtés : à gauche, il reste 6x − x.', {
-    scene: linesScene(['6x + 1 = x + 11'], ['6x + 1 − x = x + 11 − x'], ['6x + 1 − x = 11']),
+  step('Prenons **7x + 3 = x + 21**. Je retire x des deux côtés : à gauche, il reste 7x − x.', {
+    scene: linesScene(['7x + 3 = x + 21'], ['7x + 3 − x = x + 21 − x'], ['7x + 3 − x = 21']),
   }),
-  step('x veut dire 1x. Je soustrais donc les nombres devant x : 6 − 1.', {
-    scene: linesScene(['6x + 1 − x = 11']),
-    after: linesScene(['6x + 1 − x = 11'], ['', hl('5x'), ' + 1 = 11']),
-    action: trouOf('Dans 6x − x, il reste [ ? ] x.', ['5', '7'], 0, {
-      1: 'On retire x, on ne l’ajoute pas : 6 − 1 = 5, et non 6 + 1.',
+  step('x veut dire 1x. Je soustrais donc les nombres devant x : 7 − 1.', {
+    scene: linesScene(['7x + 3 − x = 21']),
+    after: linesScene(['7x + 3 − x = 21'], ['', hl('6x'), ' + 3 = 21']),
+    action: trouOf('Dans 7x − x, il reste [ ? ] x.', ['8', '6'], 1, {
+      0: 'On retire x, on ne l’ajoute pas : 7 − 1 = 6, et non 7 + 1.',
     }),
   }),
-  step(undefined, { scene: linesScene(['6x + 1 = x + 11'], ['6x + 1 − x = 11'], ['5x + 1 = 11']), rule: { n: 2, text: REGLE2 } }),
+  step(undefined, { scene: linesScene(['7x + 3 = x + 21'], ['7x + 3 − x = 21'], ['6x + 3 = 21']), rule: { n: 2, text: REGLE2 } }),
 ];
 
 const finir: EtapeStep[] = [
-  step('Après avoir mis les x du même côté, on retrouve **une équation du cours précédent** : 2x + 5 = 15.', {
-    scene: linesScene(['4x + 5 = 2x + 15'], ['4x + 5 − 2x = 15'], [hl('2x + 5 = 15')]),
+  step('Après avoir mis les x du même côté, on retrouve **une équation du cours précédent** : 2x + 4 = 14.', {
+    scene: linesScene(['5x + 4 = 3x + 14'], ['5x + 4 − 3x = 14'], [hl('2x + 4 = 14')]),
   }),
   step('Je commence par le nombre seul, comme au cours précédent.', {
-    scene: linesScene(['2x + 5 = 15']),
-    after: linesScene(['2x + 5 = 15'], ['2x + 5 ', hl('− 5'), ' = 15 ', hl('− 5')]),
-    action: trouOf('Je commence par [ ? ].', ['diviser par 2', 'retirer 5'], 1, {
-      0: 'Si on divise d’abord par 2, il faut aussi diviser le 5. On retire d’abord le nombre seul.',
+    scene: linesScene(['2x + 4 = 14']),
+    after: linesScene(['2x + 4 = 14'], ['2x + 4 ', hl('− 4'), ' = 14 ', hl('− 4')]),
+    action: trouOf('Je commence par [ ? ].', ['retirer 4', 'diviser par 2'], 0, {
+      1: 'Si on divise d’abord par 2, il faut aussi diviser le 4. On retire d’abord le nombre seul.',
     }),
   }),
-  step(undefined, { scene: linesScene(['2x + 5 = 15'], ['2x = 10'], ['x = 5']), rule: { n: 3, text: REGLE3 } }),
+  step(undefined, { scene: linesScene(['2x + 4 = 14'], ['2x = 10'], ['x = 5']), rule: { n: 3, text: REGLE3 } }),
 ];
 
-const exGuide = mk(1, 4, 9, 1, -3); // 4x + 9 = x − 3, x = −4 (résultat négatif, non montré par la leçon)
+const exGuide = mk(1, 5, -2, 2, -14); // 5x − 2 = 2x − 14, x = −4 (résultat négatif, non montré par la leçon)
 
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
@@ -205,14 +205,14 @@ const parts: LessonPart[] = [
   texted(
     decouverte(
       choix(
-        mk(1, 4, 3, 2, 11),
+        mk(1, 5, 5, 2, 17),
         'Dans quelle équation commence-t-on par retirer les x de droite ?',
         options3(
-          ['Dans A, 2x + 3 = 11', 'Dans A, il n’y a pas de x à droite : on retire 3 tout de suite.'],
+          ['Dans A, 3x + 5 = 17', 'Dans A, il n’y a pas de x à droite : on retire 5 tout de suite.'],
+          ['Dans B, 5x + 5 = 2x + 17', 'Oui : dans B, il y a 2x à droite, on le retire d’abord.'],
           ['Dans les deux', 'Il faut des x à droite pour avoir à les retirer.'],
-          ['Dans B, 4x + 3 = 2x + 11', 'Oui : dans B, il y a 2x à droite, on le retire d’abord.'],
         ),
-        2,
+        1,
       ),
     ),
     {
@@ -220,34 +220,34 @@ const parts: LessonPart[] = [
       intro: ['Regarde s’il y a des x à droite du signe =.'],
       mention: NOT_COUNTED_UNDERSTAND,
       compare: {
-        a: { label: 'Équation A', latex: '2x + 3 = 11' },
-        b: { label: 'Équation B', latex: '4x + 3 = 2x + 11' },
+        a: { label: 'Équation A', latex: '3x + 5 = 17' },
+        b: { label: 'Équation B', latex: '5x + 5 = 2x + 17' },
         note: '',
         inPlace: true,
-        highlight: { a: toks('2x + 3 = ', hl('11')), b: toks('4x + 3 = ', hl('2x'), ' + 11') },
-        after: ['Dans A, on retire 3 tout de suite.', 'Dans B, on retire d’abord 2x.'],
+        highlight: { a: toks('3x + 5 = ', hl('17')), b: toks('5x + 5 = ', hl('2x'), ' + 17') },
+        after: ['Dans A, on retire 5 tout de suite.', 'Dans B, on retire d’abord 2x.'],
       },
     },
   ),
   etapes(RULE_2.label, compter),
   lecon(
-    small(mk(1, 8, 2, 3, 12), '8x + 2 = 3x + 12', 'On retire 3x des deux côtés. Combien de x reste-t-il à gauche ?', [
-      ['11x', 'On retire 3x, on ne l’ajoute pas : 8 − 3 = 5.'],
-      ['8x', 'Le 3x de droite est aussi retiré à gauche : 8x − 3x = 5x, et non 8x.'],
-      ['5x', 'Oui : 8 − 3 = 5.'],
-    ], 2),
+    small(mk(1, 9, 4, 4, 24), '9x + 4 = 4x + 24', 'On retire 4x des deux côtés. Combien de x reste-t-il à gauche ?', [
+      ['9x', 'Le 4x de droite est aussi retiré à gauche : 9x − 4x = 5x, et non 9x.'],
+      ['5x', 'Oui : 9 − 4 = 5.'],
+      ['13x', 'On retire 4x, on ne l’ajoute pas : 9 − 4 = 5.'],
+    ], 1),
   ),
   etapes(RULE_3.label, finir),
   lecon(
-    small(mk(1, 5, -4, 2, 8), '3x − 4 = 8', 'On a mis les x du même côté : il reste 3x − 4 = 8. Que fait-on ensuite ?', [
-      ['Je divise par 3 tout de suite', 'Si on divise par 3, il faut aussi diviser le − 4. On enlève d’abord le nombre seul.'],
-      ['J’ajoute 4 des deux côtés', 'Oui : dans 3x − 4, il y a « − 4 ». Pour le faire disparaître, on ajoute 4.'],
-      ['Je retire 4 des deux côtés', 'Retirer 4 donnerait 3x − 8 à gauche : le − 4 ne disparaît pas.'],
-    ], 1),
+    small(mk(1, 5, 6, 3, 2), '2x + 6 = 2', 'On a mis les x du même côté : il reste 2x + 6 = 2. Que vaut 2x ?', [
+      ['2x = −4', 'Oui : on retire 6 des deux côtés, 2 − 6 = −4 : on passe sous zéro.'],
+      ['2x = 8', 'On retire 6, on ne l’ajoute pas : 2 − 6, et non 2 + 6.'],
+      ['2x = 4', '2 − 6 passe sous zéro : le résultat est négatif, −4.'],
+    ], 0),
   ),
   texted(exemple({ kind: 'resoudre', ex: exGuide, start: eqOf(exGuide), guided: true }), {
     title: 'On le fait ensemble',
-    subtitle: 'Résous 4x + 9 = x − 3. À chaque ligne, une aide te dit quoi faire.',
+    subtitle: 'Résous 5x − 2 = 2x − 14. À chaque ligne, une aide te dit quoi faire.',
   }),
   annonceFin(),
 ];
