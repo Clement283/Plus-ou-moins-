@@ -137,7 +137,7 @@ test.describe('Parcours automatiques', () => {
               } else lastAt = at.type === 'fin' ? `exercice de fin ${++fin}` : `écran ${at.part + 1}${at.step === null ? '' : `, étape ${at.step + 1}`}`;
               if (profil === 'prof') {
                 await p.waitForTimeout(400);
-                mesures.push(await mesurer(p, lastAt));
+                mesures.push(await mesurer(p, at.type === 'retour' ? `${lastAt} (retour)` : lastAt));
               }
             },
           });
