@@ -146,7 +146,7 @@ describe('étapes : titres et phrases, mot pour mot', () => {
     ]);
     expect(choix(0).prompt).toBe('Pour commencer, à ton avis : ce calcul est-il bien écrit ?');
     expect(etapes(16).title).toBe('Place aux 5 exercices de fin');
-    expect(texts(16).join(' ')).toContain('au moins **4 exercices de fin justes sur 5**');
+    expect(texts(16).join(' ')).toContain('**4 exercices justes sur 5**');
   });
   it('écran 12 : exemple 1 résolu à l’écran', () => {
     expect(etapes(12).steps.map((s) => s.action?.type)).toEqual(['comprends', 'comprends']);
