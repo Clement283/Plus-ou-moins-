@@ -116,7 +116,7 @@ function placesBonnesReponses(id: string): number[] {
 
 test.describe('Parcours automatiques', () => {
   test.setTimeout(600_000);
-  test.use({ actionTimeout: 20_000 }); // un écran bloqué : l'échec dit où, sans attendre 10 minutes
+  test.use({ actionTimeout: 20_000, navigationTimeout: 30_000 }); // un écran bloqué : l'échec dit où, sans attendre 10 minutes
   for (const id of IDS) {
     for (const profil of ASKED.filter((p) => PROFILS.includes(p))) {
       test(`${NOMS[profil]} : ${getCourse(id).title} (${id})`, async ({ page }) => {
@@ -127,7 +127,7 @@ test.describe('Parcours automatiques', () => {
         let resultat = '';
         let lastAt = '';
         await login(page, accounts().parcours[profil].code);
-        await page.goto(`/#/cours/${id}`);
+        await page.goto(`/#/cours/${id}`, { waitUntil: 'domcontentloaded' });
         try {
           await runCourse(page, id, {
             ...OPTIONS[profil],

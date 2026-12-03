@@ -45,7 +45,7 @@ export const NOTE_FIRST = 'Un calcul du même genre reviendra plus loin, et celu
  * (défaut), `'stay'` reste sur l'écran d'échauffement.
  */
 export async function login(page: Page, code: string, role: 'eleve' | 'suiveur' = 'eleve', warmup: 'skip' | 'stay' = 'skip'): Promise<void> {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' }); // pas « load » : un fichier secondaire en attente (police…) bloquait 10 min en CI
   await page.getByLabel('Ton code').fill(code);
   await page.getByRole('button', { name: 'Entrer' }).click();
   if (role === 'suiveur') return void (await expect(page.locator('main[data-screen="suivi"]')).toBeVisible());
@@ -384,6 +384,11 @@ async function playEtapes(page: Page, steps: EtapeStep[], wrong: boolean, onStep
   }
 }
 
+/** Reconnaît une petite question qui repasse : même énoncé et mêmes choix (dans n'importe quel ordre). Deux petites questions
+ * peuvent avoir le même énoncé (« Quel est le résultat ? ») : l'énoncé seul ne suffit pas. */
+const smallKey = (q: Question): string =>
+  q.kind === 'choix' ? `${q.prompt}|${q.options.map((o) => JSON.stringify(o)).sort().join('|')}` : JSON.stringify(q);
+
 export interface RunOptions {
   /** Se trompe volontairement au premier exercice de fin (la valeur juste + 1). */
   wrongFirstFin?: boolean;
@@ -426,7 +431,7 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
   let series: { question: Question; at: number }[] = []; // la suite de la série de pratique en cours
   let seriesOf = 0;
   const retries: Question[] = []; // questions de la leçon ratées : elles reviennent avant les exercices de fin
-  const smallRetries: string[] = []; // petites questions ratées : elles repassent 2 écrans plus loin, remélangées (énoncé)
+  const smallRetries: string[] = []; // petites questions ratées : elles repassent 2 écrans plus loin, remélangées (clé : smallKey)
   // L'ancien écran (résultat du cours d'avant) doit avoir laissé la place à l'activité.
   await expect(page.locator('main[data-screen="activite"]')).toBeVisible();
   const seen = async (at: number, step: number | null, type: string) => opts.onScreen?.(page, { part: at, step, type });
@@ -442,7 +447,7 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
         if (!(q.kind === 'choix' && q.small)) {
           await expect(page.getByText(LESSON_REPEAT)).toBeVisible();
           retries.push(q);
-        } else smallRetries.push(q.prompt);
+        } else smallRetries.push(smallKey(q));
       } else await expect(page.locator('.feedback, .compare-feedback').first(), `retour d'une question qui ne compte pas, partie ${at}`).toBeVisible();
     } else if (counted || retry) await expect(page.locator('.feedback .alert--success'), `réponse juste, partie ${at}`).toBeVisible();
     return wrong;
@@ -465,7 +470,7 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
     // une petite question ratée qui repasse (options remélangées : la question vient de l'appli)
     if (smallRetries.length > 0 && screen !== 'etapes' && screen !== 'lecon') {
       const shown = await page.evaluate(() => (window as unknown as { __pomQuestion?: Question }).__pomQuestion ?? null);
-      const k = shown?.kind === 'choix' && shown.small ? smallRetries.indexOf(shown.prompt) : -1;
+      const k = shown?.kind === 'choix' && shown.small ? smallRetries.indexOf(smallKey(shown)) : -1;
       if (shown && k >= 0) {
         smallRetries.splice(k, 1);
         await ask(shown, part - 1, true, true);
@@ -541,8 +546,8 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
       const right = evalLatex(await promptLatex(page));
       const wrong = finWrong();
       if (wrong) wrongDone = true;
-      // exprès faux : « signe oublié » pour les exercices de fin, sinon la valeur juste + 1
-      await typeInteger(page, wrong ? (opts.failAllFin ? -right : right + 1) : right);
+      // exprès faux : « signe oublié » pour les exercices de fin (sauf 0), sinon la valeur juste + 1
+      await typeInteger(page, wrong ? (opts.failAllFin && right !== 0 ? -right : right + 1) : right); // −0 = 0 serait juste
       await submitKeypad(page);
       if (wrong) {
         await expect(page.locator('.feedback .alert--error')).toBeVisible();
