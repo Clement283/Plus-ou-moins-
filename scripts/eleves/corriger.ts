@@ -341,3 +341,13 @@ export function erreursTypiques(course: CourseDef, q: Question): { reponse: stri
   if (q.kind === 'vraifaux') ajoute(q.isTrue ? 'faux' : 'vrai');
   return out;
 }
+
+/** La bonne réponse à une étape à action (étape sans action : « suite »). */
+export function bonneReponseEtape(step: EtapeStep): string {
+  const a = step.action;
+  if (!a || a.type === 'comprends') return 'suite';
+  if (a.type === 'trou') return String(a.correct + 1);
+  if (a.type === 'graduation') return String(a.target);
+  if (a.type === 'morceau') return a.target.map((t) => t + 1).join(', ');
+  return a.target.join(', ');
+}

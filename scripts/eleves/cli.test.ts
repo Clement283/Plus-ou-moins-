@@ -1,0 +1,35 @@
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { commande } from './cli';
+
+describe('commandes des élèves IA', () => {
+  it('preparer crée les connaissances, les sessions et les mesures', () => {
+    const d = mkdtempSync(join(tmpdir(), 'eleves-'));
+    commande(['preparer', 'equations-tester-solution', '--dossier', d, '--graine', '2']);
+    for (const p of ['fort', 'moyen', 'faible'])
+      for (const f of [`connaissances-${p}.md`, `oublies-${p}.md`, `session-${p}.json`]) expect(existsSync(join(d, f)), f).toBe(true);
+    const m = JSON.parse(readFileSync(join(d, 'mesures.json'), 'utf8'));
+    expect(m.cours.questions).toBeGreaterThan(0);
+    expect(m.moyenne.questions).toBeGreaterThan(0);
+    expect(JSON.parse(readFileSync(join(d, 'session-moyen.json'), 'utf8'))).toEqual({ courseId: 'equations-tester-solution', graine: 2, journal: [] });
+  });
+
+  it('pas ajoute la réponse au journal et affiche le retour puis l\'écran suivant', () => {
+    const d = mkdtempSync(join(tmpdir(), 'eleves-'));
+    commande(['preparer', 'equations-tester-solution', '--dossier', d]);
+    const premier = commande(['pas', '--dossier', d, '--profil', 'faible']);
+    expect(premier).toContain('Une équation pose une question');
+    const deux = commande(['pas', '--dossier', d, '--profil', 'faible', '--reponse', '3']);
+    expect(deux).toMatch(/Retour/);
+    expect(JSON.parse(readFileSync(join(d, 'session-faible.json'), 'utf8')).journal).toEqual(['3']);
+  });
+
+  it('messages liste les erreurs typiques avec leur message', () => {
+    const d = mkdtempSync(join(tmpdir(), 'eleves-'));
+    const t = commande(['messages', '--dossier', d, 'c06-diviser-deux']);
+    expect(t).toMatch(/division/);
+    expect(existsSync(join(d, 'messages.md'))).toBe(true);
+  });
+});
