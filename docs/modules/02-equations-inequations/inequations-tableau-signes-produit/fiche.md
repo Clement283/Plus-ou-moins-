@@ -7,6 +7,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Vu dans ce cours : tableau d'un produit de deux facteurs ax + b (valeurs, lignes, signes), colonnes, 0 du produit, lecture de S avec ∪, lien avec les cours 7 (crochets) et 9 (signe d'un facteur).
 - Écarts et choix : produit de deux facteurs seulement (jamais de quotient : cours 11) ; valeurs distinctes ; niveau 1 : valeurs entières de ±1 à ±6, a de ±1 ou ±2 ; niveau 3 : valeurs rationnelles possibles ; exercices de fin : tableau complet, S, tableau avec les lignes données (`ask` selon le rang de l'exercice), S, S ; la leçon montre le tableau dans ses scènes (valeurs rangées, signes colonne par colonne avec `rows`, lecture de S avec `ghost` et `interval`).
 - Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé (3x + 6)(x − 4) en `tableau` complet) ; `essais/inequations-tableau-signes-produit.ts` ; révision : `saisie` (la plus petite valeur), `tableau`, `intervalle`.
+- Relecture du 2026-12-03 : mots expliqués avant emploi (facteur, haut/bas pour le quotient, morceau, ∪ désormais enseigné à la règle 3), phrases raccourcies, bonnes réponses à des places variées, messages d'erreur reformulés (ce qui est faux, quoi faire), rappel sur le rangement des négatifs, petite question de lecture de S sur un cas strict ; acquis et prérequis écrits. Détail : `tests/2026-12-03-relecture.md`.
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite

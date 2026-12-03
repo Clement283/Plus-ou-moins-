@@ -2,6 +2,7 @@
 Module : Équations et inéquations (`docs/modules/02-equations-inequations/module.md`) · Précédent : cours 4 « Résoudre ax + b = c » · Sources : cycle 4 p. 10 ; seconde 2026 p. 5 (automatismes : a𝑥 + b = c𝑥 + d) ; Éduscol, « Résolution des équations, méthode accessible ».
 
 ## Points importants
+- Relecture du 2026-12-03 : mots techniques remplacés (« terme en x », « coefficients » : « les x de droite », « les nombres devant x »), exemples sans x seul avant la règle 2 (5x + 3 = 2x + 18 ; comparaison 2x + 3 = 11 contre 4x + 3 = 2x + 11), message « signe de x » juste pour un résultat positif, bonne réponse à des places variées ; détail dans `tests/2026-12-03-relecture.md`.
 - À retenir : (1) je retire le terme en x de droite des deux côtés ; (2) je compte les x qui restent (7x − 3x = 4x, x veut dire 1x) ; (3) je finis comme au cours précédent : le nombre seul, puis la division.
 - Pièges : ajouter cx au lieu de le retirer ; oublier le x de droite (diviser par a) ; ajouter b au lieu de le retirer ; signe du résultat.
 - Vu dans ce cours : « tous les x du même côté » ; on retire le terme en x de droite (jamais de x négatif à gauche) ; coefficient 1 écrit x ; ligne « opération » 4x + 3 − x = x + 18 − x ; revenir à ax + b = c.

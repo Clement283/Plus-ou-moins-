@@ -64,7 +64,7 @@ describe('Cours 6 — Équation produit nul', () => {
     expect(c.feedbackText?.(sq(mkEx(1, -4, 1, 1, 'max')), o('−4'))).toContain('on ajoute 4');
     expect(c.feedbackText?.(sq(mkEx(2, -8, 1, 5, 'max')), o('8'))).toContain('oublié de diviser par 2');
     expect(c.feedbackText?.(sq(mkEx(1, 2, 1, -3, 'min')), o('3'))).toContain('la plus petite');
-    expect(c.feedbackText?.(sq(mkEx(1, 2, 1, -3, 'max')), o('100'))).toContain('x = −2 ou x = 3');
+    expect(c.feedbackText?.(sq(mkEx(1, 2, 1, -3, 'max')), o('100'))).toMatch(/x = −2, et .* donne x = 3/);
     expect(c.feedbackText?.(sq(mkEx(1, 2, 1, -3, 'max')), o('3', true))).toBeNull();
   });
 

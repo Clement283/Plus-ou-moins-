@@ -6,7 +6,8 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Pièges : valeur écrite sans changer le signe de b (2x − 6 : 3 ou −3 ?) ; signes à l'envers (signe de a à gauche) ; 0 oublié sous la valeur ; facteur mal recopié sur la ligne.
 - Vu dans ce cours : valeur qui annule, signe à droite et à gauche, lien avec ax + b ≥ 0 du cours 8 (a > 0 : x ≥ −b/a ; a < 0 : le sens se retourne), tableau de signes d'un seul facteur (valeurs, lignes, signes).
 - Écarts et choix : un seul facteur (produit et quotient aux cours suivants) ; niveau 1 : racine entière non nulle, a de ±1 à ±5 ; niveaux 2 et 3 : racine rationnelle possible ; 5 exercices de fin en tableau complet (valeurs, ligne, signes) ; la leçon montre le tableau d'un facteur dans ses scènes (`Scene.table` : les valeurs d'abord, puis les signes) ; exercices de fin : toujours le tableau complet.
-- Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé 3x + 9 en `tableau` complet) ; `essais/inequations-signe-affine.ts` ; révision : `saisie` (la valeur qui annule) et `tableau`.
+- Relecture du 2026-12-03 : écran ajouté pour expliquer le tableau de signes et le mot facteur, « a » défini, formule −b ÷ a supprimée, −x retiré des scènes (rappel avant les exercices), bonnes réponses à des places variées, messages d'erreur reformulés. Détail : `tests/2026-12-03-relecture.md`.
+- Dans l'appli : 9 écrans pour apprendre (3 règles, 2 petites questions, 1 comparaison, 1 écran « tableau de signes », exemple guidé 3x + 9 en `tableau` complet) ; `essais/inequations-signe-affine.ts` ; révision : `saisie` (la valeur qui annule) et `tableau`.
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite

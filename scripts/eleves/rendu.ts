@@ -202,8 +202,9 @@ export function questionTexte(item: QuestionItem, q: Question): EcranTexte {
       format = 'tes lignes de calcul, une par ligne, puis une dernière ligne « solution » ou « pas solution »';
       break;
     case 'resoudre':
-      lignes.push(consigne('Résous l’équation, ligne par ligne.'), `[Affiché : ${latexTexte(promptOf(q))}]`);
-      format = 'tes lignes de résolution (une équation par ligne), jusqu’à x = …';
+      // Même consigne que l'appli (Resoudre.tsx) : équation ou inéquation selon le signe de départ.
+      lignes.push(consigne(`Résous ${q.start.rel !== '=' ? 'cette inéquation' : 'cette équation'} : écris chaque ligne, jusqu'à avoir x tout seul.`), `[Affiché : ${latexTexte(promptOf(q))}]`);
+      format = 'tes lignes de résolution (une par ligne), jusqu’à avoir x tout seul';
       break;
     case 'intervalle':
       if (q.table) lignes.push(`[Affiché : tableau de signes de ${latexTexte(q.table.promptLatex)}]`);
@@ -212,7 +213,7 @@ export function questionTexte(item: QuestionItem, q: Question): EcranTexte {
       break;
     case 'tableau':
       lignes.push(consigne('Complète le tableau de signes.'), `[Affiché : ${latexTexte(q.promptLatex)}]`);
-      format = [q.ask.valeurs ? 'ligne 1 : les valeurs où un facteur s’annule, dans l’ordre, séparées par « ; »' : null, q.ask.lignes ? 'ligne 2 : les facteurs de chaque ligne, séparés par « ; »' : null, 'puis une ligne de signes par ligne du tableau, par exemple « − 0 + »'].filter(Boolean).join(' ; ');
+      format = [q.ask.valeurs ? 'ligne 1 : les valeurs où un facteur s’annule, dans l’ordre, séparées par « ; »' : null, q.ask.lignes ? 'ligne 2 : le facteur de chaque ligne du tableau (la dernière : l’expression en entier), séparés par « ; »' : null, 'puis une ligne de signes par ligne du tableau, par exemple « − 0 + »'].filter(Boolean).join(' ; ');
       break;
     case 'solutions':
       lignes.push(consigne('Trouve les solutions.'), `[Affiché : ${latexTexte(q.promptLatex)}]`);

@@ -79,9 +79,9 @@ describe('Cours 8 — Résoudre une inéquation', () => {
     expect(s?.kind === 'saisie' && s.promptLatex).toContain('x');
     const q = { kind: 'saisie', ex, promptLatex: '' } as Question;
     const o = { correct: false, unfinished: false, errorType: 'signe-perdu-division', errorFamily: 'signe', given: '', expected: '' } as Outcome;
-    expect(c.feedbackText?.(q, o)).toContain('avec son signe');
-    expect(c.feedbackText?.(q, { ...o, errorType: 'soustraire-coef' })).toContain('on ne le soustrait pas');
-    expect(c.feedbackText?.(q, { ...o, errorType: 'autre' })).toContain('la borne est');
+    expect(c.feedbackText?.(q, o)).toContain('Divise');
+    expect(c.feedbackText?.(q, { ...o, errorType: 'soustraire-coef' })).toContain('pas le soustraire');
+    expect(c.feedbackText?.(q, { ...o, errorType: 'autre' })).toContain('x est comparé à');
     expect(c.feedbackText?.(q, { ...o, correct: true })).toBeNull();
   });
 

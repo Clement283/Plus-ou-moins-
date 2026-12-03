@@ -123,9 +123,9 @@ const solutionsError = (id: string, family: ErrorDef['family'], rule: NonNullabl
 });
 const errors: ErrorDef[] = [
   ...numericErrors,
-  solutionsError('signe', 'signe', RULE_2, () => 'Pour chaque facteur, on retire ou on ajoute le nombre seul des deux côtés : x + 2 = 0 donne x = −2.'),
-  solutionsError('valeur', 'calcul', RULE_2, () => 'Résous chaque facteur égal à 0 : une équation par facteur, en retirant le nombre seul puis en divisant.'),
-  solutionsError('une-seule', 'calcul', RULE_3, () => 'Chaque facteur donne sa solution : il y a deux valeurs différentes à écrire.'),
+  solutionsError('signe', 'signe', RULE_2, () => 'Une de tes valeurs a le mauvais signe. Pour x + 2 = 0, on retire 2 des deux côtés : x = −2.'),
+  solutionsError('valeur', 'calcul', RULE_2, () => 'Une de tes valeurs ne rend aucun facteur nul. Mets chaque facteur égal à 0, puis cherche x.'),
+  solutionsError('une-seule', 'calcul', RULE_3, () => 'Les deux valeurs sont les mêmes. Chaque facteur donne sa propre solution : écris deux valeurs différentes.'),
 ];
 
 // ——— Questions : le produit est affiché, on demande une solution ; « À toi de résoudre » pour un facteur ———
@@ -149,7 +149,7 @@ const customQuestion: CourseDef['customQuestion'] = (kind, ctx) => {
 
 const OTHER = (ex: Exercise): string => {
   const pr = m(ex);
-  return `Pour ${productText(pr)} : un produit est nul si un facteur est nul. On résout ${factorText(pr.p, pr.q)} = 0 et ${factorText(pr.r, pr.s)} = 0 : x = ${txt(roots(pr)[0])} ou x = ${txt(roots(pr)[1])}.`;
+  return `Cette valeur n’est pas une solution. Pour ${productText(pr)}, un facteur doit valoir 0 : ${factorText(pr.p, pr.q)} = 0 donne x = ${txt(roots(pr)[0])}, et ${factorText(pr.r, pr.s)} = 0 donne x = ${txt(roots(pr)[1])}.`;
 };
 function feedbackText(qu: Question, o: Outcome): string | null {
   if (o.correct || o.unfinished || o.errorFamily === 'ecriture' || qu.kind !== 'saisie') return null;
@@ -162,59 +162,68 @@ function feedbackText(qu: Question, o: Outcome): string | null {
 
 // ——— Leçon ———
 const REGLE1 = '**Un produit est nul si l’un de ses facteurs est nul.**';
-const REGLE2 = '**Je résous chaque facteur égal à 0 comme une équation ordinaire : x + 2 = 0 donne x = −2.**';
+const REGLE2 = '**Je mets chaque facteur égal à 0 et je cherche x : x + 2 = 0 donne x = −2.**';
 const REGLE3 = '**Chaque facteur donne une solution : j’écris les deux.**';
 
 const guess = choix(
   mk(1, 1, 2, 1, -3, 'max'),
   'À ton avis, quel nombre rend ce produit égal à 0 ?',
   options3(
-    ['3', 'Oui : (3 + 2)(3 − 3) = 5 × 0 = 0. Le cours explique pourquoi, et s’il y en a d’autres.'],
     ['2', '(2 + 2)(2 − 3) = 4 × (−1) = −4, pas 0. Le cours explique comment trouver les bons nombres.'],
+    ['3', 'Oui : (3 + 2)(3 − 3) = 5 × 0 = 0. Le cours explique pourquoi, et s’il y en a d’autres.'],
     ['5', '(5 + 2)(5 − 3) = 7 × 2 = 14, pas 0. Le cours explique comment trouver les bons nombres.'],
   ),
-  0,
-  '(x + 2)(x - 3) = 0',
+  1,
+  '(x + 2)(x − 3) = 0',
 );
 
 const produitNul: EtapeStep[] = [
-  step('Les nombres qu’on multiplie s’appellent des **facteurs**. Un produit comme 5 × 0 ou 0 × 7 vaut toujours 0.', {
+  step('Les nombres qu’on multiplie s’appellent des **facteurs**.', {
+    scene: linesScene(['', hl('5'), ' × ', hl('3'), ' = 15']),
+  }),
+  step('Si un facteur vaut 0, le produit vaut toujours 0.', {
     scene: linesScene(['5 × ', hl('0'), ' = 0'], ['', hl('0'), ' × 7 = 0']),
   }),
-  step('Dans 4 × B = 0, le facteur 4 n’est pas nul. Alors c’est l’autre facteur qui doit l’être.', {
+  step('Le facteur 4 n’est pas nul : c’est donc B qui vaut 0.', {
     scene: linesScene(['4 × B = 0']),
     after: linesScene(['4 × B = 0'], ['4 × ', hl('0'), ' = 0']),
-    action: trouOf('Dans 4 × B = 0, le facteur B vaut [ ? ].', ['0', '4'], 0, {
-      1: '4 × 4 = 16, pas 0. Pour que le produit soit 0, il faut que B soit 0.',
+    action: trouOf('Dans 4 × B = 0, le facteur B vaut [ ? ].', ['4', '0'], 1, {
+      0: '4 × 4 = 16, pas 0. Pour que le produit soit 0, il faut que B soit 0.',
     }),
   }),
   step(undefined, { scene: linesScene(['A × B = 0'], ['A = 0   ou   B = 0']), rule: { n: 1, text: REGLE1 } }),
 ];
 
 const facteur: EtapeStep[] = [
-  step('Dans **(x + 2)(x − 3) = 0**, les facteurs sont **x + 2** et **x − 3**. L’un des deux doit valoir 0.', {
-    scene: linesScene(['(', hl('x + 2'), ')(x − 3) = 0']),
+  step('Dans **(x + 2)(x − 3) = 0**, les facteurs sont **x + 2** et **x − 3**. L’un des deux vaut 0.', {
+    scene: linesScene(['(', hl('x + 2'), ')(', hl('x − 3'), ') = 0']),
   }),
-  step('Je prends le premier facteur : x + 2 = 0. Je cherche le nombre qui, plus 2, donne 0.', {
+  step('Je prends x + 2 et je le mets égal à 0 : le nombre qui, plus 2, donne 0 est −2.', {
     scene: linesScene(['(x + 2)(x − 3) = 0']),
     after: linesScene(['(x + 2)(x − 3) = 0'], ['x + 2 = 0'], ['x = ', hl('−2')]),
-    action: trouOf('Si x + 2 = 0, alors x vaut [ ? ].', ['−2', '2'], 0, {
-      1: '2 + 2 = 4, pas 0. Il faut un nombre qui, plus 2, donne 0 : c’est −2.',
+    action: trouOf('Si x + 2 = 0, alors x vaut [ ? ].', ['2', '−2'], 1, {
+      0: '2 + 2 = 4, pas 0. Il faut un nombre qui, plus 2, donne 0 : c’est −2.',
     }),
   }),
-  step(undefined, { scene: linesScene(['x + 2 = 0'], ['x + 2 − 2 = 0 − 2'], ['x = −2']), rule: { n: 2, text: REGLE2 } }),
+  step('Pour trouver −2, je retire 2 des deux côtés. À droite, 0 − 2 passe sous zéro : on obtient −2.', {
+    scene: linesScene(['x + 2 = 0'], ['x + 2 − 2 = 0 − 2'], ['x = ', hl('−2')]),
+  }),
+  step(undefined, { scene: linesScene(['x + 2 = 0'], ['x = −2']), rule: { n: 2, text: REGLE2 } }),
 ];
 
 const deux: EtapeStep[] = [
-  step('Le deuxième facteur compte aussi. Dans **(x − 1)(x + 4) = 0**, on résout chaque facteur.', {
-    scene: linesScene(['(x − 1)(x + 4) = 0'], ['x − 1 = 0   ou   x + 4 = 0'], ['x = 1   ou   x = −4']),
+  step('Dans **(x − 1)(x + 4) = 0**, il y a deux facteurs. Chacun peut valoir 0.', {
+    scene: linesScene(['(x − 1)(x + 4) = 0'], ['x − 1 = 0   ou   x + 4 = 0']),
   }),
-  step('Chaque facteur peut valoir 0, donc on a une solution par facteur.', {
+  step('x − 1 = 0 donne x = 1. x + 4 = 0 donne x = −4. Chaque facteur donne une solution.', {
     scene: linesScene(['(x − 1)(x + 4) = 0'], ['x − 1 = 0   ou   x + 4 = 0']),
     after: linesScene(['x − 1 = 0   ou   x + 4 = 0'], ['', hl('x = 1'), '   ou   ', hl('x = −4')]),
-    action: trouOf('Ce produit nul a [ ? ] solutions.', ['deux', 'une'], 0, {
-      1: 'Chaque facteur donne une solution : x − 1 = 0 donne 1, et x + 4 = 0 donne −4. Il y en a deux.',
+    action: trouOf('Cette équation a [ ? ] solutions.', ['une', 'deux'], 1, {
+      0: 'Chaque facteur donne une solution : x − 1 = 0 donne 1, et x + 4 = 0 donne −4. Il y en a deux.',
     }),
+  }),
+  step('On note **S** l’ensemble des solutions : toutes les solutions, rangées ensemble entre accolades.', {
+    scene: linesScene(['x = 1   ou   x = −4'], [hl('S'), ' = {−4 ; 1}']),
   }),
   step(undefined, { scene: linesScene(['x = 1   ou   x = −4'], ['S = {−4 ; 1}']), rule: { n: 3, text: REGLE3 } }),
 ];
@@ -224,7 +233,7 @@ const exGuide = mk(1, 3, 9, 1, -2, 'min'); // (3x + 9)(x − 2) = 0 ; facteur 3x
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Un produit égal à zéro',
-    intro: ['Ici, deux parenthèses sont multipliées, et le résultat doit être 0.', 'Tu apprends à trouver les nombres qui conviennent.'],
+    intro: ['Deux parenthèses collées veulent dire « fois ».', 'Ici, leur produit doit valoir 0 : tu cherches les nombres qui conviennent.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, produitNul),
@@ -234,11 +243,11 @@ const parts: LessonPart[] = [
         mk(1, 1, 2, 1, -3, 'max'),
         'Dans quelle équation peut-on dire qu’un des facteurs vaut 0 ?',
         options3(
-          ['Dans A, le produit vaut 0', 'Oui : un produit qui vaut 0 a un facteur nul.'],
           ['Dans B, le produit vaut 6', 'Un produit de 6 ne dit rien d’un facteur seul : 2 × 3 = 6, et aucun n’est nul.'],
           ['Dans les deux', 'Cela ne marche que si le produit vaut 0.'],
+          ['Dans A, le produit vaut 0', 'Oui : un produit qui vaut 0 a un facteur nul.'],
         ),
-        0,
+        2,
       ),
     ),
     {
@@ -246,34 +255,34 @@ const parts: LessonPart[] = [
       intro: ['Regarde le nombre à droite du signe =.'],
       mention: NOT_COUNTED_UNDERSTAND,
       compare: {
-        a: { label: 'Équation A', latex: '(x + 2)(x - 3) = 0' },
-        b: { label: 'Équation B', latex: '(x + 2)(x - 3) = 6' },
+        a: { label: 'Équation A', latex: '(x + 2)(x − 3) = 0' },
+        b: { label: 'Équation B', latex: '(x + 2)(x − 3) = 6' },
         note: '',
         inPlace: true,
         highlight: { a: toks('(x + 2)(x − 3) = ', hl('0')), b: toks('(x + 2)(x − 3) = ', hl('6')) },
-        after: ['Dans A, un facteur vaut 0 : on résout chaque facteur.', 'Dans B, on ne peut rien dire d’un facteur seul.'],
+        after: ['Dans A, un facteur vaut 0.', 'Dans B, on ne peut rien dire d’un facteur seul.'],
       },
     },
   ),
   etapes(RULE_2.label, facteur),
   lecon(
-    small(mk(1, 2, -8, 1, 5, 'max'), '2x − 8 = 0', 'Le facteur 2x − 8 vaut 0. Combien vaut x ?', [
-      ['4', 'Oui : 2x = 8, donc x = 8 ÷ 2 = 4.'],
+    small(mk(1, 2, -8, 1, 5, 'max'), '2x − 8 = 0', 'Combien vaut x ?', [
       ['8', 'Il reste 2x = 8 : il faut encore diviser par 2.'],
-      ['−4', 'Le − 8 s’annule en ajoutant 8 : 2x = 8, donc x = 4, positif.'],
-    ], 0),
+      ['−4', 'Le − 8 disparaît en ajoutant 8 des deux côtés : 2x = 8, donc x = 4, positif.'],
+      ['4', 'Oui : 2x = 8, donc x = 8 ÷ 2 = 4.'],
+    ], 2),
   ),
   etapes(RULE_3.label, deux),
   lecon(
-    small(mk(1, 1, -5, 1, 1, 'max'), '(x − 5)(x + 1) = 0', 'Quelles sont les solutions de (x − 5)(x + 1) = 0 ?', [
-      ['5 et −1', 'Oui : x − 5 = 0 donne 5, et x + 1 = 0 donne −1.'],
+    small(mk(1, 1, -5, 1, 1, 'max'), '(x − 5)(x + 1) = 0', 'Quelles sont les solutions ?', [
       ['−5 et 1', 'Ce sont les contraires : x − 5 = 0 donne x = 5, pas −5.'],
       ['5 et 1', 'x + 1 = 0 donne x = −1 : le signe change.'],
-    ], 0),
+      ['5 et −1', 'Oui : x − 5 = 0 donne 5, et x + 1 = 0 donne −1.'],
+    ], 2),
   ),
   texted(exemple({ ...(solutionsQ(exGuide) as Extract<Question, { kind: 'solutions' }>), guided: true as const }), {
     title: 'On le fait ensemble',
-    subtitle: 'Résous (3x + 9)(x − 2) = 0 : une valeur pour chaque facteur. À chaque étape, une aide te dit quoi faire.',
+    subtitle: 'Trouve les solutions de (3x + 9)(x − 2) = 0 : une valeur pour chaque facteur. À chaque étape, une aide te dit quoi faire.',
   }),
   annonceFin(),
 ];
@@ -304,7 +313,7 @@ export const equationsProduitNul: CourseDef = {
     rule: RULE,
     ruleBullets: [
       'Un produit est nul si l’un de ses facteurs est nul.',
-      'Je résous chaque facteur égal à 0 comme une équation ordinaire.',
+      'Je mets chaque facteur égal à 0 et je cherche x.',
       'Chaque facteur donne une solution : j’écris les deux.',
     ],
     examples: ['(x + 2)(x − 3) = 0 ; x + 2 = 0 ou x − 3 = 0 ; x = −2 ou x = 3', '(2x − 8)(x + 1) = 0 ; 2x = 8 ou x = −1 ; x = 4 ou x = −1'],

@@ -6,7 +6,8 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Pièges : sens non retourné (−2x < 6 → x < −3) ; signe perdu en divisant par un négatif (x < 3) ; sens retourné à tort (division par un positif, ou en retirant un nombre) ; intervalle lu dans le sens de départ.
 - Vu dans ce cours : « le sens se retourne » ; vérifier avec un nombre (x = −5 dans −2x < 6) ; la méthode des équations (retirer b, puis diviser) reprise sur ≥ ; l'écriture en intervalle du cours précédent, avec choix du symbole après la division.
 - Écarts et choix : ax + b rel c seulement (pas d'x des deux côtés) ; a, b et x entiers, bornes entières ; a négatif trois fois sur quatre pour que le retournement serve presque toujours ; pas de multiplication par un négatif seule (seulement la division) ; pas de solution vide ou toujours vraie.
-- Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé −4x + 5 < 9 en `resoudre`) ; exercices de fin : 2 en `resoudre` (résolution complète), 3 en `intervalle` avec choix du symbole ; `essais/inequations-resoudre-premier-degre.ts` ; révision : `saisie` (la borne), `resoudre`, `intervalle`.
+- Relecture du 2026-12-03 : mots définis avant emploi (inéquation, solution), bonnes réponses à des places variées, −x remplacé par −3x (jamais ±1 enseigné), exemple guidé −3x + 8 < 2 (soustraction qui passe sous zéro, rappel d'une ligne), règles et messages d'erreur raccourcis. Détail : `tests/2026-12-03-relecture.md`.
+- Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé −3x + 8 < 2 en `resoudre`) ; exercices de fin : 2 en `resoudre` (résolution complète), 3 en `intervalle` avec choix du symbole ; `essais/inequations-resoudre-premier-degre.ts` ; révision : `saisie` (la borne), `resoudre`, `intervalle`.
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite
@@ -29,7 +30,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 ### Reprises et comparaison
 - Deux cas qui se confondent : 2x < 6 contre −2x < 6 : seule la division par un négatif retourne le sens.
 - Reprises : cours 3 (diviser avec le signe de a), cours 4 (retirer b, puis diviser), cours 7 (écrire l'intervalle).
-- Exemple guidé (cas non montré) : −4x + 5 < 9, donc x > −1.
+- Exemple guidé (cas non montré) : −3x + 8 < 2, donc x > 2 (2 − 8 passe sous zéro).
 ### Niveaux (les nombres ET la longueur du calcul)
 1 : a de ±2 à ±5, b de 1 à 9, x de ±1 à ±9 · 2 : a jusqu'à 9, b jusqu'à 20, x jusqu'à 12 · 3 : a jusqu'à 12, b jusqu'à 30, x jusqu'à 15 · les 4 symboles à tous les niveaux.
 ### Hors catalogue

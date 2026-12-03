@@ -2,6 +2,7 @@
 Module : Équations et inéquations (`docs/modules/02-equations-inequations/module.md`) · Précédent : cours 3 « Diviser des deux côtés » · Sources : cycle 4 p. 10 ; Éduscol, « Résolution des équations, méthode accessible » (d'abord le nombre seul, puis le coefficient).
 
 ## Points importants
+- Relecture du 2026-12-03 : règles écrites en mots (« nombre seul », « nombre devant x » au lieu de b et a), messages d'erreur justes quand b est négatif, bonne réponse à des places variées, rappel « Soustraire » (−7 − 2) dans la règle 1 ; détail dans `tests/2026-12-03-relecture.md`, acquis et prérequis dans le dossier.
 - À retenir : (1) j'enlève b des deux côtés (b négatif : j'ajoute son opposé) : ax + b = c devient ax = c − b ; (2) je divise les deux membres par a, avec son signe ; (3) je vérifie en remplaçant x dans l'équation de départ.
 - Pièges : diviser un seul terme avant d'enlever b (2x + 4 = 10 → 1) ; ajouter b à droite au lieu de le retirer (2x + 3 = 7 → 5) ; s'arrêter à ax = c − b (→ 4) ; perdre le signe en divisant.
 - Vu dans ce cours : l'ordre « d'abord le nombre seul, ensuite le coefficient » ; les deux lignes « opération » (2x + 3 − 3 = 7 − 3, puis 2x ÷ 2 = 4 ÷ 2) ; retirer ou ajouter selon le signe de b.

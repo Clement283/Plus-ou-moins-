@@ -32,9 +32,14 @@ describe('Cours équations — Retirer ou ajouter le même nombre', () => {
 
   it('un message de retour par erreur prévisible (saisie)', () => {
     const ex = mkEx(3, 7);
-    expect(c.feedbackText?.(q(ex), o('un-seul-cote'))).toContain('seulement le membre de gauche');
-    expect(c.feedbackText?.(q(ex), o('mauvais-sens'))).toContain('au lieu de le retirer');
-    expect(c.feedbackText?.(q(mkEx(-3, 5)), o('mauvais-sens'))).toContain('au lieu de l’ajouter');
+    expect(c.feedbackText?.(q(ex), o('un-seul-cote'))).toContain('retiré 3 à gauche seulement');
+    expect(c.feedbackText?.(q(ex), o('mauvais-sens'))).toContain('contient déjà un ajout');
+    expect(c.feedbackText?.(q(mkEx(-3, 5)), o('mauvais-sens'))).toContain('contient déjà un retrait');
+    expect(c.feedbackText?.(q(mkEx(9, 4)), o('signe-calcul'))).toContain('on passe sous zéro');
+    expect(c.feedbackText?.(q(ex), o('signe-calcul'))).toContain('au-dessus de zéro');
+    expect(c.feedbackText?.(q(mkEx(-3, 5)), o('signe-calcul'))).toContain('deux nombres positifs');
+    expect(c.feedbackText?.(q(mkEx(7, -12)), o('signe-calcul'))).toContain('déjà négatif');
+    expect(c.feedbackText?.(q(mkEx(-7, -12)), o('signe-calcul'))).toContain('sans leur signe');
     expect(c.feedbackText?.(q(mkEx(9, 4)), o('signe-calcul'))).toContain('4 − 9 = −5');
     expect(c.feedbackText?.(q(ex), o(null))).toContain('7 − 3');
     expect(c.feedbackText?.(q(ex), { ...o(null), correct: true })).toBeNull();

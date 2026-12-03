@@ -76,7 +76,7 @@ describe('Cours 9 — Signe de ax + b', () => {
     const ex = c.generate(1, seededRng(2));
     const q = { kind: 'saisie', ex, promptLatex: '' } as Question;
     const o = { correct: false, unfinished: false, errorType: 'valeurs', errorFamily: 'calcul', given: '', expected: '' } as Outcome;
-    expect(c.feedbackText?.(q, o)).toContain('on résout cette équation');
+    expect(c.feedbackText?.(q, o)).toContain('résous cette équation');
     expect(c.feedbackText?.(q, { ...o, errorType: 'autre' })).toContain('Résous');
     expect(c.feedbackText?.(q, { ...o, correct: true })).toBeNull();
   });
