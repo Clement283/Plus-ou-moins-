@@ -61,9 +61,11 @@ describe('corriger comme l\'appli', () => {
   it('tiret ASCII et lettre de choix acceptés', () => {
     const c = getCourse('equations-tester-solution');
     const q1 = questions(c.id)[0]!.question;
-    expect(corrigerQuestion(c, q1, 'A').juste).toBe(true);
-    expect(corrigerQuestion(c, q1, '1').juste).toBe(true);
-    expect(corrigerQuestion(c, q1, '2').juste).toBe(false);
+    const n = Number(bonneReponse(q1));
+    const autre = n === 1 ? 2 : 1;
+    expect(corrigerQuestion(c, q1, String.fromCharCode(64 + n)).juste).toBe(true); // lettre A, B, C…
+    expect(corrigerQuestion(c, q1, String(n)).juste).toBe(true);
+    expect(corrigerQuestion(c, q1, String(autre)).juste).toBe(false);
   });
 
   it('étape à trou : un mauvais choix donne le message prévu, le bon est juste', () => {

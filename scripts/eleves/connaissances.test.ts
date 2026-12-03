@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acquisDuCours, connaissances, ordreDesCours } from './connaissances';
+import { acquisDuCours, connaissances, notionsDuCours, ordreDesCours } from './connaissances';
 import { mesurer, moyenne } from './mesures';
 
 describe('connaissances des élèves', () => {
@@ -37,7 +37,8 @@ describe('dosage', () => {
     expect(m.questions).toBeGreaterThan(3);
     expect(m.ecrans).toBeGreaterThan(m.questions);
     expect(m.mots).toBeGreaterThan(100);
-    expect(m.notions).toBe(5);
+    expect(m.notions).toBe(notionsDuCours('equations-tester-solution'));
+    expect(m.notions).toBeGreaterThan(0);
     const moy = moyenne();
     expect(moy.ecrans).toBeGreaterThan(0);
     expect(moy.notions).toBeGreaterThan(0);

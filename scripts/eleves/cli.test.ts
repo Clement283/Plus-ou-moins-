@@ -20,10 +20,11 @@ describe('commandes des élèves IA', () => {
     const d = mkdtempSync(join(tmpdir(), 'eleves-'));
     commande(['preparer', 'equations-tester-solution', '--dossier', d]);
     const premier = commande(['pas', '--dossier', d, '--profil', 'faible']);
-    expect(premier).toContain('Une équation pose une question');
-    const deux = commande(['pas', '--dossier', d, '--profil', 'faible', '--reponse', '3']);
-    expect(deux).toMatch(/Retour/);
-    expect(JSON.parse(readFileSync(join(d, 'session-faible.json'), 'utf8')).journal).toEqual(['3']);
+    expect(premier).toMatch(/^Écran 1/);
+    expect(premier).toMatch(/Réponds : /);
+    const deux = commande(['pas', '--dossier', d, '--profil', 'faible', '--reponse', 'je ne sais pas']);
+    expect(deux).toMatch(/Retour de l'appli :\nJe ne peux pas lire/); // la 1re question n'avance pas
+    expect(JSON.parse(readFileSync(join(d, 'session-faible.json'), 'utf8')).journal).toEqual(['je ne sais pas']);
   });
 
   it('messages liste les erreurs typiques avec leur message', () => {
@@ -37,8 +38,8 @@ describe('commandes des élèves IA', () => {
     const d = mkdtempSync(join(tmpdir(), 'eleves-'));
     commande(['cours', '--dossier', d, 'equations-tester-solution']);
     const t = readFileSync(join(d, 'cours.md'), 'utf8');
-    expect(t).toContain('Une équation pose une question');
+    expect(t).toMatch(/## Écran 1 /);
     expect(t).toMatch(/Bonne réponse : /);
-    expect(t).toMatch(/## Écran 23/);
+    expect(t).not.toMatch(/Je ne peux pas lire/);
   });
 });

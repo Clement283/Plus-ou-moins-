@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { courseRunItems, getCourse, seededRng } from '@pom/engine';
+import { explicationTexte, questionTexte } from './rendu';
 import { bonneReponseCourante, pas } from './deroule';
 import type { Session } from './deroule';
 
@@ -25,7 +26,8 @@ describe('déroulé rejoué depuis le journal', () => {
     expect(p.numero).toBe(1);
     expect(p.retour).toBeNull();
     expect(p.fini).toBe(false);
-    expect(p.ecran.texte).toContain('Une équation pose une question');
+    const it = courseRunItems(getCourse('equations-tester-solution'), seededRng(1))[0]!;
+    expect(p.ecran).toEqual(it.type === 'question' ? questionTexte(it, it.question) : explicationTexte(it)[0]);
   });
 
   it('de bonnes réponses vont au bout, une fois chaque question, sans retour « faux »', () => {
@@ -71,14 +73,21 @@ describe('déroulé rejoué depuis le journal', () => {
   });
 
   it('une étape à action est un pas à part, et un écran sans question avance avec « suite »', () => {
+    // On avance avec de bonnes réponses jusqu'à un écran « suite » suivi d'une étape à action du même écran.
     const s: Session = { courseId: 'equations-tester-solution', graine: 1, journal: [] };
-    s.journal.push(bonneReponseCourante(s)); // question 1
-    const p2 = pas(s);
-    expect(p2.ecran.format).toBeNull(); // « Une équation est une question… »
-    s.journal.push('suite');
-    const p3 = pas(s);
-    expect(p3.numero).toBe(p2.numero + 1);
-    expect(p3.ecran.format).toMatch(/numéro/); // le trou, même écran d'explication
-    expect(p3.itemId).toBe(p2.itemId);
+    let trouve = false;
+    for (let k = 0; k < 60 && !trouve; k++) {
+      const p2 = pas(s);
+      if (p2.ecran.format === null && !p2.fini) {
+        const p3 = pas({ ...s, journal: [...s.journal, 'suite'] });
+        if (p3.itemId === p2.itemId && p3.ecran.format !== null) {
+          expect(p3.numero).toBe(p2.numero + 1);
+          expect(p3.retour).toBeNull();
+          trouve = true;
+        }
+      }
+      s.journal.push(bonneReponseCourante(s));
+    }
+    expect(trouve).toBe(true);
   });
 });

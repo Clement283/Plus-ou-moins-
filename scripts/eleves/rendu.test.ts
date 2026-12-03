@@ -21,11 +21,15 @@ describe('rendu en texte', () => {
     for (const it of items('equations-tester-solution')) {
       if (it.type === 'question') expect(questionTexte(it, it.question).format).not.toBeNull();
     }
-    const pourquoi = items('equations-tester-solution')[1]!;
-    if (pourquoi.type !== 'explication') throw new Error('écran 2 attendu : explication');
+    // Une explication pas à pas : format seulement sur les étapes à action (trou…), « suite » sinon.
+    const pourquoi = items('equations-tester-solution').find((i) => i.type === 'explication' && !!i.steps?.length)!;
+    if (pourquoi.type !== 'explication') throw new Error('explication attendue');
     const ecrans = explicationTexte(pourquoi);
-    expect(ecrans[0]!.format).toBeNull(); // « Une équation est une question… » : Suite
-    expect(ecrans[1]!.format).not.toBeNull(); // le trou « la balance est [ ? ] »
+    pourquoi.steps!.forEach((s, k) => {
+      const action = !!s.action && s.action.type !== 'comprends';
+      expect(ecrans[k]!.format === null, `étape ${k}`).toBe(!action);
+    });
+    expect(ecrans.some((e) => e.format === null)).toBe(true);
   });
 
   it('aucun marqueur de bonne réponse ni explication de choix dans le texte', () => {
@@ -43,10 +47,8 @@ describe('rendu en texte', () => {
     const q1 = items('equations-tester-solution')[0]!;
     if (q1.type !== 'question' || q1.question.kind !== 'choix') throw new Error('écran 1 attendu : choix');
     const e = questionTexte(q1, q1.question);
-    expect(e.texte).toContain('1. Oui, les deux côtés donnent 7');
-    expect(e.texte).toContain('3. Non, parce que 3 n’est pas 7');
-    expect(e.texte).toContain('Une équation pose une question');
-    expect(e.texte).toContain('ne compte pas dans la note');
+    q1.question.options.forEach((o, i) => expect(e.texte).toContain(`${i + 1}. ${o.label}`));
+    expect(e.texte).toContain('ne compte pas dans la note'); // question pour découvrir
     expect(e.format).toMatch(/numéro/);
   });
 
