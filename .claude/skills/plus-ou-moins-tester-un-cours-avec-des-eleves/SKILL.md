@@ -1,15 +1,24 @@
 ---
 name: plus-ou-moins-tester-un-cours-avec-des-eleves
-description: Use when Clément asks to test a course or a module of the Plus ou moins app with AI students (« teste le cours X avec les élèves », « audit du module Y »), to check a new course before validating it, or to re-test a course after corrections. Three simulated students (fort, moyen, faible) follow the course as the app runs it, in text, a maths teacher reviews it, and a report is written in the course folder. Report only: never modifies a course.
+description: Use when auditing a course of the Plus ou moins app before its pull request (step of plus-ou-moins-ecrire-un-cours), when Clément asks to test or audit a course or a module (« teste le cours X avec les élèves », « audit du module Y »), or to re-test a course after corrections. Automated runs (4 profiles), three simulated students, a maths teacher (correct, on programme, readable at 15), a designer (screenshots) and a game designer (intuitive, pleasant) review it; a report with a verdict is written in the course folder. Report only: never modifies a course.
 ---
 
-# Tester un cours avec des élèves IA
+# Auditer un cours (parcours, élèves IA, prof, designer, game designer)
 
-Trois élèves (`eleve-ia` : fort, moyen, faible) suivent le cours **comme l'appli le déroule**, en texte : même ordre, mêmes questions, même correction, le vrai message d'erreur **juste après chaque réponse**. Un prof de maths relit le cours avec ses documents. On écrit un rapport. **Rapport seulement : on ne touche à aucun cours**, Clément décide (correction ensuite avec `plus-ou-moins-ecrire-un-cours`).
+L'audit **confirme** qu'un cours déjà écrit selon `plus-ou-moins-ecrire-un-cours` est bon : le plus souvent, il revient **vert**. Il juge tout le cours :
+- **ça marche** : parcours automatiques à 4 profils (`e2e/parcours.spec.ts`) ;
+- **le fond** : 3 élèves (`eleve-ia` : fort, moyen, faible) suivent le cours **comme l'appli le déroule**, en texte, avec le vrai message d'erreur juste après chaque réponse ; un **prof de maths** vérifie que c'est juste, conforme à la fiche et au programme, à la portée d'un élève de 15 ans ;
+- **la forme** : un **designer** relit les captures (couleurs, lisibilité, mise en page) ; un **game designer** dit si c'est intuitif et agréable.
 
-Ce qu'on cherche (les 5 points) : 1. phrases et mots difficiles ; 2. dosage trop lourd ou trop léger ; 3. trous (un exercice demande ce que ni le cours ni les prérequis ne donnent) ; 4. messages d'erreur qui ne permettent pas d'avancer ; 5. incohérences (mot ou notation qui change, mot utilisé avant d'être expliqué).
+**Rapport seulement : on ne touche à aucun cours**, Clément décide (correction ensuite avec `plus-ou-moins-ecrire-un-cours`).
 
-Fichiers : `profils.md` (les 3 élèves), `prof.md` (consigne du prof), `rapport.md` (modèle). Commandes : `npx tsx scripts/eleves/cli.ts …` (code dans `scripts/eleves/`).
+Ce qu'on cherche : 1. phrases et mots difficiles ; 2. dosage trop lourd ou trop léger ; 3. trous (un exercice demande ce que ni le cours ni les prérequis ne donnent) ; 4. messages d'erreur qui ne permettent pas d'avancer ; 5. incohérences (mot ou notation qui change, mot utilisé avant d'être expliqué) ; 6. erreurs de maths ; 7. forme (couleurs, lisibilité, écran trop long) ; 8. cours peu intuitif ou décourageant.
+
+Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-designer.md` (consignes), `rapport.md` (modèle). Commandes : `npx tsx scripts/eleves/cli.ts …` (code dans `scripts/eleves/`).
+
+**Verdict** en tête du rapport : **vert** (rien de bloquant, au plus des détails), **orange** (à corriger avant de montrer aux élèves, sans urgence), **rouge** (faux en maths, cours qui casse, trou qui bloque l'élève faible). Le fichier du rapport finit par `-audit.md` : le garde-fou GitHub le cherche pour tout cours nouveau ou modifié d'une pull request.
+
+**Jetons** : noter l'heure de début (`date -u +%FT%TZ`) ; à la fin, `npx tsx scripts/jetons.ts --etapes "Audit@<heure>"` donne le détail (par sous-agent) ; le recopier en section 7.
 
 ## Marche à suivre
 
@@ -19,11 +28,19 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md` (consigne du prof), `rapport
    npx tsx scripts/eleves/cli.ts cours --dossier D <courseId> --graine <n>
    npx tsx scripts/eleves/cli.ts messages --dossier D <courseId> --graine <n>
    ```
+   Puis les parcours et les captures (le cours doit être inscrit dans l'appli) :
+   ```bash
+   PARCOURS_COURSES=<courseId> PARCOURS_DIR=D/parcours npm run parcours 2>&1 | grep -E "✓|✘|passed|failed"
+   CAPTURE_COURSES=<courseId> CAPTURE_DIR=D/captures npx playwright test captures --trace off 2>&1 | tail -3
+   ```
+   Un parcours rouge (cours qui casse, validé en se trompant toujours…) : verdict **rouge**, le dire tout de suite, inutile de lancer les agents.
    `preparer` écrit `connaissances-<profil>.md` (ce que l'élève sait : 90 / 50 / 25 % des `acquis.md` des cours précédents, tirés avec la graine), `oublies-<profil>.md` (pour le rapport seulement), `session-<profil>.json` et `mesures.json` (dosage du cours et moyenne de tous les cours). Graine : la date (ex. 20261203), notée dans le rapport.
 
-2. **Lancer en parallèle** (un seul message, 4 appels Agent, en arrière-plan) :
+2. **Lancer en parallèle** (un seul message, 6 appels Agent, en arrière-plan) :
    - 3 × `subagent_type: eleve-ia` : premier message = le profil de `profils.md` avec ses connaissances, puis le premier écran (`pas --profil <p>` sans réponse).
    - 1 prof : agent général, `model: sonnet`, message de `prof.md`.
+   - 1 designer : agent général, `model: sonnet`, message de `designer.md`.
+   - 1 game designer : agent général, `model: sonnet`, message de `game-designer.md`.
    L'élève n'a aucun outil : il ne lit que ce qu'on lui envoie, jamais la fiche.
 
 3. **Faire jouer chaque élève**, jusqu'à `FIN` :
@@ -35,7 +52,7 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md` (consigne du prof), `rapport
 
 4. **Tous les messages d'erreur.** Envoyer `messages.md` (par paquets de 5 questions) aux élèves **faible** et **moyen** : « Pour chaque cas : tu as répondu ceci, l'appli t'a dit cela. Comprends-tu pourquoi c'est faux et quoi faire ? oui / un peu / non, en citant ». Chaque message du cours reçoit un verdict.
 
-5. **Rapport** : `docs/modules/NN-nom/<courseId>/tests/AAAA-MM-JJ.md` selon `rapport.md`, sections 0 à 7. Problèmes du plus grave au moins grave, chacun avec écran, phrase exacte, un des 5 types, élèves concernés, réécriture proposée. Dosage : comparer `mesures.json` (cours / moyenne ; une fois la norme écrite, ses repères). Prérequis : avis du prof + exercices où un élève a bloqué faute d'un savoir absent de `prerequis.md`. Coût réel : `total_tokens` et nombre d'outils de chaque sous-agent, lus dans les résultats de l'outil Agent.
+5. **Rapport** : `docs/modules/NN-nom/<courseId>/tests/AAAA-MM-JJ-audit.md` selon `rapport.md`, verdict puis sections 0 à 7. Problèmes du plus grave au moins grave, chacun avec écran, phrase exacte, un des types, qui l’a vu, réécriture proposée. Dosage : comparer `mesures.json` (cours / moyenne ; une fois la norme écrite, ses repères). Prérequis : avis du prof + exercices où un élève a bloqué faute d'un savoir absent de `prerequis.md`. Coût réel : le tableau de `scripts/jetons.ts` (voir **Jetons**).
    Commit du rapport seul, push ; à Clément : résumé (3 problèmes principaux) + chemin du rapport. `git diff --stat` ne doit toucher que `tests/`.
 
 Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`, un rapport par cours, puis `docs/modules/NN-nom/tests-module-AAAA-MM-JJ.md` pour les problèmes qui traversent plusieurs cours.

@@ -2,6 +2,7 @@ name: Tests et mise en ligne
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -21,6 +22,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+
+  audit:
+    name: Audit des cours modifiés
+    # Garde-fou : tout cours ajouté ou modifié par la pull request a son rapport d'audit (docs/modules/NN-nom/<cours>/tests/*-audit.md)
+    # dans la même pull request. Étiquette « sans-audit » sur la pull request : contrôle sauté (petite retouche décidée par Clément).
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'sans-audit')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Chaque cours modifié a son rapport d'audit
+        run: |
+          git diff --name-only "${{ github.event.pull_request.base.sha }}"...HEAD > changed.txt
+          manque=0
+          for f in $(grep -E '^packages/engine/src/courses/[^/]+/[^/]+\.ts$' changed.txt); do
+            id=$(basename "$f" .ts)
+            dir=$(ls -d docs/modules/*/"$id" 2>/dev/null | head -1)
+            [ -z "$dir" ] && continue  # fichier commun (index, shared…) : pas un cours
+            if grep -qE "^$dir/tests/[^/]+-audit\.md$" changed.txt; then
+              echo "✓ $id : rapport d'audit présent"
+            else
+              echo "::error::Le cours $id est modifié sans rapport d'audit ($dir/tests/AAAA-MM-JJ-audit.md). Skill : plus-ou-moins-tester-un-cours-avec-des-eleves."
+              manque=1
+            fi
+          done
+          exit $manque
 
   parcours:
     name: Parcours des cours et captures

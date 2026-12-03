@@ -1,9 +1,11 @@
-# Modèle de rapport — `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ.md`
+# Modèle de rapport — `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ-audit.md`
 
 ```markdown
-# Test élèves IA — <titre du cours> (`<courseId>`) — AAAA-MM-JJ
+# Audit — <titre du cours> (`<courseId>`) — AAAA-MM-JJ
 
-Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof : agent général, Sonnet.
+**Verdict : vert | orange | rouge** — <une phrase : pourquoi>.
+
+Graine : <n>. Parcours : 4 profils. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof, designer, game designer : agents généraux, Sonnet.
 
 ## 0. Depuis le dernier test
 (Seulement s'il y a un rapport précédent : `tests/<date>.md`.)
@@ -12,6 +14,7 @@ Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof : agent 
 - Nouveau : …
 
 ## 1. Résumé
+- Parcours : ne se trompe jamais / une fois sur deux / toujours → résultat de chacun ; prof : débordement, défilement, mots, place de la bonne réponse.
 - Fort : réussite x/y, a décroché à … (ou jamais).
 - Moyen : …
 - Faible : …
@@ -21,7 +24,8 @@ Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof : agent 
 ## 2. Problèmes, du plus grave au moins grave
 ### P1 — <titre court>
 - Écran : n — « phrase exacte »
-- Type : phrases et mots | dosage | trou | message d'erreur | incohérence
+- Type : phrases et mots | dosage | trou | message d'erreur | incohérence | maths | forme | intuitif et agréable
+- Vu par : élève … | prof | designer | game designer | parcours
 - Élèves concernés : …
 - Pourquoi : …
 - Réécriture proposée : « … »
@@ -35,8 +39,10 @@ Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqu
 - Manquants dans `prerequis.md` : …
 - Absents des acquis précédents : …
 
-## 5. Avis du prof
-…
+## 5. Avis du prof, du designer et du game designer
+- Prof : …
+- Designer : …
+- Game designer : …
 
 ## 6. Annexe
 ### Parcours
@@ -47,9 +53,7 @@ Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqu
 - Fort : … — Moyen : … — Faible : … (de `oublies-<profil>.md`)
 
 ## 7. Coût réel
-| Sous-agent | Tokens | Actions (outils) |
-|---|---|---|
-Total : … tokens.
+(tableau de `npx tsx scripts/jetons.ts --etapes "Audit@<heure de début>"`)
 ```
 
 Rapport seulement : aucune modification du cours ; Clément décide.
