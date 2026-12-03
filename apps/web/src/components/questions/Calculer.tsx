@@ -99,6 +99,7 @@ export function Calculer({ q, course, locked, onAnswer, header, footer, texts }:
       header={header}
       footer={footer}
       locked={locked}
+      follow={`${lines.length}|${typed}|${fb?.kind ?? ''}|${hintOpen}|${picks.length}`}
       foot={
         writing ? (
           <div className="q-pad">
