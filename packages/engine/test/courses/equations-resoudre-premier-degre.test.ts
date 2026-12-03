@@ -65,7 +65,10 @@ describe('Cours 4 — Résoudre ax + b = c', () => {
       ({ correct, unfinished: false, errorType: null, errorFamily: null, given, expected: '' }) as Outcome;
     expect(c.feedbackText?.(q(2, 3, 2), o('4'))).toContain('il reste à diviser');
     expect(c.feedbackText?.(q(2, 3, 2), o('5'))).toContain('7 − 3 = 4, et non 7 + 3');
-    expect(c.feedbackText?.(q(2, 4, 3), o('1'))).toContain('On ne divise pas un seul terme');
+    expect(c.feedbackText?.(q(2, 4, 3), o('1'))).toContain('Tu as divisé seulement 10 par 2');
+    // b négatif : le message dit « ajouter », jamais « retirer −4 »
+    expect(c.feedbackText?.(q(2, -4, 3), o('5'))).toContain('il faut ajouter 4 des deux côtés');
+    expect(c.feedbackText?.(q(2, -4, 3), o('-1'))).toContain('Il faut ajouter 4 des deux côtés');
     expect(c.feedbackText?.(q(-2, 4, -3), o('3'))).toContain('contraires');
     expect(c.feedbackText?.(q(2, 3, 2), o('100'))).toContain('x = 2');
     expect(c.feedbackText?.(q(2, 3, 2), o('2', true))).toBeNull();
