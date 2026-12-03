@@ -310,6 +310,8 @@ export function ActivityScreen({ kind, items, chip, record, confirmQuit, onEnd, 
   }
 
   const course = getCourse(step.item.courseId);
+  // tests bout en bout seulement (build VITE_E2E) : le parcours automatique lit la question à l'écran pour y répondre
+  if (import.meta.env.VITE_E2E === '1') (window as unknown as { __pomQuestion?: unknown }).__pomQuestion = step.question;
   const footer =
     view.phase === 'feedback' ? (
       <>

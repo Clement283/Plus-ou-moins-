@@ -73,6 +73,8 @@ export type Question =
       start: Equation;
       /** Exemple guidé : l'aide (l'étape du cours) est affichée d'office à chaque ligne. */
       guided?: true;
+      /** Consigne propre au cours (à la place de « Résous cette équation… ») : ex. un facteur d'un produit nul. */
+      consigne?: string;
     }
   | CalculerQuestion
   | IntervalleQuestion

@@ -143,7 +143,12 @@ const solutionsQ = (ex: Exercise): Question =>
 const customQuestion: CourseDef['customQuestion'] = (kind, ctx) => {
   const trap = errors.find((x) => x.id === ctx.trapErrorType);
   const ex = trap ? trap.trap(ctx.level, ctx.rng) : generate(ctx.level, ctx.rng);
-  if (kind === 'resoudre') return { kind: 'resoudre', ex, start: factorEq(ex) };
+  if (kind === 'resoudre') {
+    // l'équation à résoudre est un facteur du produit : la consigne le dit
+    const f = fac(ex);
+    const consigne = `Dans ${productText(m(ex))}, cherche quand le facteur ${factorText(f.a, f.b)} vaut 0 : résous ${factorText(f.a, f.b)} = 0, ligne par ligne, jusqu'à avoir x tout seul.`;
+    return { kind: 'resoudre', ex, start: factorEq(ex), consigne };
+  }
   return kind === 'solutions' ? solutionsQ(ex) : saisieQ(ex);
 };
 

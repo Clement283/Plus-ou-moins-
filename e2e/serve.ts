@@ -30,6 +30,8 @@ function createUser(name: string, role: 'eleve' | 'suiveur', follows?: string): 
   return { id, code };
 }
 
+// VITE_E2E : l'appli expose la question à l'écran (window.__pomQuestion) au parcours automatique (jamais en ligne)
+process.env.VITE_E2E = '1';
 if (process.env.SKIP_BUILD !== '1') run('npm', ['run', 'build', '-w', 'web'], ROOT);
 
 run('npx', ['tsx', 'scripts/embed-assets.ts'], ROOT); // la PWA est embarquée dans le Worker
@@ -56,9 +58,15 @@ const accounts: Accounts = {
   tess: createUser('Tess', 'eleve'),
   apercu: createUser('Aperçu', 'eleve'),
   capture: createUser('Capture', 'eleve'),
+  parcours: {
+    jamais: createUser('Parcours jamais', 'eleve'),
+    moitie: createUser('Parcours moitié', 'eleve'),
+    toujours: createUser('Parcours toujours', 'eleve'),
+    prof: createUser('Parcours prof', 'eleve'),
+  },
 };
-// Comptes « aperçu » : tous les cours ouverts, Essais compris (tous-les-cours.spec.ts, captures.spec.ts).
-run('npx', ['wrangler', 'd1', 'execute', 'plus-ou-moins', '--local', '--command', `UPDATE users SET apercu=1 WHERE id IN ('${accounts.apercu.id}', '${accounts.capture.id}')`], API);
+// Comptes « aperçu » : tous les cours ouverts, Essais compris (tous-les-cours.spec.ts, captures.spec.ts, parcours.spec.ts).
+run('npx', ['wrangler', 'd1', 'execute', 'plus-ou-moins', '--local', '--command', `UPDATE users SET apercu=1 WHERE id IN (${[accounts.apercu, accounts.capture, ...Object.values(accounts.parcours)].map((a) => `'${a.id}'`).join(', ')})`], API);
 writeFileSync(ACCOUNTS_FILE, JSON.stringify(accounts));
 
 const dev = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', PORT], { cwd: API, stdio: 'inherit' });

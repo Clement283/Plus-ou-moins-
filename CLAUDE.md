@@ -10,12 +10,13 @@
 - Pull request : tests (`npm ci`, `npm test`).
 - Fusion dans `main` : tests, puis si verts : migrations D1 + `npm run deploy` (Cloudflare). Secret GitHub : `CLOUDFLARE_API_TOKEN`.
 - Pas de déploiement à la main depuis une session (réseau Cloudflare bloqué). Échec : lire l'étape rouge dans l'onglet *Actions*. Détails : `docs/deploiement.md`.
-- Pull request touchant l'appli ou les cours : tous les tests e2e (chaque cours joué en entier) + captures des cours modifiés (lien en commentaire de la PR). Après la mise en ligne : vérification que le site répond. Bouton *Run workflow* de l'onglet Actions : « Captures d'un cours ».
+- Pull request touchant l'appli ou les cours : tous les tests e2e (chaque cours joué en entier, et parcours automatiques à 4 profils sur tous les cours : rapports sur la page du lancement) + captures des cours modifiés (lien en commentaire de la PR). Après la mise en ligne : vérification que le site répond. Bouton *Run workflow* de l'onglet Actions : « Captures d'un cours ».
 
 ## Modules et cours (organisation des documents)
 - Registre : `docs/modules.md` (ordre des modules). Un module = `docs/modules/NN-nom/` avec `module.md` (descriptif global, points importants, liste des cours) et un sous-dossier par cours `<id>/` avec `fiche.md` (points importants en haut, fiche dessous), `acquis.md` (ce que l'élève a appris), `prerequis.md` (ce qu'il faut savoir avant) et `tests/` (rapports des élèves IA).
 - Écrire un cours : lire `docs/modules.md`, le `module.md` de chaque module précédent et du module courant, l'`acquis.md` de chaque cours précédent (à défaut `head -n 12` de sa `fiche.md`), puis la fiche du cours. Skills : `plus-ou-moins-creer-un-module-de-cours`, `plus-ou-moins-ecrire-un-cours`.
-- Tester un cours avec des élèves IA : skill `plus-ou-moins-tester-un-cours-avec-des-eleves` ; rapports dans `docs/modules/NN-nom/<cours>/tests/`. Rapport seulement : aucune correction sans le go de Clément.
+- **Audit d'un cours** (obligatoire avant la pull request d'un cours nouveau ou modifié, étape du skill d'écriture) : skill `plus-ou-moins-tester-un-cours-avec-des-eleves` (parcours, élèves IA, prof, designer, game designer) ; rapport `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ-audit.md` (résumé lisible en 30 s, détail dans `…-audit-detail.md`), verdict vert / orange / rouge. Sans ce rapport, la pull request est rouge (étiquette `sans-audit` pour une petite retouche). Rapport seulement : aucune correction sans le go de Clément. Jetons d'une session : `npx tsx scripts/jetons.ts --etapes "Nom@heure,…"`.
+- Parcours automatiques d'un cours (4 profils : ne se trompe jamais, une fois sur deux, toujours, prof qui contrôle chaque écran) : `PARCOURS_COURSES=<cours> npm run parcours` → rapport `parcours/<cours>.md`. Pour juger un cours écrit par une autre IA ; détails en tête de `e2e/parcours.spec.ts`.
 - `docs/validation/` = archives (plans d'origine des modules 3, 5, 7, décisions d'écrans) : ne pas les lire en entier.
 - Avancement : `docs/superpowers/plans/2026-11-22-etape-1-avancement.md` (lire la fin).
 

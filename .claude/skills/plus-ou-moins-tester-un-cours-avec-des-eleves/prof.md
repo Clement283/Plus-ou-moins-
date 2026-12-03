@@ -10,6 +10,8 @@ Message à lui donner (remplacer les chemins) :
 > 3. Mots et notations conformes au programme de seconde ; une même chose toujours nommée pareil.
 > 4. Ordre logique : rien d'utilisé avant d'être expliqué.
 > 5. Nombre de notions nouvelles : raisonnable pour un cours ?
-> Réponds en moins de 400 mots : une liste de problèmes (écran, phrase, pourquoi, proposition), du plus grave au moins grave, puis un avis général en deux phrases. Ne modifie aucun fichier.
+> 6. **Juste** : chaque phrase, exemple, encadré et message d'erreur est-il mathématiquement exact (aucun abus, aucun cas oublié) ?
+> 7. **À la portée d'un élève de 15 ans** (seconde, dyslexique) : mots, longueur des phrases, étapes sautées, explication qui suppose ce qu'elle doit montrer.
+> Réponds en moins de 450 mots : une liste de problèmes (écran, phrase, pourquoi, proposition), du plus grave au moins grave, puis un avis général en deux phrases. Ne modifie aucun fichier.
 
 `cours.md` : écrire avant de lancer le prof, en jouant le cours avec les bonnes réponses (voir SKILL.md, étape 1).

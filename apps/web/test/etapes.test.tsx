@@ -299,3 +299,16 @@ describe('Etapes : la scène « après » le toucher', () => {
     expect(t.$('.stage')!.textContent).toContain('4 × (−3)');
   });
 });
+
+describe('Etapes : surlignage de la dernière ligne', () => {
+  const lines = (...calcs: { t: string; hl?: true }[][]): EtapeStep => ({ text: 'Une phrase.', scene: { layout: 'lines', calcs: calcs.map((tokens) => ({ tokens })) } });
+  it('dernière ligne sans morceau surligné : surlignée en entier', () => {
+    const t = setup([lines([{ t: 'x + 3 = 7' }], [{ t: 'x = 4' }])]);
+    expect(t.$$('.stage__calc--last').map((e) => e.textContent)).toEqual(['x = 4']);
+  });
+  it('dernière ligne avec ses morceaux surlignés : eux seuls (pas toute la ligne)', () => {
+    const t = setup([lines([{ t: 'x + 9 = 4' }], [{ t: 'x + 9 ' }, { t: '− 9', hl: true }, { t: ' = 4 ' }, { t: '− 9', hl: true }])]);
+    expect(t.$('.stage__calc--last')).toBeNull();
+    expect(t.$$('.stage .scene-hl').map((e) => e.textContent)).toEqual(['− 9', '− 9']);
+  });
+});

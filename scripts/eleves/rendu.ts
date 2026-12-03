@@ -203,7 +203,7 @@ export function questionTexte(item: QuestionItem, q: Question): EcranTexte {
       break;
     case 'resoudre':
       // Même consigne que l'appli (Resoudre.tsx) : équation ou inéquation selon le signe de départ.
-      lignes.push(consigne(`Résous ${q.start.rel !== '=' ? 'cette inéquation' : 'cette équation'} : écris chaque ligne, jusqu'à avoir x tout seul.`), `[Affiché : ${latexTexte(promptOf(q))}]`);
+      lignes.push(consigne(q.consigne ?? `Résous ${q.start.rel !== '=' ? 'cette inéquation' : 'cette équation'} : écris chaque ligne, jusqu'à avoir x tout seul.`), `[Affiché : ${latexTexte(promptOf(q))}]`);
       format = 'tes lignes de résolution (une par ligne), jusqu’à avoir x tout seul';
       break;
     case 'intervalle':

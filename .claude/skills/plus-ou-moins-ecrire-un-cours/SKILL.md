@@ -67,6 +67,19 @@ Une action remplace « Suite » : erreur → message court, elle réessaie, rien
 
 À ne pas faire : un écran sans phrase ; un exemple guidé sans le calcul de départ ; un calcul découpé en boutons ; un cours où elle lit plus qu'elle ne fait ; trois écrans qui disent la même chose ; une comparaison où rien ne se confond ; une phrase à deux trous.
 
+
+## Ce que l'audit vérifiera (à respecter dès l'écriture)
+
+Chaque cours est audité avant sa pull request (étape 8 de la Méthode). L'audit **confirme** : un cours écrit selon ce skill doit revenir **vert**. Vérifier soi-même, avant l'audit :
+- **Ça marche** : sans erreur, le cours finit « validé » ; en se trompant toujours, jamais ; chaque mauvaise réponse a son message (parcours automatiques à 4 profils).
+- **Juste** : chaque phrase, exemple, encadré et message est exact en maths, sans abus ni cas oublié.
+- **Conforme** : le cours enseigne ses acquis (fiche), ni plus ni moins, avec les mots et notations du programme de seconde ; rien d'utilisé avant d'être expliqué.
+- **À la portée d'un élève de 15 ans**, dyslexique : phrases courtes, mots expliqués à leur première apparition, aucune étape sautée.
+- **Écran de téléphone** (390 × 664) : rien ne déborde en largeur ; un écran de leçon tient sans faire défiler (40 px au plus) ; **90 mots au plus par écran** ; la bonne réponse des questions à choix **change de place** d'une question à l'autre.
+- **Couleurs** : la règle du tableau ci-dessus, sans exception (aucune couleur qui donne la réponse pendant une question).
+- **Intuitif et agréable** : à chaque écran on sait quoi faire sans réfléchir ; l'accroche donne envie ; un message d'erreur aide, ne juge pas, et **ne se répète pas à l'identique** d'un exercice de fin à l'autre quand l'erreur diffère ; l'élève qui se trompe souvent repart toujours.
+- **Pas de design nouveau** : on réutilise les écrans du catalogue. Le coût d'un cours est de l'écriture, pas du design.
+
 ## Méthode
 
 La qualité d'abord, mais **court** : un cours compte une quinzaine d'écrans, exercices compris.
@@ -86,9 +99,23 @@ La qualité d'abord, mais **court** : un cours compte une quinzaine d'écrans, e
    - `acquis.md` : ce que l'élève sait faire à la fin, une compétence vérifiable par ligne avec un exemple (« ## Je sais faire »), puis « ## Mots nouveaux » (mot : sens en mots simples).
    - `prerequis.md` : ce que le cours utilise **sans l'enseigner**. Reprendre **chaque exercice** (leçon, exemple guidé, exercices de fin, tous niveaux) et se demander « que faut-il savoir faire pour réussir ça ? ». Une ligne par point, avec un exemple et l'origine : `— *Module › titre du cours*` (une ligne d'un `acquis.md` précédent) ou `— *collège*`. **Un prérequis qui n'est dans aucun `acquis.md` précédent ni du collège est un trou** : le rappeler dans le cours ou le signaler au porteur du projet.
    - Compléter la section « Points importants » en haut de la fiche (pièges, écarts et choix, « Dans l'appli » ; format dans `modele-fiche.md`) ; si c'est le dernier cours du module, compléter aussi le `module.md`.
-7. À la fin, la suite complète une fois : `npm test 2>&1 | tail -8`. Si le cours allonge le calcul, vérifier la largeur du téléphone comme `apps/web/test/c05.test.tsx`.
-8. Rendre compte en quelques lignes : écrans, choix faits sans document, reste à faire. Mise en ligne **par lot** de cours. Même échec 3 fois de suite : s'arrêter et le dire.
-9. **Avant de dire qu'une pull request est « à jour », lire son état** (`merged`). Si elle a été fusionnée, tout ce qui est poussé ensuite sur la branche n'est dans aucune pull request : remettre la branche à jour avec `main` (`git merge origin/main`) et ouvrir une **nouvelle** pull request. Un cours n'est « en ligne » que lorsque le commit du build, affiché en bas du suivi, est celui de `main`.
+6 bis. **Go du porteur du projet sur le contenu, avant tout test du cours** : lui envoyer un résumé de 10 lignes au plus, puis **s'arrêter et attendre sa réponse** :
+   - ce qu'on apprend (les règles, en une phrase chacune) ;
+   - ce qu'on retient (la fiche mémo) ;
+   - le déroulé (accroche, nombre d'écrans, petites questions, exercices de fin) ;
+   - les choix faits sans document.
+   Il corrige ou valide ; sans son go, ne lancer ni parcours ni audit.
+7. Après le go, la suite complète une fois : `npm test 2>&1 | tail -8`. Si le cours allonge le calcul, vérifier la largeur du téléphone comme `apps/web/test/c05.test.tsx`. Puis les **parcours automatiques** du cours : `PARCOURS_COURSES=<id> npm run parcours 2>&1 | grep -E "✓|✘|passed|failed"` (4 profils verts ; lire `parcours/<id>.md` : défilement, mots, place de la bonne réponse, messages répétés) ; corriger avant l'audit.
+8. **Audit (obligatoire, avant la pull request)** : appliquer `plus-ou-moins-tester-un-cours-avec-des-eleves` sur le cours, **depuis la conversation principale**, avec des sous-agents neufs (jamais l'assistant qui a écrit le cours : un œil neuf). Rapport `docs/modules/NN-nom/<id>/tests/AAAA-MM-JJ-audit.md` (résumé de 30 secondes pour le porteur du projet) et `…-audit-detail.md` (détail pour corriger). Verdict vert : continuer. Orange ou rouge, deux go du porteur du projet :
+   1. **Avant de corriger** : le résumé de l'audit (captures annotées des écrans à modifier) ; il dit oui ou non pour chaque écran. Ne corriger **que ce qu'il valide**.
+   2. **Après avoir corrigé, avant tout push** : lui montrer la capture de chaque écran modifié (`CAPTURE_COURSES=<id> npx playwright test captures`, seulement les écrans touchés). **Rien n'est poussé sur GitHub sans ce go.** Puis relancer les parcours, commit, push. **On ne refait pas l'audit** (élèves, prof, designer, game designer) après les corrections, sauf demande : GitHub rejoue tous les cours à la pull request. **Sans ce rapport, les tests de la pull request sont rouges** (garde-fou GitHub).
+9. **Jetons** : noter l'heure (`date -u +%FT%TZ`) **au début** du travail, **au début de l'audit** et **au début des corrections** ; à la fin :
+   ```bash
+   npx tsx scripts/jetons.ts --etapes "Écriture@<h1>,Audit@<h2>,Corrections@<h3>"
+   ```
+   Le tableau (par étape : lecture, écriture, commandes, chaque sous-agent) va dans le compte rendu au porteur du projet et dans la section 7 du détail de l'audit (une ligne de coût dans le résumé). Repère : l'écriture d'un cours (fiche comprise) coûte environ 100 000 jetons sur Sonnet (mesure du 2026-11-26) ; un écart fort se signale avec sa cause.
+10. Rendre compte en quelques lignes : écrans, choix faits sans document, verdict de l'audit, jetons, reste à faire. Mise en ligne **par lot** de cours. Même échec 3 fois de suite : s'arrêter et le dire.
+11. **Avant de dire qu'une pull request est « à jour », lire son état** (`merged`). Si elle a été fusionnée, tout ce qui est poussé ensuite sur la branche n'est dans aucune pull request : remettre la branche à jour avec `main` (`git merge origin/main`) et ouvrir une **nouvelle** pull request. Un cours n'est « en ligne » que lorsque le commit du build, affiché en bas du suivi, est celui de `main`.
 
 ## Mode maquette (rare)
 

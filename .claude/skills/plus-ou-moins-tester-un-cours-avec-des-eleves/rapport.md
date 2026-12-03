@@ -1,9 +1,33 @@
-# Modèle de rapport — `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ.md`
+# Modèles de rapport
+
+## 1. Résumé pour Clément — `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ-audit.md`
+
+Lisible en 30 secondes : 15 lignes au plus, 5 points à corriger au plus, une ligne chacun. Verdict vert : « À corriger : rien » et les détails mineurs.
 
 ```markdown
-# Test élèves IA — <titre du cours> (`<courseId>`) — AAAA-MM-JJ
+# Audit cours N — <titre> — AAAA-MM-JJ
 
-Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof : agent général, Sonnet.
+**🟢 Vert | 🟠 Orange | 🔴 Rouge** : <une phrase>.
+
+À corriger :
+1. **Écran n** : <problème en quelques mots>. → <correction proposée>.
+2. …
+
+<img src="AAAA-MM-JJ-captures/ecran-NN.png" width="190"> <img src="AAAA-MM-JJ-captures/ecran-MM.png" width="190">  (captures annotées par `annoter.py`)
+
+Détails mineurs : <nombre> (<thèmes en quelques mots>). Tout est dans `AAAA-MM-JJ-audit-detail.md`.
+
+Élèves IA : <x> sur 3 réussissent (<une précision>). Coût : <n> M jetons.
+```
+
+## 2. Détail pour corriger — `…/tests/AAAA-MM-JJ-audit-detail.md`
+
+```markdown
+# Audit — détail (pour corriger) — <titre du cours> (`<courseId>`) — AAAA-MM-JJ
+
+**Verdict : vert | orange | rouge** — <une phrase : pourquoi>.
+
+Graine : <n>. Parcours : 4 profils. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof, designer, game designer : agents généraux, Sonnet.
 
 ## 0. Depuis le dernier test
 (Seulement s'il y a un rapport précédent : `tests/<date>.md`.)
@@ -12,6 +36,7 @@ Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof : agent 
 - Nouveau : …
 
 ## 1. Résumé
+- Parcours : ne se trompe jamais / une fois sur deux / toujours → résultat de chacun ; prof : débordement, défilement, mots, place de la bonne réponse.
 - Fort : réussite x/y, a décroché à … (ou jamais).
 - Moyen : …
 - Faible : …
@@ -21,7 +46,8 @@ Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof : agent 
 ## 2. Problèmes, du plus grave au moins grave
 ### P1 — <titre court>
 - Écran : n — « phrase exacte »
-- Type : phrases et mots | dosage | trou | message d'erreur | incohérence
+- Type : phrases et mots | dosage | trou | message d'erreur | incohérence | maths | forme | intuitif et agréable
+- Vu par : élève … | prof | designer | game designer | parcours
 - Élèves concernés : …
 - Pourquoi : …
 - Réécriture proposée : « … »
@@ -35,8 +61,10 @@ Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqu
 - Manquants dans `prerequis.md` : …
 - Absents des acquis précédents : …
 
-## 5. Avis du prof
-…
+## 5. Avis du prof, du designer et du game designer
+- Prof : …
+- Designer : …
+- Game designer : …
 
 ## 6. Annexe
 ### Parcours
@@ -47,9 +75,7 @@ Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqu
 - Fort : … — Moyen : … — Faible : … (de `oublies-<profil>.md`)
 
 ## 7. Coût réel
-| Sous-agent | Tokens | Actions (outils) |
-|---|---|---|
-Total : … tokens.
+(tableau de `npx tsx scripts/jetons.ts --etapes "Audit@<heure de début>"`)
 ```
 
 Rapport seulement : aucune modification du cours ; Clément décide.

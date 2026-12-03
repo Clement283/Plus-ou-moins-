@@ -8,6 +8,12 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { getCourse, type AppEvent, type EtapeStep, type Question, type Rational } from '@pom/engine';
 import { scenario } from './fixtures';
 import { bonneReponse } from '../scripts/eleves/corriger';
+import { tableauSolution } from '../packages/engine/src/exercises/tableau';
+
+/** Les touches d'un nombre (rationnel) : « −3 », « 5/2 ». */
+const ratKeys = (r: Rational): string => `${r.n < 0 ? '−' : ''}${Math.abs(r.n)}${r.d === 1 ? '' : `/${r.d}`}`;
+/** Les boutons du symbole retourné (cours 8), par leur nom lu. */
+const FLIP_LABEL: Record<string, string> = { '<': 'inférieur', '>': 'supérieur', '<=': 'inférieur ou égal', '>=': 'supérieur ou égal' };
 
 const isSign = (s: string | undefined): boolean => s === '+' || s === '−' || s === '×' || s === '÷';
 
@@ -39,7 +45,7 @@ export const NOTE_FIRST = 'Un calcul du même genre reviendra plus loin, et celu
  * (défaut), `'stay'` reste sur l'écran d'échauffement.
  */
 export async function login(page: Page, code: string, role: 'eleve' | 'suiveur' = 'eleve', warmup: 'skip' | 'stay' = 'skip'): Promise<void> {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' }); // pas « load » : un fichier secondaire en attente (police…) bloquait 10 min en CI
   await page.getByLabel('Ton code').fill(code);
   await page.getByRole('button', { name: 'Entrer' }).click();
   if (role === 'suiveur') return void (await expect(page.locator('main[data-screen="suivi"]')).toBeVisible());
@@ -204,15 +210,98 @@ async function answerPart(page: Page, q: Question, wrong = false): Promise<void>
       return;
     case 'calculer':
     case 'resoudre': {
-      // la méthode du cours, ligne par ligne, au clavier collé en bas (clic envoyé à la touche) ; calculer : puis « Oui » ou « Non »
+      // la méthode du cours, ligne par ligne, au clavier collé en bas (clic envoyé à la touche) ; calculer : puis « Oui » ou « Non ».
+      // Exprès faux : resoudre, une 1re ligne fausse (« +1 » ajouté) puis effacée ; calculer, la mauvaise réponse à « solution ? » d'abord.
       const pad = page.locator(q.kind === 'calculer' ? '.keypad--expr' : '.keypad--line');
+      const key = (ch: string) => pad.locator(`button:text-is("${ch === '/' ? '÷' : ch}")`).dispatchEvent('click');
       const lines = bonneReponse(q).split('\n');
       const verdict = q.kind === 'calculer' ? lines.pop()! : null;
-      for (const line of lines) {
-        for (const ch of line.replace(/\s+/g, '')) await pad.locator(`button:text-is("${ch}")`).dispatchEvent('click');
+      for (const [i, line] of lines.entries()) {
+        const chars = [...line.replace(/\s+/g, '')];
+        if (wrong && q.kind === 'resoudre' && i === 0) {
+          for (const ch of [...chars, '+', '1']) await key(ch);
+          await pad.getByRole('button', { name: 'Valider' }).dispatchEvent('click');
+          await expect(page.locator('.q-pad .alert--error')).toBeVisible();
+          for (const _ of [...chars, '+', '1']) await pad.getByRole('button', { name: 'effacer' }).dispatchEvent('click');
+        }
+        for (const ch of chars) await key(ch);
         await pad.getByRole('button', { name: 'Valider' }).dispatchEvent('click');
       }
-      if (verdict) await page.locator('.choice', { hasText: verdict === 'solution' ? 'Oui' : 'Non' }).click();
+      if (verdict) {
+        const right = verdict === 'solution' ? 'Oui' : 'Non';
+        if (wrong) await page.locator('.choice', { hasText: right === 'Oui' ? 'Non' : 'Oui' }).click();
+        await page.locator('.choice', { hasText: right }).click();
+      }
+      return;
+    }
+    case 'solutions': {
+      // une valeur par case ; exprès faux : un « 1 » de trop à la 1re
+      const pad = page.locator('.keypad--table');
+      for (const [i, v] of q.roots.entries()) {
+        await page.getByRole('button', { name: `Solution ${i + 1}`, exact: true }).click();
+        for (const ch of ratKeys(v) + (wrong && i === 0 ? '1' : '')) await pad.getByRole('button', { name: ch, exact: true }).dispatchEvent('click');
+      }
+      await pad.getByRole('button', { name: /^(Valider|Vérifier)$/ }).dispatchEvent('click');
+      return;
+    }
+    case 'intervalle': {
+      // le symbole retourné (cours 8), puis chaque intervalle : crochets, bornes ; exprès faux : un crochet retourné à tort
+      if (q.flip) {
+        const other = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' }[q.flip.answer];
+        await page.getByRole('button', { name: FLIP_LABEL[wrong ? other : q.flip.answer], exact: true }).click();
+      }
+      const pad = page.locator('.keypad--interval');
+      const tap = async (ks: string[]) => { for (const k of ks) await pad.locator(`button:text-is("${k}")`).dispatchEvent('click'); };
+      const parts = [q.expected, ...(q.expected2 ? [q.expected2] : [])];
+      for (const [k, iv] of parts.entries()) {
+        const sfx = k === 1 ? ' du 2e intervalle' : '';
+        if (k === 1) await page.getByRole('button', { name: '∪ Relier un autre intervalle' }).click();
+        let left = iv.lo === null ? ']' : iv.loClosed ? '[' : ']';
+        let right = iv.hi === null ? '[' : iv.hiClosed ? ']' : '[';
+        if (wrong && k === 0) {
+          if (iv.lo !== null) left = left === '[' ? ']' : '[';
+          else right = right === '[' ? ']' : '[';
+        }
+        if (left !== '[') await page.getByRole('button', { name: `Crochet de gauche${sfx}`, exact: true }).click();
+        if (right !== ']') await page.getByRole('button', { name: `Crochet de droite${sfx}`, exact: true }).click();
+        await page.getByRole('button', { name: `Borne de gauche${sfx}`, exact: true }).click();
+        await tap(iv.lo === null ? ['−∞'] : [...ratKeys(iv.lo)]);
+        await page.getByRole('button', { name: `Borne de droite${sfx}`, exact: true }).click();
+        await tap(iv.hi === null ? ['+∞'] : [...ratKeys(iv.hi)]);
+      }
+      await pad.getByRole('button', { name: 'Valider' }).dispatchEvent('click');
+      return;
+    }
+    case 'tableau': {
+      // les trois étapes demandées (valeurs, lignes, signes), « Vérifier » après chacune ; exprès faux : un signe retourné, vérifié, puis corrigé
+      const sol = tableauSolution(q);
+      const pad = page.locator('.keypad--table');
+      const press = (k: string) => pad.getByRole('button', { name: k, exact: true }).dispatchEvent('click');
+      const verify = () => pad.getByRole('button', { name: 'Vérifier' }).dispatchEvent('click');
+      if (q.ask.valeurs) {
+        for (const [i, v] of sol.roots.entries()) {
+          await page.getByRole('button', { name: `Valeur ${i + 1}`, exact: true }).click();
+          for (const ch of v.replace(/\s+/g, '')) await press(ch);
+        }
+        await verify();
+      }
+      if (q.ask.lignes) {
+        for (const [i, l] of sol.labels.entries()) {
+          await page.getByRole('button', { name: `Ligne ${i + 1}`, exact: true }).click();
+          for (const ch of l.replace(/\s+/g, '')) await press(ch === '/' ? '÷' : ch);
+        }
+        await verify();
+      }
+      const cell = async (r: number, c: number, v: string) => {
+        await page.getByRole('button', { name: `Ligne ${r + 1}, colonne ${c + 1}`, exact: true }).click();
+        await press(v);
+      };
+      for (const [r, row] of sol.grid.entries()) for (const [c, v] of row.entries()) if (v !== '') await cell(r, c, wrong && r === 0 && c === 0 ? (v === '+' ? '−' : '+') : v);
+      if (wrong) {
+        await verify();
+        await cell(0, 0, sol.grid[0]![0]!);
+      }
+      await verify();
       return;
     }
     default:
@@ -295,11 +384,18 @@ async function playEtapes(page: Page, steps: EtapeStep[], wrong: boolean, onStep
   }
 }
 
+/** Reconnaît une petite question qui repasse : même énoncé et mêmes choix (dans n'importe quel ordre). Deux petites questions
+ * peuvent avoir le même énoncé (« Quel est le résultat ? ») : l'énoncé seul ne suffit pas. */
+const smallKey = (q: Question): string =>
+  q.kind === 'choix' ? `${q.prompt}|${q.options.map((o) => JSON.stringify(o)).sort().join('|')}` : JSON.stringify(q);
+
 export interface RunOptions {
   /** Se trompe volontairement au premier exercice de fin (la valeur juste + 1). */
   wrongFirstFin?: boolean;
   /** Se trompe volontairement à tous les exercices de fin (touche « Tout est bien écrit » s'il y a une faute, une case sinon ; au clavier, le signe oublié). */
   failAllFin?: boolean;
+  /** Exercices de fin faux exprès, par leur rang (à partir de 1) ; prend le pas sur wrongFirstFin et failAllFin. */
+  wrongFin?: (n: number) => boolean;
   /** S'arrête sur le retour de la n-ième réponse (leçons et exemples), sans finir le cours. */
   stopAfterAnswers?: number;
   /** Rang (à partir de 1, parmi les réponses des parties) des réponses fausses exprès. */
@@ -335,6 +431,7 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
   let series: { question: Question; at: number }[] = []; // la suite de la série de pratique en cours
   let seriesOf = 0;
   const retries: Question[] = []; // questions de la leçon ratées : elles reviennent avant les exercices de fin
+  const smallRetries: string[] = []; // petites questions ratées : elles repassent 2 écrans plus loin, remélangées (clé : smallKey)
   // L'ancien écran (résultat du cours d'avant) doit avoir laissé la place à l'activité.
   await expect(page.locator('main[data-screen="activite"]')).toBeVisible();
   const seen = async (at: number, step: number | null, type: string) => opts.onScreen?.(page, { part: at, step, type });
@@ -350,8 +447,8 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
         if (!(q.kind === 'choix' && q.small)) {
           await expect(page.getByText(LESSON_REPEAT)).toBeVisible();
           retries.push(q);
-        }
-      } else await expect(page.locator('.feedback'), `retour d'une question qui ne compte pas, partie ${at}`).toBeVisible();
+        } else smallRetries.push(smallKey(q));
+      } else await expect(page.locator('.feedback, .compare-feedback').first(), `retour d'une question qui ne compte pas, partie ${at}`).toBeVisible();
     } else if (counted || retry) await expect(page.locator('.feedback .alert--success'), `réponse juste, partie ${at}`).toBeVisible();
     return wrong;
   };
@@ -369,6 +466,17 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
       }
       await page.getByRole('button', { name: 'Continuer' }).click();
       continue;
+    }
+    // une petite question ratée qui repasse (options remélangées : la question vient de l'appli)
+    if (smallRetries.length > 0 && screen !== 'etapes' && screen !== 'lecon') {
+      const shown = await page.evaluate(() => (window as unknown as { __pomQuestion?: Question }).__pomQuestion ?? null);
+      const k = shown?.kind === 'choix' && shown.small ? smallRetries.indexOf(smallKey(shown)) : -1;
+      if (shown && k >= 0) {
+        smallRetries.splice(k, 1);
+        await ask(shown, part - 1, true, true);
+        report.repassed++;
+        continue;
+      }
     }
     // la suite d'une série de pratique : une question par écran
     if (series.length > 0) {
@@ -424,23 +532,32 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
       continue;
     }
     report.fin++;
+    const finWrong = (): boolean => (opts.wrongFin ? opts.wrongFin(report.fin) : !!opts.failAllFin || (!!opts.wrongFirstFin && !wrongDone));
     await seen(part, null, 'fin');
-    if (screen === 'clavier') {
-      const right = evalLatex(await promptLatex(page));
-      const wrong: boolean = !!opts.failAllFin || (!!opts.wrongFirstFin && !wrongDone);
+    // les types sans lecture à l'écran (résoudre, intervalle, tableau…) : la question vient de l'appli (build e2e)
+    const shown = await page.evaluate(() => (window as unknown as { __pomQuestion?: Question }).__pomQuestion ?? null);
+    if (shown && !['saisie', 'erreur'].includes(shown.kind)) {
+      const wrong = finWrong();
       if (wrong) wrongDone = true;
-      // exprès faux : « signe oublié » pour les exercices de fin, sinon la valeur juste + 1
-      await typeInteger(page, wrong ? (opts.failAllFin ? -right : right + 1) : right);
+      await answerPart(page, shown, wrong);
+      await expect(page.locator(`.feedback .alert--${wrong ? 'error' : 'success'}`), `exercice de fin (${shown.kind}) ${wrong ? 'faux' : 'juste'} exprès`).toBeVisible();
+      if (wrong) report.explained = true;
+    } else if (screen === 'clavier') {
+      const right = evalLatex(await promptLatex(page));
+      const wrong = finWrong();
+      if (wrong) wrongDone = true;
+      // exprès faux : « signe oublié » pour les exercices de fin (sauf 0), sinon la valeur juste + 1
+      await typeInteger(page, wrong ? (opts.failAllFin && right !== 0 ? -right : right + 1) : right); // −0 = 0 serait juste
       await submitKeypad(page);
       if (wrong) {
         await expect(page.locator('.feedback .alert--error')).toBeVisible();
         await expect(page.getByText('Étape par étape')).toBeVisible();
-        if (!opts.failAllFin) await expect(page.getByText(NOTE_FIRST)).toBeVisible(); // aux répétitions, la note change
+        if (!opts.failAllFin && !opts.wrongFin) await expect(page.getByText(NOTE_FIRST)).toBeVisible(); // aux répétitions, la note change
         report.explained = true;
       } else await expect(page.locator('.feedback .alert--success')).toBeVisible();
     } else if (screen === 'morceaux') {
       const fault = faultBox(await page.locator('.tag--piece').allTextContents());
-      const wrongNow = !!opts.failAllFin;
+      const wrongNow = opts.wrongFin ? opts.wrongFin(report.fin) : !!opts.failAllFin;
       // juste : la faute touchée (ou « Tout est bien écrit ») ; exprès faux : l'inverse
       if (fault !== null && !wrongNow) await page.locator('.tag--piece').nth(fault).click();
       else if (fault !== null || !wrongNow) await page.getByRole('button', { name: 'Tout est bien écrit' }).click();
