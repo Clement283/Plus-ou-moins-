@@ -7,6 +7,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Vu dans ce cours : facteur, produit nul, « ou » entre deux équations, S = {… ; …} avec deux valeurs ; chaque facteur se résout comme au cours précédent.
 - Écarts et choix : exercices de fin : saisie des deux solutions (question `solutions` : S = { ▢ ; ▢ }, valeurs distinctes) et « À toi de résoudre » sur un seul facteur (px + q = 0, produit non affiché) ; la saisie d'une seule solution (« la plus petite » ou « la plus grande ») reste un format de révision ; pas de solution double ni de x(x − 3) = 0 ; solutions entières distinctes.
 - Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé (3x + 9)(x − 2) = 0 en `solutions` avec l'aide d'office), exercices de fin solutions / résoudre / solutions / résoudre / solutions ; `essais/equations-produit-nul.ts`. Manque : lecture du produit par « À toi de résoudre » (on résout un facteur à la fois).
+- Relecture du 2026-12-03 : choix remélangés (la bonne réponse n'est plus toujours première) ; « facteur » défini seul avant « produit nul » ; S défini (ensemble des solutions, accolades) avant d'être écrit ; rappel « 0 − 2 passe sous zéro » ; une idée par écran, scène sans répétition ; messages d'erreur des valeurs (signe, valeur, une seule) dits pour la bonne opération. Rapport : `tests/2026-12-03-relecture.md`.
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite
