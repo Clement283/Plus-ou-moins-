@@ -7,6 +7,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Vu dans ce cours : intervalle, bornes, crochet ouvert / fermé, ±∞ (jamais atteint), virgule entre les bornes (`SEP` de l'appli) ; lecture d'un intervalle en inégalité (petite question) ; la borne est exclue ou comprise (comparaison x < 3 contre x ≤ 3).
 - Écarts et choix : bornes entières (niveau 1 : 1 à 9, négatives une fois sur trois ; niveau 2 : 10 à 30 ; niveau 3 : 10 à 99, les deux signes) ; l'élève ne résout rien ici (inéquations au cours suivant) ; les scènes de leçon colorient l'intervalle sur la droite (`Scene.interval`, rond plein pour une borne comprise) ; l'écran de comparaison (`compare`) n'a pas d'intervalle : il reste en lignes d'écriture.
 - Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé x > −2), 5 exercices de fin en question `intervalle` ; `essais/inequations-intervalles.ts` ; révision : `saisie` (la borne) et `intervalle`.
+- Relecture du 2026-12-03 : phrases à trou sans « [ ? ] » dans le texte (il restait affiché une fois la réponse trouvée) ; mots définis avant d'être utilisés (inéquation évitée, ensemble des solutions, intervalle, bornes, crochet ouvert / fermé, −∞ avant la règle 3, ≥ lu « plus grand ou égal ») ; bonne réponse plus toujours en 1re position ; une idée par écran ; messages d'erreur dits pour la bonne chose. Rapport : `tests/2026-12-03-relecture.md`.
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite

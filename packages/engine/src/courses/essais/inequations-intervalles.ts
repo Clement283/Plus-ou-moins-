@@ -17,7 +17,7 @@ import {
 } from '../calculs/shared';
 
 const ID = 'inequations-intervalles';
-const RULE = 'Un ensemble de solutions s’écrit en intervalle : crochet fermé si la borne est comprise, ouvert si elle est exclue, toujours ouvert contre ∞.';
+const RULE = 'Les solutions s’écrivent en intervalle : crochet fermé si la borne est comprise, ouvert si elle est exclue, toujours ouvert contre ∞.';
 
 // ——— Exercice : x rel b, à écrire en intervalle ———
 type Range = [number, number];
@@ -55,10 +55,10 @@ const error = (id: string, family: ErrorDef['family'], rule: Rule, text: (ex: Ex
 });
 const errors: ErrorDef[] = [
   error('signe-borne', 'signe', RULE_1, BOUND_SIGN, (ex) => -meta(ex).b),
-  error('cote', 'ecriture', RULE_1, () => 'Regarde le sens de l’inégalité : plus petit, les valeurs vont vers la gauche ; plus grand, vers la droite.'),
-  error('ordre', 'calcul', RULE_1, () => 'On écrit la plus petite borne à gauche, la plus grande à droite.'),
-  error('crochet', 'ecriture', RULE_2, () => 'Borne comprise (≤ ou ≥) : crochet fermé. Borne exclue (< ou >) : crochet ouvert.'),
-  error('crochet-infini', 'ecriture', RULE_3, () => 'On n’atteint jamais l’infini : contre ∞, le crochet est toujours ouvert.'),
+  error('cote', 'ecriture', RULE_1, () => 'Le côté est faux. Avec < ou ≤, les valeurs vont vers la gauche, vers −∞. Avec > ou ≥, elles vont vers la droite, vers +∞.'),
+  error('ordre', 'calcul', RULE_1, () => 'Les bornes sont à l’envers. Écris la plus petite à gauche et la plus grande à droite.'),
+  error('crochet', 'ecriture', RULE_2, () => 'Un crochet est faux. Avec ≤ ou ≥, la borne est comprise : crochet fermé. Avec < ou >, elle est exclue : crochet ouvert.'),
+  error('crochet-infini', 'ecriture', RULE_3, () => 'Le crochet contre ∞ est faux. On n’atteint jamais l’infini : ce crochet est toujours ouvert.'),
 ];
 
 // ——— Questions faites à la main ———
@@ -79,7 +79,7 @@ function feedbackText(q: Question, o: Outcome): string | null {
 }
 
 // ——— Leçon ———
-const REGLE1 = '**On écrit la plus petite borne à gauche : −∞ si les valeurs vont vers la gauche, +∞ si elles vont vers la droite.**';
+const REGLE1 = '**Vers la gauche, −∞. Vers la droite, +∞. La plus petite borne s’écrit à gauche.**';
 const REGLE2 = '**Borne comprise (≤ ou ≥) : crochet fermé, tourné vers la borne. Borne exclue (< ou >) : crochet ouvert, tourné à l’opposé.**';
 const REGLE3 = '**Contre ∞, le crochet est toujours ouvert, même quand l’autre borne est comprise.**';
 
@@ -91,51 +91,57 @@ const guess = choix(
   mk(1, '<', 3),
   'Peut-on écrire toutes les solutions de x < 3, une par une ?',
   options3(
-    ['Non, il y en a une infinité', 'Oui : 2, 1, 0, −1, 1,5… et on ne s’arrête jamais.'],
     ['Oui : 2, 1 et 0', 'Et −1, −2, −3 ? Et 2,5 ? Il y en a beaucoup trop pour les écrire.'],
-    ['Oui : seulement 2', '2 est une solution, mais 1, 0 et −5 aussi : il y en a une infinité.'],
+    ['Non, il y en a trop', '2, 1, 0, −1, 1,5… : on ne s’arrête jamais.'],
+    ['Oui : seulement 2', '2 est une solution, mais 1, 0 et −5 aussi : il y en a trop.'],
   ),
-  0,
+  1,
   'x < 3',
 );
 
 const bornes: EtapeStep[] = [
-  step('Dans **x < 3**, les solutions sont tous les nombres plus petits que 3. Sur la droite, elles vont **vers la gauche**, sans fin.', {
-    scene: ivScene([['x < ', hl('3')]], iv('<', 3)),
-  }),
-  step('Les valeurs s’en vont vers la gauche, sans fin : la borne de gauche de l’intervalle est [ ? ].', {
+  step('Les solutions de **x < 3** sont tous les nombres plus petits que 3. Ils vont **vers la gauche**, sans jamais s’arrêter.', {
     scene: ivScene([['x < 3']], iv('<', 3)),
-    after: ivScene([['x < 3'], [']', hl('−∞'), ' , 3[']], iv('<', 3)),
-    action: trouOf('Les valeurs s’en vont vers la gauche, sans fin : la borne de gauche de l’intervalle est [ ? ].', ['−∞', '+∞'], 0, {
-      1: '+∞ est tout à droite. Ici les valeurs vont vers la gauche, donc vers −∞.',
+  }),
+  step('Vers la gauche, il n’y a pas de dernier nombre : on écrit **−∞**, qui se lit « moins l’infini ». Le 3 est l’autre borne.', {
+    scene: ivScene([['x < 3'], [']', hl('−∞'), ' , 3[']], iv('<', 3)),
+  }),
+  step('Pour x > 3, les valeurs vont vers la droite : la borne de droite est +∞.', {
+    scene: ivScene([['x > 3']], iv('>', 3)),
+    after: ivScene([['x > 3'], [']3 , ', hl('+∞'), '[']], iv('>', 3)),
+    action: trouOf('Pour x > 3, la borne de droite est [ ? ].', ['−∞', '+∞'], 1, {
+      0: '−∞ est tout à gauche. Pour x > 3, les valeurs vont vers la droite, donc vers +∞.',
     }),
   }),
   step(undefined, { scene: ivScene([['x > 3'], [']3 , ', hl('+∞'), '[']], iv('>', 3)), rule: { n: 1, text: REGLE1 } }),
 ];
 
 const crochets: EtapeStep[] = [
-  step('Dans **x ≥ 2**, le nombre 2 est **compris** : c’est une solution. Dans **x > 2**, il est **exclu** : 2 n’est pas plus grand que 2.', {
-    scene: ivScene([['x ≥ ', hl('2')]], iv('>=', 2)),
+  step('Dans **x ≥ 2** (x plus grand **ou égal** à 2), 2 est une solution : la borne est **comprise**. Son crochet est **fermé**, tourné vers le 2.', {
+    scene: ivScene([['x ≥ ', hl('2')], [hl('['), '2 , +∞[']], iv('>=', 2)),
   }),
-  step('Dans x > 2, le nombre 2 est exclu : le crochet est [ ? ], il tourne le dos au 2.', {
-    scene: ivScene([['x > 2']], iv('>', 2)),
-    after: ivScene([['x > 2'], [hl(']'), '2 , +∞[']], iv('>', 2)),
-    action: trouOf('Dans x > 2, le nombre 2 est exclu : le crochet est [ ? ], il tourne le dos au 2.', ['ouvert', 'fermé'], 0, {
-      1: 'Un crochet fermé touche le 2 et le garde dans l’intervalle. Or 2 n’est pas une solution de x > 2.',
+  step('Dans **x > 2**, 2 n’est pas une solution : la borne est **exclue**. Son crochet est **ouvert**, tourné à l’opposé du 2.', {
+    scene: ivScene([['x > ', hl('2')], [hl(']'), '2 , +∞[']], iv('>', 2)),
+  }),
+  step('Dans x < 5, 5 n’est pas une solution : son crochet est ouvert.', {
+    scene: ivScene([['x < 5']], iv('<', 5)),
+    after: ivScene([['x < 5'], [']−∞ , 5', hl('[')]], iv('<', 5)),
+    action: trouOf('Dans x < 5, le crochet de la borne 5 est [ ? ].', ['fermé', 'ouvert'], 1, {
+      0: 'Un crochet fermé garde le 5 dans l’intervalle. Or 5 n’est pas une solution de x < 5.',
     }),
   }),
   step(undefined, { scene: ivScene([['x ≥ 2'], [hl('['), '2 , +∞[']], iv('>=', 2)), rule: { n: 2, text: REGLE2 } }),
 ];
 
 const infini: EtapeStep[] = [
-  step('**∞ n’est pas un nombre** : on s’en approche sans jamais l’atteindre. Dans x ≥ 4, les nombres grandissent sans fin.', {
+  step('**∞ n’est pas un nombre** : on s’en approche sans jamais l’atteindre. Un crochet fermé le garderait dans l’intervalle : c’est impossible.', {
     scene: ivScene([['x ≥ 4']], iv('>=', 4)),
   }),
-  step('Dans x ≥ 4, le 4 est compris, mais +∞ n’est jamais atteint : son crochet est [ ? ].', {
+  step('Dans x ≥ 4, le 4 est compris, mais +∞ n’est jamais atteint : son crochet est ouvert.', {
     scene: ivScene([['x ≥ 4']], iv('>=', 4)),
     after: ivScene([['x ≥ 4'], ['[4 , +∞', hl('[')]], iv('>=', 4)),
-    action: trouOf('Dans x ≥ 4, le 4 est compris, mais +∞ n’est jamais atteint : son crochet est [ ? ].', ['ouvert', 'fermé'], 0, {
-      1: '+∞ n’est pas un nombre : on ne peut pas le garder dans l’intervalle, un crochet fermé serait faux.',
+    action: trouOf('Dans x ≥ 4, le crochet de +∞ est [ ? ].', ['fermé', 'ouvert'], 1, {
+      0: '+∞ n’est pas un nombre : on ne peut pas le garder dans l’intervalle. Son crochet est ouvert.',
     }),
   }),
   step(undefined, { scene: ivScene([['x ≤ 5'], [hl(']'), '−∞ , 5]']], iv('<=', 5)), rule: { n: 3, text: REGLE3 } }),
@@ -146,25 +152,25 @@ const exGuide = mk(1, '>', -2); // x > −2, ]−2 , +∞[
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Beaucoup de solutions',
-    intro: ['Une inéquation comme x < 3 a une infinité de solutions.', 'On les résume par un intervalle : deux bornes entre crochets.'],
+    intro: ['**x < 3** se lit « x est plus petit que 3 ». Beaucoup de nombres conviennent.', 'On écrit l’**ensemble des solutions** avec un **intervalle** : ses deux bouts, ou **bornes**, entre crochets.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, bornes),
   etapes(RULE_2.label, crochets),
   lecon(
-    small(mk(1, '>=', -1), '[-1 , +\\infty[', 'Quelle inégalité s’écrit [−1 , +∞[ ?', [
-      ['x ≥ −1', 'Oui : le crochet est fermé sur −1, donc −1 est compris, et les valeurs vont vers +∞.'],
+    small(mk(1, '>=', -1), '[−1 , +\\infty[', 'Quelle inégalité donne cet intervalle ?', [
       ['x > −1', 'Avec > le crochet serait ouvert : ]−1 , +∞[. Ici il est fermé sur −1.'],
       ['x ≤ −1', 'Les valeurs vont vers +∞, donc vers la droite : ce sont les nombres plus grands que −1.'],
-    ], 0),
+      ['x ≥ −1', 'Oui : le crochet est fermé sur −1, donc −1 est compris, et les valeurs vont vers +∞.'],
+    ], 2),
   ),
   etapes(RULE_3.label, infini),
   lecon(
-    small(mk(1, '<=', 2), 'x \\leqslant 2', 'Laquelle de ces écritures donne x ≤ 2 en intervalle ?', [
-      [']−∞ , 2]', 'Oui : 2 est compris (crochet fermé), et −∞ garde un crochet ouvert.'],
+    small(mk(1, '<=', 2), 'x \\leqslant 2', 'Quel est l’intervalle des solutions ?', [
       ['[−∞ , 2]', 'Contre −∞, le crochet est toujours ouvert : −∞ n’est pas un nombre.'],
+      [']−∞ , 2]', 'Oui : 2 est compris (crochet fermé), et −∞ garde un crochet ouvert.'],
       [']2 , +∞[', 'Ce sont les nombres plus grands que 2. Pour x ≤ 2, ils sont plus petits.'],
-    ], 0),
+    ], 1),
   ),
   texted(
     decouverte(
@@ -172,11 +178,11 @@ const parts: LessonPart[] = [
         mk(1, '<=', 3),
         'Dans laquelle des deux inégalités le nombre 3 est-il une solution ?',
         options3(
-          ['Dans B, x ≤ 3', 'Oui : dans B, 3 ≤ 3 est vrai, donc 3 est compris.'],
-          ['Dans A, x < 3', 'Dans A, 3 n’est pas plus petit que 3 : il est exclu.'],
           ['Dans les deux', 'Le symbole change tout : < exclut 3, ≤ le garde.'],
+          ['Dans A, x < 3', 'Dans A, 3 n’est pas plus petit que 3 : il est exclu.'],
+          ['Dans B, x ≤ 3', 'Oui : dans B, 3 ≤ 3 est vrai, donc 3 est compris.'],
         ),
-        0,
+        2,
       ),
     ),
     {
@@ -195,7 +201,7 @@ const parts: LessonPart[] = [
   ),
   texted(exemple({ ...intervalleQuestion(exGuide, '>', -2), guided: true }), {
     title: 'On le fait ensemble',
-    subtitle: 'Écris l’ensemble des solutions de x > −2. À chaque étape, une aide te dit quoi faire.',
+    subtitle: 'Écris l’intervalle des solutions de x > −2. À chaque étape, une aide te dit quoi faire.',
   }),
   annonceFin(),
 ];
@@ -225,7 +231,7 @@ export const inequationsIntervalles: CourseDef = {
   memo: {
     rule: RULE,
     ruleBullets: [
-      'La plus petite borne à gauche : −∞ si les valeurs vont vers la gauche, +∞ vers la droite.',
+      'Vers la gauche, −∞ ; vers la droite, +∞. La plus petite borne s’écrit à gauche.',
       'Borne comprise (≤ ou ≥) : crochet fermé. Borne exclue (< ou >) : crochet ouvert.',
       'Contre ∞, le crochet est toujours ouvert.',
     ],
