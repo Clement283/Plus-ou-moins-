@@ -32,4 +32,13 @@ describe('commandes des élèves IA', () => {
     expect(t).toMatch(/division/);
     expect(existsSync(join(d, 'messages.md'))).toBe(true);
   });
+
+  it('cours écrit le cours en texte, joué avec les bonnes réponses, pour le prof', () => {
+    const d = mkdtempSync(join(tmpdir(), 'eleves-'));
+    commande(['cours', '--dossier', d, 'equations-tester-solution']);
+    const t = readFileSync(join(d, 'cours.md'), 'utf8');
+    expect(t).toContain('Une équation pose une question');
+    expect(t).toMatch(/Bonne réponse : /);
+    expect(t).toMatch(/## Écran 23/);
+  });
 });

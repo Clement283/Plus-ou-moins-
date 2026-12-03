@@ -15,6 +15,7 @@
 ## Modules et cours (organisation des documents)
 - Registre : `docs/modules.md` (ordre des modules). Un module = `docs/modules/NN-nom/` avec `module.md` (descriptif global, points importants, liste des cours) et un sous-dossier par cours `<id>/` avec `fiche.md` (points importants en haut, fiche dessous), `acquis.md` (ce que l'élève a appris), `prerequis.md` (ce qu'il faut savoir avant) et `tests/` (rapports des élèves IA).
 - Écrire un cours : lire `docs/modules.md`, le `module.md` de chaque module précédent et du module courant, l'`acquis.md` de chaque cours précédent (à défaut `head -n 12` de sa `fiche.md`), puis la fiche du cours. Skills : `plus-ou-moins-creer-un-module-de-cours`, `plus-ou-moins-ecrire-un-cours`.
+- Tester un cours avec des élèves IA : skill `plus-ou-moins-tester-un-cours-avec-des-eleves` ; rapports dans `docs/modules/NN-nom/<cours>/tests/`. Rapport seulement : aucune correction sans le go de Clément.
 - `docs/validation/` = archives (plans d'origine des modules 3, 5, 7, décisions d'écrans) : ne pas les lire en entier.
 - Avancement : `docs/superpowers/plans/2026-11-22-etape-1-avancement.md` (lire la fin).
 

@@ -3,6 +3,7 @@
  *   npx tsx scripts/eleves/cli.ts preparer <courseId> --dossier <dir> [--graine <n>]
  *   npx tsx scripts/eleves/cli.ts pas --dossier <dir> --profil <fort|moyen|faible> [--reponse "<texte>"]
  *   npx tsx scripts/eleves/cli.ts messages --dossier <dir> <courseId> [--graine <n>]
+ *   npx tsx scripts/eleves/cli.ts cours --dossier <dir> <courseId> [--graine <n>]   # cours.md : le cours en texte, pour le prof
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +12,7 @@ import { courseRunItems, getCourse, seededRng } from '@pom/engine';
 import { connaissances, PROFILS } from './connaissances';
 import type { Profil } from './connaissances';
 import { erreursTypiques } from './corriger';
-import { pas } from './deroule';
+import { bonneReponseCourante, pas } from './deroule';
 import type { Session } from './deroule';
 import { mesurer, moyenne } from './mesures';
 import { etapeTexte, questionTexte } from './rendu';
@@ -89,6 +90,26 @@ function messages(dossier: string, courseId: string, graine: number): string {
   return t;
 }
 
+/** Le cours entier en texte, joué avec les bonnes réponses (le prof le lit sans le jouer). */
+function coursTexte(dossier: string, courseId: string, graine: number): string {
+  const s: Session = { courseId, graine, journal: [] };
+  const out: string[] = [`# Le cours en texte — ${courseId} (graine ${graine})`, ''];
+  let p = pas(s);
+  while (!p.fini && s.journal.length < 500) {
+    const r = bonneReponseCourante(s);
+    out.push(`## Écran ${p.numero}${p.ecran.titre ? ` — ${p.ecran.titre}` : ''}`, p.ecran.texte, '');
+    if (p.ecran.format) out.push(`Réponds : ${p.ecran.format}`, `Bonne réponse : ${r.replace(/\n/g, ' / ')}`);
+    s.journal.push(r);
+    p = pas(s);
+    if (p.retour) out.push(`Retour de l'appli : ${p.retour}`);
+    out.push('');
+  }
+  const t = out.join('\n');
+  mkdirSync(dossier, { recursive: true });
+  writeFileSync(join(dossier, 'cours.md'), t);
+  return `Écrit : ${join(dossier, 'cours.md')}`;
+}
+
 export function commande(argv: string[]): string {
   const { pos, opt } = lireArgs(argv);
   const [cmd, ...reste] = pos;
@@ -102,7 +123,8 @@ export function commande(argv: string[]): string {
     return unPas(dossier, profil, opt.reponse);
   }
   if (cmd === 'messages' && reste[0]) return messages(dossier, reste[0], graine);
-  throw new Error('usage : preparer <courseId> | pas --profil <p> [--reponse "…"] | messages <courseId>, avec --dossier <dir>');
+  if (cmd === 'cours' && reste[0]) return coursTexte(dossier, reste[0], graine);
+  throw new Error('usage : preparer <courseId> | pas --profil <p> [--reponse "…"] | messages <courseId> | cours <courseId>, avec --dossier <dir>');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
