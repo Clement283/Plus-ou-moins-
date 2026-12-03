@@ -5,18 +5,29 @@ import { LessonPartScreen } from '../components/LessonPart';
 import { AppBar } from '../ui/AppBar';
 import type { StepResult } from '../ui/Stepper';
 import { getCourse } from '@pom/engine';
+
+const hasCourse = (id: string): boolean => {
+  try {
+    getCourse(id);
+    return true;
+  } catch {
+    return false;
+  }
+};
 import { useRoute } from '../router';
 
 /**
  * Page d'essai d'une partie de leçon (développement et captures seulement) :
- * `#/essai/lecon?course=c04&part=0`. Le cours se désigne par son préfixe (c00 à c07).
+ * `#/essai/lecon?course=c04&part=0`. Le cours se désigne par son préfixe (c00 à c07) ou par son identifiant complet
+ * (`course=equations-diviser`).
  */
 const IDS = ['c00-bien-ecrire', 'c01-additionner-meme-signe', 'c02-additionner-signes-contraires', 'c03-additionner-plusieurs', 'c04-soustraire', 'c05-multiplier-deux', 'c06-diviser-deux', 'c07-multiplier-plusieurs'];
 
 export default function EssaiLecon() {
   const route = useRoute();
   const q = new URLSearchParams((route.name === 'essai' ? route.what : '').split('?')[1] ?? '');
-  const course = getCourse(IDS.find((i) => i.startsWith(q.get('course') ?? 'c04')) ?? IDS[4]!);
+  const asked = q.get('course') ?? 'c04';
+  const course = getCourse(IDS.find((i) => i.startsWith(asked)) ?? (hasCourse(asked) ? asked : IDS[4]!));
   const index = Math.min(Math.max(Number(q.get('part') ?? 0), 0), course.parts.length - 1);
   const part = course.parts[index]!;
   const header = <span className="chip chip--module">{`Cours ${course.order}, leçon`}</span>;

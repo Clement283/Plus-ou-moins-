@@ -30,6 +30,9 @@ interface Frame {
   alert?: { title: string; text: string };
 }
 
+/** Une équation (ou inéquation) à résoudre ligne par ligne, graine fixe : captures stables. */
+const solve = (id: string): Question => buildQuestion(course(id), 'resoudre', { rng: seededRng(3), level: 1, timesSeen: 0 });
+
 const m = (n: number, c: number) => ({ total: n, done: Array.from({ length: c }, (): StepResult => 'ok') });
 
 /** Un calcul d'écriture du cours 0 dont une écriture est fausse (graine fixe : captures stables). */
@@ -128,6 +131,8 @@ function frames(): Record<string, Frame> {
     signe: { course: c05, chip: 'Cours 5, leçon', step: m(5, 1), question: sign(-5, -6) },
     ecriture: { course: course('c00-bien-ecrire'), chip: 'Cours 0, exercice 2 sur 5', step: m(5, 1), question: writing('erreur') },
     'qcm-ecriture': { course: course('c00-bien-ecrire'), chip: 'Cours 0, révision', step: m(3, 1), question: writing('qcm') },
+    resoudre: { course: course('equations-resoudre-premier-degre'), chip: 'Équations, exercice 1 sur 5', step: m(5, 0), question: solve('equations-resoudre-premier-degre') },
+    inequation: { course: course('inequations-resoudre-premier-degre'), chip: 'Inéquations, exercice 1 sur 5', step: m(5, 0), question: solve('inequations-resoudre-premier-degre') },
   };
 }
 

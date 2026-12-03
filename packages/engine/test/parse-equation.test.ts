@@ -20,6 +20,15 @@ describe('parseEquation', () => {
     expect(ok('x ≤ 2').rel).toBe('<=');
     expect(ok('x>=2').rel).toBe('>=');
   });
+  it('reads × between a number and x, or two numbers', () => {
+    expect(equationLatex(ok('3×x+4=−5'))).toBe('3x + 4 = -5');
+    expect(equationLatex(ok('x×3=−6'))).toBe('3x = -6');
+    expect(equationLatex(ok('−2×x/−2 > 4'))).toBe(equationLatex(ok('−2x/−2 > 4')));
+    expect(equationLatex(ok('2x×3=2×3'))).toBe('6x = 6');
+    expect(parseEquation('x×x=4')).toEqual({ ok: false, error: 'mal-ecrit' });
+    expect(parseEquation('3×=4')).toEqual({ ok: false, error: 'mal-ecrit' });
+    expect(equationLatex(ok('x*2=1'))).toBe('2x = 1'); // clavier d'ordinateur
+  });
   it('drops zero terms, keeps a zero member', () => {
     expect(equationLatex(ok('2x+0=4'))).toBe('2x = 4');
     expect(equationLatex(ok('3x+6−6=0−6'))).toBe('3x + 6 - 6 = -6');
@@ -31,7 +40,7 @@ describe('parseEquation', () => {
     expect(parseEquation('x=2=2')).toEqual({ ok: false, error: 'deux-signes' });
     expect(parseEquation('=7')).toEqual({ ok: false, error: 'membre-vide' });
     expect(parseEquation('2x=')).toEqual({ ok: false, error: 'membre-vide' });
-    for (const s of ['2x3=1', 'x2=1', '2++x=1', '2x+=1', 'x*2=1', '2y=1'])
+    for (const s of ['2x3=1', 'x2=1', '2++x=1', '2x+=1', '2y=1'])
       expect(parseEquation(s)).toEqual({ ok: false, error: 'mal-ecrit' });
   });
   it('a typed line goes straight to judgeLine', () => {
