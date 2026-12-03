@@ -13,9 +13,7 @@ Lisible en 30 secondes : 15 lignes au plus, 5 points à corriger au plus, une li
 1. **Écran n** : <problème en quelques mots>. → <correction proposée>.
 2. …
 
-| 1. Écran n | 2. Écran m |
-|---|---|
-| <img src="AAAA-MM-JJ-captures/ecran-NN.png" width="150"> | <img src="AAAA-MM-JJ-captures/ecran-MM.png" width="150"> |
+<img src="AAAA-MM-JJ-captures/ecran-NN.png" width="190"> <img src="AAAA-MM-JJ-captures/ecran-MM.png" width="190">  (captures annotées par `annoter.py`)
 
 Détails mineurs : <nombre> (<thèmes en quelques mots>). Tout est dans `AAAA-MM-JJ-audit-detail.md`.
 

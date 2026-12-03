@@ -54,7 +54,11 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-design
 
 5. **Deux fichiers** (modèle `rapport.md`) :
    - `tests/AAAA-MM-JJ-audit.md` : **le résumé pour Clément, lisible en 30 secondes** (15 lignes au plus) : verdict, **5 points à corriger au plus** (une ligne chacun : écran, problème, correction proposée), puis **la capture de chaque écran cité** (une ligne d'images, `width="150"`), une ligne pour les détails mineurs, une ligne élèves + coût. Rien d'autre : pas de jargon.
-   - Captures : copier les écrans cités, réduits à 390 × 664 (environ 75 Ko), dans `tests/AAAA-MM-JJ-captures/ecran-NN.png`. Les noms du dossier des captures (`08-partie-2`…) ne sont pas les numéros d'écran : ouvrir l'image pour vérifier (une planche de plusieurs captures réduites coûte moins cher qu'une image par écran). Vérifier aussi sur les captures tout problème qui ne vient que du rendu texte des élèves.
+   - Captures **annotées** : chaque image porte son problème, pour que Clément juge en regardant les images seules. Bandeau (numéro du point et écran, problème, correction) et cadre rouge autour de l'endroit en cause :
+     ```bash
+     python3 .claude/skills/plus-ou-moins-tester-un-cours-avec-des-eleves/annoter.py <capture.png> tests/AAAA-MM-JJ-captures/ecran-NN.png "3. Écran 6" "<problème>" "<correction>" x,y,l,h
+     ```
+     Cadres en pixels de 390 × 664. Assembler les images annotées en une planche et l'ouvrir pour vérifier que chaque cadre tombe au bon endroit. Un problème qui ne se voit pas sur la capture (un message d'erreur) : bandeau seul, ou cadre sur la zone de réponse. Les noms du dossier des captures (`08-partie-2`…) ne sont pas les numéros d'écran : ouvrir l'image pour vérifier (une planche de plusieurs captures réduites coûte moins cher qu'une image par écran). Vérifier aussi sur les captures tout problème qui ne vient que du rendu texte des élèves.
    - `tests/AAAA-MM-JJ-audit-detail.md` : le détail, pour l'IA qui corrigera (sections 0 à 7 : problèmes avec phrase exacte et réécriture, messages d'erreur, prérequis, avis, parcours écran par écran, tableau de `scripts/jetons.ts`). Dosage : `mesures.json` ; prérequis : avis du prof + blocages faute d'un savoir absent de `prerequis.md`.
    Commit des deux fichiers seuls, push ; à Clément : le contenu du résumé, tel quel. `git diff --stat` ne doit toucher que `tests/`.
 
