@@ -12,9 +12,9 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 ### Structure du cours (déroulé guidé)
 1. Deviner : 3 est-il solution de 2x + 1 = 7 ? (ne compte pas).
 2. « Pourquoi on teste » : l'équation est une question, la balance (1 petite action).
-3. Règle 1 : remplacer x par −2 dans 3x + 4 = x, parenthèses ; petite question : 5 − x pour x = −3.
-4. Règle 2 : calculer le membre de gauche ligne par ligne (3 × (−2) + 4 : produit, puis somme) ; petite question : 6 + 2x (la multiplication d'abord).
-5. Règle 3 : comparer (x = −2 solution, x = 1 pas solution).
+3. Règle 1 : remplacer x par −3 dans 3x + 4 = −5 (x d'un seul côté, demande de Clément du 2026-12-03), parenthèses ; petite question : 5 − x pour x = −3.
+4. Règle 2 : calculer le membre de gauche ligne par ligne (3 × (−3) + 4 : produit, puis somme) ; petite question : 6 + 2x (la multiplication d'abord).
+5. Règle 3 : comparer (x = −3 solution, x = 1 pas solution).
 6. Exemple guidé (non noté) : x = 5 dans 7 − 2x = x − 8, aide d'office à chaque ligne, puis « solution ou pas ».
 7. Annonce de la fin, puis 5 exercices « Calculer par lignes » (niveau 1), fiche mémo.
 ### Règles (3) et erreurs reconnues

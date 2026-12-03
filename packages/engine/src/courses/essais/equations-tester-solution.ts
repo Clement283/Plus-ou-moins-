@@ -269,18 +269,18 @@ const idee: EtapeStep[] = [
 ];
 
 const regle1: EtapeStep[] = [
-  step(`On teste ${M}2 : on remplace **chaque x** par ${M}2, aux deux endroits.`, {
-    scene: oneScene('3', hl('x'), ' + 4 = ', hl('x')),
+  step(`On teste ${M}3 : on remplace **x** par ${M}3.`, {
+    scene: oneScene('3', hl('x'), ` + 4 = ${M}5`),
   }),
-  step('Regarde bien 3x : le 3 est **devant** x, et 3x veut dire **3 × x**. Comme −2 est négatif, on le met **entre parenthèses**.', {
+  step('Regarde bien 3x : le 3 est **devant** x, et 3x veut dire **3 × x**. Comme −3 est négatif, on le met **entre parenthèses**.', {
     scene: linesScene(['3x + 4']),
-    after: linesScene(['3x + 4'], ['3 ', hl('×'), ' ', hl(`(${M}2)`), ' + 4']),
+    after: linesScene(['3x + 4'], ['3 ', hl('×'), ' ', hl(`(${M}3)`), ' + 4']),
     action: trouOf('Dans 3x, le 3 et le x sont [ ? ].', ['multipliés', 'additionnés'], 0, {
       1: '3x veut dire 3 fois x, pas 3 + x : on multiplie.',
     }),
   }),
   step(undefined, {
-    scene: linesScene(['3x + 4 = x'], [`x = ${M}2`], [`gauche : 3 × (${M}2) + 4`], [`droite : ${M}2`]),
+    scene: linesScene([`3x + 4 = ${M}5`], [`x = ${M}3`], [`gauche : 3 × (${M}3) + 4`], [`droite : ${M}5`]),
     rule: { n: 1, text: REGLE1 },
   }),
 ];
@@ -304,34 +304,34 @@ const rappel: EtapeStep[] = [
 
 const regle2: EtapeStep[] = [
   step('On calcule d’abord le **membre de gauche**, tout seul, une opération par ligne.', {
-    scene: linesScene(['gauche : ', hl(`3 × (${M}2) + 4`)]),
+    scene: linesScene(['gauche : ', hl(`3 × (${M}3) + 4`)]),
   }),
-  step('On commence par le produit, comme dans le cours sur la multiplication des relatifs. Le produit 3 × (−2) donne un résultat négatif.', {
-    scene: linesScene([`3 × (${M}2) + 4`]),
-    after: linesScene([`3 × (${M}2) + 4`], ['= ', hl(`${M}6`), ' + 4']),
-    action: trouOf('3 × (−2) donne un résultat [ ? ].', ['négatif', 'positif'], 0, {
-      1: 'Un nombre positif multiplié par un nombre négatif donne un négatif : 3 × (−2) fait −6.',
+  step('On commence par le produit, comme dans le cours sur la multiplication des relatifs. Le produit 3 × (−3) donne un résultat négatif.', {
+    scene: linesScene([`3 × (${M}3) + 4`]),
+    after: linesScene([`3 × (${M}3) + 4`], ['= ', hl(`${M}9`), ' + 4']),
+    action: trouOf('3 × (−3) donne un résultat [ ? ].', ['négatif', 'positif'], 0, {
+      1: 'Un nombre positif multiplié par un nombre négatif donne un négatif : 3 × (−3) fait −9.',
     }),
   }),
   step(undefined, {
-    scene: linesScene([`gauche : 3 × (${M}2) + 4`], [`= ${M}6 + 4`], [`= ${M}2`]),
+    scene: linesScene([`gauche : 3 × (${M}3) + 4`], [`= ${M}9 + 4`], [`= ${M}5`]),
     rule: { n: 2, text: REGLE2 },
   }),
 ];
 
 const regle3: EtapeStep[] = [
-  step(`La gauche vaut ${M}2. À droite, il n’y a que x, qui vaut ${M}2 : la droite vaut aussi ${M}2.`, {
-    scene: linesScene([`gauche : ${M}2`], [`droite : ${M}2`]),
-    after: linesScene([`gauche : ${M}2`], [`droite : ${M}2`], ['x = ', hl(M + '2'), ' : ', hl('solution')]),
-    action: trouOf(`Les deux résultats sont égaux : ${M}2 [ ? ] de l’équation.`, ['n’est pas une solution', 'est une solution'], 1, {
+  step(`La gauche vaut ${M}5. La droite vaut aussi ${M}5.`, {
+    scene: linesScene([`gauche : ${M}5`], [`droite : ${M}5`]),
+    after: linesScene([`gauche : ${M}5`], [`droite : ${M}5`], ['x = ', hl(M + '3'), ' : ', hl('solution')]),
+    action: trouOf(`Les deux résultats sont égaux : ${M}3 [ ? ] de l’équation.`, ['n’est pas une solution', 'est une solution'], 1, {
       0: 'Quand les deux côtés donnent le même résultat, l’équation est vraie : le nombre est une solution.',
     }),
   }),
-  step('Essayons avec x = 1. À gauche : 3 × 1 + 4 fait 7. À droite : x vaut 1. Les deux résultats sont **différents**.', {
-    scene: linesScene(['x = 1'], ['gauche : 3 × 1 + 4 = 7'], ['droite : 1']),
-    after: linesScene(['x = 1'], ['gauche : 3 × 1 + 4 = 7'], ['droite : 1'], ['7 ', hl('≠'), ' 1']),
-    action: trouOf('Sept et un sont différents : le nombre 1 [ ? ] de l’équation.', ['n’est pas une solution', 'est une solution'], 0, {
-      1: 'Sept et un ne sont pas égaux : la balance n’est pas à l’équilibre.',
+  step('Essayons avec x = 1. À gauche : 3 × 1 + 4 fait 7. À droite : −5. Les deux résultats sont **différents**.', {
+    scene: linesScene(['x = 1'], ['gauche : 3 × 1 + 4 = 7'], [`droite : ${M}5`]),
+    after: linesScene(['x = 1'], ['gauche : 3 × 1 + 4 = 7'], [`droite : ${M}5`], ['7 ', hl('≠'), ` ${M}5`]),
+    action: trouOf('Sept et moins cinq sont différents : le nombre 1 [ ? ] de l’équation.', ['n’est pas une solution', 'est une solution'], 0, {
+      1: 'Sept et moins cinq ne sont pas égaux : la balance n’est pas à l’équilibre.',
     }),
   }),
   step(undefined, {
@@ -408,8 +408,8 @@ const course: CourseDef = {
       'Même résultat des deux côtés : c’est une solution. Sinon, ce n’est pas une solution.',
     ],
     examples: [
-      `x = ${M}2 dans 3x + 4 = x : gauche 3 × (${M}2) + 4 = ${M}2, droite ${M}2. Égaux : c’est une solution.`,
-      'x = 1 dans 3x + 4 = x : gauche 3 × 1 + 4 = 7, droite 1. Différents : ce n’est pas une solution.',
+      `x = ${M}3 dans 3x + 4 = ${M}5 : gauche 3 × (${M}3) + 4 = ${M}5, droite ${M}5. Égaux : c’est une solution.`,
+      `x = 1 dans 3x + 4 = ${M}5 : gauche 3 × 1 + 4 = 7, droite ${M}5. Différents : ce n’est pas une solution.`,
     ],
     mistake: { wrong: '2x pour x = 3 : 23', why: '**2x veut dire 2 × x** : on multiplie, on ne colle pas les chiffres. Pour x = 3, cela fait 2 × 3 = 6.' },
     tip: 'Remplacer, calculer, comparer : je mets le nombre à la place de x, je calcule chaque membre, puis je compare.',
