@@ -99,7 +99,15 @@ export function Calculer({ q, course, locked, onAnswer, header, footer, texts }:
       header={header}
       footer={footer}
       locked={locked}
-      foot={writing ? <ExprKeypad onKey={press} onDelete={del} onSubmit={submit} canSubmit={typed !== ''} /> : undefined}
+      foot={
+        writing ? (
+          <div className="q-pad">
+            {/* le message de la ligne juste au-dessus du clavier : visible sans défiler */}
+            {fb && <LineFeedback r={fb} />}
+            <ExprKeypad onKey={press} onDelete={del} onSubmit={submit} canSubmit={typed !== ''} />
+          </div>
+        ) : undefined
+      }
     >
       <Prompt texts={texts} fallback="Calcule le membre de gauche, ligne par ligne." cls="q-ask" />
       <div className="calc-head" data-copie>
@@ -120,7 +128,7 @@ export function Calculer({ q, course, locked, onAnswer, header, footer, texts }:
           </div>
         ))}
       </div>
-      {fb && !(verdict && fb.kind === 'juste') && <LineFeedback r={fb} />}
+      {!writing && fb && fb.kind !== 'juste' && <LineFeedback r={fb} />}
       {writing && (
         <>
           <div className="answer answer--text" aria-live="polite" aria-label="La ligne que tu écris">

@@ -7,6 +7,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { getCourse, type AppEvent, type EtapeStep, type Question, type Rational } from '@pom/engine';
 import { scenario } from './fixtures';
+import { bonneReponse } from '../scripts/eleves/corriger';
 
 const isSign = (s: string | undefined): boolean => s === '+' || s === '−' || s === '×' || s === '÷';
 
@@ -201,6 +202,19 @@ async function answerPart(page: Page, q: Question, wrong = false): Promise<void>
       }
       await page.getByRole('button', { name: 'Valider' }).click();
       return;
+    case 'calculer':
+    case 'resoudre': {
+      // la méthode du cours, ligne par ligne, au clavier collé en bas (clic envoyé à la touche) ; calculer : puis « Oui » ou « Non »
+      const pad = page.locator(q.kind === 'calculer' ? '.keypad--expr' : '.keypad--line');
+      const lines = bonneReponse(q).split('\n');
+      const verdict = q.kind === 'calculer' ? lines.pop()! : null;
+      for (const line of lines) {
+        for (const ch of line.replace(/\s+/g, '')) await pad.locator(`button:text-is("${ch}")`).dispatchEvent('click');
+        await pad.getByRole('button', { name: 'Valider' }).dispatchEvent('click');
+      }
+      if (verdict) await page.locator('.choice', { hasText: verdict === 'solution' ? 'Oui' : 'Non' }).click();
+      return;
+    }
     default:
       throw new Error(`Question de leçon inattendue : ${q.kind}`);
   }
@@ -292,6 +306,8 @@ export interface RunOptions {
   wrongAnswers?: number[];
   /** Mauvais toucher exprès avant le bon à chaque étape interactive. */
   wrongTaps?: boolean;
+  /** S'arrête avant les exercices de fin (captures de la leçon seule). */
+  stopAtFin?: boolean;
   /** Appelé à chaque écran (partie, étape de l'explication) : mesures, pastille, débordement. */
   onScreen?: (page: Page, at: { part: number; step: number | null; type: string }) => Promise<void>;
 }
@@ -343,6 +359,7 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
     const screen = await screenNow(page);
     if (screen === 'resultat') return report;
     if (screen === 'retour') {
+      await seen(part - 1, null, 'retour');
       // après la dernière question de la série : l'encadré « N sur 4 » et la phrase de transition
       const summary = page.locator('.series-summary');
       if (seriesOf > 0 && series.length === 0 && (await summary.count()) > 0) {
@@ -399,6 +416,7 @@ export async function runCourse(page: Page, courseId: string, opts: RunOptions =
       report.repassed++;
       continue;
     }
+    if (opts.stopAtFin) return report;
     // Exercices de fin : lus à l'écran. Un calcul raté deux fois peut être passé : compté raté aussi.
     const skip = page.getByRole('button', { name: 'Passer', exact: true });
     if (opts.failAllFin && (await skip.isVisible())) {

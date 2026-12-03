@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { prefersReducedMotion } from '../reducedMotion';
 import { Bold } from '../Bold';
 import { Math as MathView } from '../../ui/Math';
 import type { Activity, Answer, CourseDef, Outcome, PartTexts, Question } from '@pom/engine';
@@ -59,6 +60,13 @@ export function LessonHeading({ title, subtitle }: { title: string; subtitle?: s
  * ranger), dans une zone collée en bas du corps (`.answer-zone`, doc 08 n° 28) ; le calcul et les consignes restent en haut.
  */
 export function QFrame({ header, footer, locked, foot, notice, answer, children }: { header?: ReactNode; footer?: ReactNode; locked: boolean; foot?: ReactNode; notice?: ReactNode; answer?: ReactNode; children: ReactNode }) {
+  const sheet = useRef<HTMLDivElement>(null);
+  // le volet du retour apparaît : la page descend jusqu'en bas, pour que la réponse donnée (choix, lignes) reste visible juste au-dessus du volet
+  useEffect(() => {
+    if (!locked || !sheet.current) return;
+    const page = document.scrollingElement;
+    page?.scrollTo?.({ top: page.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [locked]);
   return (
     <>
       <div className={answer ? 'q-body is-scroll' : 'q-body'}>
@@ -67,7 +75,8 @@ export function QFrame({ header, footer, locked, foot, notice, answer, children 
         {!locked && notice}
         {answer && <div className="answer-zone stack">{answer}</div>}
       </div>
-      {locked ? footer && <div className="q-foot">{footer}</div> : foot}
+      {/* verrouillée : le retour et « Continuer » montent du bas dans un volet collé au bas de l'écran, toujours visible sans défiler */}
+      {locked ? footer && <div ref={sheet} className="q-foot q-sheet">{footer}</div> : foot}
     </>
   );
 }

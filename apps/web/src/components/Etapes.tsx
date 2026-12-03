@@ -206,17 +206,22 @@ export function Etapes({ title, steps, onDone, header, keep = 2 }: { title: stri
             replay={replay}
           />
         )}
-        {steps.length > 1 && (
-          <div className="dots" role="img" aria-label={`Étape ${k} sur ${steps.length}`}>
-            {steps.map((_, i) => (
-              <i key={i} className={i < k ? 'is-on' : ''} />
-            ))}
+        {(steps.length > 1 || canFold) && (
+          // les points d'avancement et « Relire le début » sur une seule ligne (écran plus court)
+          <div className="etape-nav">
+            {steps.length > 1 && (
+              <div className="dots" role="img" aria-label={`Étape ${k} sur ${steps.length}`}>
+                {steps.map((_, i) => (
+                  <i key={i} className={i < k ? 'is-on' : ''} />
+                ))}
+              </div>
+            )}
+            {canFold && (
+              <button className="btn btn--text etape-fold" type="button" data-speak-skip aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                {expanded ? 'Replier le début' : 'Relire le début'}
+              </button>
+            )}
           </div>
-        )}
-        {canFold && (
-          <button className="btn btn--text etape-fold" type="button" data-speak-skip aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-            {expanded ? 'Replier le début' : 'Relire le début'}
-          </button>
         )}
         <div className="etape-texts" aria-live="polite">
           {shown.map((s, i) => {
@@ -245,7 +250,13 @@ export function Etapes({ title, steps, onDone, header, keep = 2 }: { title: stri
           })}
         </div>
       </div>
-      <div className="c-foot">
+      <div className={`c-foot${open && action?.type === 'trou' ? '' : ' c-foot--row'}`}>
+        {/* « Revoir » à gauche du bouton qui avance (une ligne de moins) ; sous les choix d'un trou, il reste dessous */}
+        {!(open && action?.type === 'trou') && (
+          <button className="btn btn--text" type="button" aria-label="Revoir cette étape" data-speak-skip onClick={() => setReplay(replay + 1)}>
+            Revoir
+          </button>
+        )}
         {open && action?.type === 'trou' ? (
           <Trou key={k} action={action} onSolved={() => solve(k - 1)} />
         ) : open && action?.type === 'comprends' ? (
@@ -261,9 +272,11 @@ export function Etapes({ title, steps, onDone, header, keep = 2 }: { title: stri
             {last ? 'Suivant' : 'Suite'}
           </button>
         )}
-        <button className="btn btn--text" type="button" aria-label="Revoir cette étape" data-speak-skip onClick={() => setReplay(replay + 1)}>
-          Revoir
-        </button>
+        {open && action?.type === 'trou' && (
+          <button className="btn btn--text" type="button" aria-label="Revoir cette étape" data-speak-skip onClick={() => setReplay(replay + 1)}>
+            Revoir
+          </button>
+        )}
       </div>
     </div>
   );

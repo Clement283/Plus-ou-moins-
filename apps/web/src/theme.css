@@ -865,7 +865,7 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased}
 .scene-dim{opacity:.4}
 
 /* Leçon pas à pas */
-.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-8);min-height:190px;padding:var(--sp-16) var(--sp-8);border-radius:var(--r-lg);background:var(--surface-sunken);
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-8);min-height:130px;padding:var(--sp-12) var(--sp-8);border-radius:var(--r-lg);background:var(--surface-sunken);
   font:500 clamp(30px,10.5vw,42px)/1.15 var(--font-math);font-variant-numeric:tabular-nums;color:var(--on-surface);white-space:pre;overflow:hidden}
 .stage__calc{display:grid;justify-items:center;gap:var(--sp-4)}
 .stage--n1{font-size:clamp(26px,8vw,34px)}
@@ -961,6 +961,18 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased}
 .answer__placeholder{font:400 17px var(--font-body);color:var(--subtle)}
 .keypad--line{grid-template-columns:repeat(5,1fr)}
 .keypad--line .key--x{font-style:italic}
+/* Retour d'une question verrouillée : volet collé en bas de l'écran (toujours visible sans défiler) */
+.q-sheet{position:sticky;bottom:0;z-index:3;background:var(--surface);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:var(--elev-3);padding:var(--sp-16) var(--layout-gutter) calc(var(--sp-16) + env(safe-area-inset-bottom,0px));max-height:75dvh;overflow:auto}
+@media (prefers-reduced-motion:no-preference){.q-sheet{animation:pom-sheet-in .25s ease both}}
+@keyframes pom-sheet-in{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+/* Clavier d'une ligne (résoudre, calculer) et son message : collés en bas */
+.q-pad{position:sticky;bottom:0;z-index:3;display:grid}
+.q-pad>.alert{margin:0 var(--layout-gutter) var(--sp-8);box-shadow:var(--elev-2)}
+/* Explication pas à pas plus courte : points et « Relire le début » sur une ligne, « Revoir » à côté de « Suite » */
+.etape-nav{display:flex;align-items:center;justify-content:center;gap:var(--sp-16);min-height:32px}
+.etape-nav .etape-fold{padding-block:0;min-height:32px}
+.c-foot--row{display:flex;align-items:center;gap:var(--sp-8)}
+.c-foot--row>.btn--contained{flex:1}
 .keypad--line .key--span3{grid-column:span 3}
 .keypad--line .key--full{grid-column:1 / -1}
 @media (prefers-reduced-motion:no-preference){.solve-step:last-child{animation:pom-solve-in .35s ease both}}

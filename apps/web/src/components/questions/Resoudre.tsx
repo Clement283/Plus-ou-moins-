@@ -175,7 +175,15 @@ export function Resoudre({ q, course, locked, onAnswer, header, footer, texts }:
       header={header}
       footer={footer}
       locked={locked}
-      foot={finished ? undefined : <LineKeypad inequality={inequality} onKey={press} onDelete={del} onSubmit={submit} canSubmit={typed !== ''} />}
+      foot={
+        finished ? undefined : (
+          <div className="q-pad">
+            {/* le message de la ligne juste au-dessus du clavier : visible sans défiler */}
+            {fb && <LineFeedback r={fb} />}
+            <LineKeypad inequality={inequality} onKey={press} onDelete={del} onSubmit={submit} canSubmit={typed !== ''} />
+          </div>
+        )
+      }
     >
       <Prompt texts={texts} fallback={`Résous ${inequality ? 'cette inéquation' : 'cette équation'} : écris chaque ligne, jusqu'à avoir x tout seul.`} cls="q-ask" />
       <div className="solve-sheet" data-copie>
@@ -186,7 +194,7 @@ export function Resoudre({ q, course, locked, onAnswer, header, footer, texts }:
           </div>
         ))}
       </div>
-      {fb && !(finished && fb.kind === 'juste') && <LineFeedback r={fb} />}
+      {finished && fb && fb.kind !== 'juste' && <LineFeedback r={fb} />}
       {!finished && (
         <>
           <div className="answer answer--text" aria-live="polite" aria-label="La ligne que tu écris">
