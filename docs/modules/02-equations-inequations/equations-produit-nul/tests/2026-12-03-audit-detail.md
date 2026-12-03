@@ -32,8 +32,8 @@ Graine : 20261203. Parcours : 4 profils. Élèves : fort, moyen, faible (agent g
 - Écran : 14 — « On note **S** l'ensemble des solutions : toutes les solutions, rangées ensemble entre accolades. » ; 15 ; exercices de fin
 - Type : phrases et mots | incohérence
 - Vu par : 3 élèves ; prof
-- Pourquoi : « ensemble » et « accolades » inconnus (faible, moyen) ; l'ordre −4 avant 1 n'est pas expliqué (fort, faible) ; les exercices de fin demandent « les solutions séparées par ; » sans S ni accolades, et acceptent n'importe quel ordre : on enseigne une notation qu'on ne fait jamais écrire.
-- Réécriture proposée : « On range les solutions entre accolades { }, de la plus petite à la plus grande : S = {−4 ; 1}. S veut dire : toutes les solutions. » ; et dire dans la consigne de fin « écris les solutions, de la plus petite à la plus grande, séparées par ; ».
+- Pourquoi : « ensemble » et « accolades » inconnus (faible, moyen) ; l'ordre −4 avant 1 n'est pas expliqué (fort, faible) ; les exercices de fin font bien écrire S = { ; } (capture `2026-12-03-captures/exercice-de-fin.png` ; le rendu texte de l'outil le cachait aux élèves), mais acceptent n'importe quel ordre.
+- Réécriture proposée : « On range les solutions entre accolades { }, de la plus petite à la plus grande : S = {−4 ; 1}. S veut dire : toutes les solutions. » ; décider si l'ordre croissant est exigé dans les exercices de fin.
 
 ### P3 — La carte B de l'écran 6 est coupée sur téléphone
 - Écran : 6 (capture `08-partie-2`) — comparaison A / B

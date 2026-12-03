@@ -13,6 +13,10 @@ Lisible en 30 secondes : 15 lignes au plus, 5 points à corriger au plus, une li
 1. **Écran n** : <problème en quelques mots>. → <correction proposée>.
 2. …
 
+| 1. Écran n | 2. Écran m |
+|---|---|
+| <img src="AAAA-MM-JJ-captures/ecran-NN.png" width="150"> | <img src="AAAA-MM-JJ-captures/ecran-MM.png" width="150"> |
+
 Détails mineurs : <nombre> (<thèmes en quelques mots>). Tout est dans `AAAA-MM-JJ-audit-detail.md`.
 
 Élèves IA : <x> sur 3 réussissent (<une précision>). Coût : <n> M jetons.
