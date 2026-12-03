@@ -47,6 +47,6 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 - Les choix sont dans l'ordre de l'appli (non mélangés) : si la bonne réponse est souvent la 1re, c'est un vrai problème du cours, à signaler.
 - Coût : environ un appel par écran et par élève. Contexte de départ mesuré d'un `eleve-ia` : voir la ligne ci-dessous.
 
-Contexte de départ d'un `eleve-ia` : pas encore mesuré (l'agent, créé le 2026-12-03, n'est chargé qu'à la session suivante). À la première utilisation : lire `subagent_tokens` après le premier message court et noter le chiffre ici ; au-delà d'environ 20 000 tokens, chercher pourquoi (outils encore présents ?). Vérifier aussi que l'élève dit n'avoir aucun outil.
+Contexte de départ d'un `eleve-ia`, mesuré le 2026-12-03 en session cloud : **environ 80 000 tokens** (dont l'essentiel en cache), avec `tools: ListAgents` comme avec une liste d'outils interdits. L'environnement cloud ajoute à tout sous-agent ses propres outils (MCP, Artifact…), quoi que dise le fichier de l'agent : le plancher n'est pas réductible depuis le projet. L'élève n'a ni Bash, ni lecture de fichiers. À remesurer sur un autre environnement (`subagent_tokens` du premier message court).
 
 Si `eleve-ia` est introuvable (« Agent type not found ») : agent général, `model: sonnet`, avec le corps de `.claude/agents/eleve-ia.md` en tête du premier message. Plus cher (environ 75 000 tokens de départ, surtout en cache), même méthode.
