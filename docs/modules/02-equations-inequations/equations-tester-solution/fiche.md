@@ -2,9 +2,8 @@
 Module : Équations et inéquations (`docs/modules/02-equations-inequations/module.md`) · Précédent : module Relatifs, cours 7 « Multiplier plusieurs relatifs » · Sources : seconde 2026 p. 8 (« ensemble des solutions ») ; 1re 2019 p. 16 (« statut des égalités ») ; Éduscol, « Résolution des équations, méthode accessible » (difficulté : comprendre ce qu'est une inconnue).
 
 ## Points importants
-- À retenir : (1) je remplace x par le nombre, entre parenthèses s'il est négatif ; (2) je calcule chaque membre à part, une opération par ligne, les produits d'abord ; (3) même résultat des deux côtés : solution, sinon : pas solution.
+- Acquis et prérequis : `acquis.md` et `prerequis.md` (même dossier).
 - Pièges : 2x lu « 2 collé à 3 » (23) ou « 2 + 3 » ; signe perdu sans parenthèses (5 − x pour x = −3 → 2) ; priorité oubliée (4 + 3x lu (4 + 3) × x) ; conclure en comparant au nombre testé ou en ne calculant qu'un membre.
-- Vu dans ce cours : inconnue, équation, membre de gauche / de droite, solution ; « 2x » veut dire 2 × x ; vérifier une solution (servira à chaque cours du module).
 - Écarts et choix : membres ax + b ou b + ax (niveau 2 : ax + b = cx + d) ; pas de x² ; nombres testés entiers ; pas de comparaison de deux cas (rien ne se confond vraiment) ; pas de série de pratique ni d'« Autres façons de faire ».
 - Dans l'appli : déroulé guidé, 8 écrans avant l'annonce de la fin (exemple guidé compris) ; `essais/equations-tester-solution.ts` ; exemple guidé et 5 exercices de fin en « Calculer par lignes » (`calculer`, indice d'office dans l'exemple guidé : `guided`).
 

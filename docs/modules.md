@@ -20,7 +20,7 @@ Ordre voulu par le porteur du projet (2026-11-25) : les modules de révision (Re
 - Dans un texte d'écran, désigner un autre cours par son **titre**, pas par son numéro.
 
 ## Qui lit quoi
-- **Écrire le cours d'un module** : ce registre ; le `module.md` de **chaque module précédent** ; le `module.md` du module courant ; le **début (points importants, 12 premières lignes de sa `fiche.md`) de chaque cours précédent du module** ; la fiche du cours à écrire.
+- **Écrire le cours d'un module** : ce registre ; le `module.md` de **chaque module précédent** ; le `module.md` du module courant ; l'**`acquis.md` de chaque cours précédent** (à défaut, les 12 premières lignes de sa `fiche.md`) ; la fiche du cours à écrire.
 - **Créer un module** : ce registre ; les `module.md` des modules précédents ; les documents de classe et la recherche ; écrit le `module.md` du nouveau module.
 
 ## Où est quoi
