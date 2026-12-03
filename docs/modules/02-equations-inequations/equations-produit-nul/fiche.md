@@ -6,7 +6,8 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Pièges : signe oublié (x + 2 = 0 → 2) ; diviser oublié (2x − 8 = 0 → 8) ; donner l'autre solution ; croire qu'un produit égal à 6 a un facteur égal à 6.
 - Vu dans ce cours : facteur, produit nul, « ou » entre deux équations, S = {… ; …} avec deux valeurs ; chaque facteur se résout comme au cours précédent.
 - Écarts et choix : exercices de fin : saisie des deux solutions (question `solutions` : S = { ▢ ; ▢ }, valeurs distinctes) et « À toi de résoudre » sur un seul facteur (px + q = 0, produit non affiché) ; la saisie d'une seule solution (« la plus petite » ou « la plus grande ») reste un format de révision ; pas de solution double ni de x(x − 3) = 0 ; solutions entières distinctes.
-- Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé (3x + 9)(x − 2) = 0 en `solutions` avec l'aide d'office), exercices de fin solutions / résoudre / solutions / résoudre / solutions ; `essais/equations-produit-nul.ts`. Manque : lecture du produit par « À toi de résoudre » (on résout un facteur à la fois).
+- Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison, 2 petites questions, exemple guidé (2x − 10)(x + 4) = 0 en `solutions` avec l'aide d'office), exercices de fin solutions / résoudre / solutions / résoudre / solutions ; `essais/equations-produit-nul.ts`. Manque : lecture du produit par « À toi de résoudre » (on résout un facteur à la fois).
+- Réécriture du 2026-12-03 (demande de Clément) : mêmes règles, erreurs et exercices, nouveaux cas et phrases à tous les écrans de leçon.
 - Relecture du 2026-12-03 : choix remélangés (la bonne réponse n'est plus toujours première) ; « facteur » défini seul avant « produit nul » ; S défini (ensemble des solutions, accolades) avant d'être écrit ; rappel « 0 − 2 passe sous zéro » ; une idée par écran, scène sans répétition ; messages d'erreur des valeurs (signe, valeur, une seule) dits pour la bonne opération. Rapport : `tests/2026-12-03-relecture.md`.
 
 ## Fiche
@@ -26,8 +27,8 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Principale (fiche mémo) : facteur par facteur · produit égal à 0 · (x + 2)(x − 3) = 0 ; x + 2 = 0 ou x − 3 = 0 ; x = −2 ou x = 3.
 - Autres (étapes de la leçon) : tester une valeur dans le produit (5 × 0) ; chaque facteur se résout comme au cours 4 (retirer, puis diviser).
 ### Reprises et comparaison
-- Deux cas qui se confondent : (x + 2)(x − 3) = 0 contre (x + 2)(x − 3) = 6 : on ne peut dire « un facteur vaut 0 » que pour 0.
-- Exemple guidé (cas non montré) : (3x + 9)(x − 2) = 0, deux solutions x = −3 et x = 2 : coefficient et résultat négatif.
+- Deux cas qui se confondent : (x + 4)(x − 1) = 0 contre (x + 4)(x − 1) = 12 : on ne peut dire « un facteur vaut 0 » que pour 0.
+- Exemple guidé (cas non montré) : (2x − 10)(x + 4) = 0, deux solutions x = 5 et x = −4 : coefficient et résultat négatif.
 ### Niveaux (les nombres ET la longueur du calcul)
 1 : (x + m)(x + n), m et n de ±1 à ±9, un coefficient 2 de temps en temps · 2 : un facteur ax + b, a de 2 à 4, racine de ±1 à ±6 · 3 : deux facteurs avec coefficient, racines jusqu'à ±9 · calculs-pièges : coefficient différent de 1 (diviser-oublie).
 ### Hors catalogue
