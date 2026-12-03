@@ -59,6 +59,11 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 
 ## Pièges
 
+- **Lancer l'audit depuis une session neuve** (ou juste après l'écriture, contexte court) : la conversation principale relit tout son contexte à chaque tour. Premier audit (cours 6, 2026-12-03) : 25 M jetons, dont 21 M pour la conversation principale (contexte de 170 000) et 4 M pour les 6 agents.
+- **C'est la conversation principale qui pilote** : un sous-agent ne peut pas lancer d'autres agents (pas d'agent « chef d'audit »).
+- **Enchaîner les écrans « suite »** : passer à `pas` la réponse puis les écrans sans question dans le même appel Bash, et envoyer le tout à l'élève en un seul message (un tour par question, pas par écran).
+- Le texte d'un message d'erreur envoyé à l'élève (étape 4) se copie de `messages.md` ou du rapport des parcours, jamais de mémoire.
+- Rendu texte de l'outil, connu : les accolades de S = {…} sont perdues, et les cartes A / B de « Comparer deux cas » ne sont pas affichées. Ne pas compter ces deux points comme défauts du cours sans vérifier sur les captures.
 - **Ne pas aider l'élève** : ne rien reformuler, ne rien expliquer, ne pas corriger sa réponse avant de la passer à `pas`. Le cours seul enseigne.
 - Un élève faible qui réussit tout sans peine : vérifier qu'il suit sa règle stricte (le lui rappeler une fois, sans donner de réponse).
 - Les choix sont dans l'ordre de l'appli (non mélangés) : si la bonne réponse est souvent la 1re, c'est un vrai problème du cours, à signaler.
