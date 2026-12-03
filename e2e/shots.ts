@@ -430,12 +430,13 @@ export const SCREENS: Record<string, ScreenDef> = {
   questions: {
     route: '#/essai/questions?type=saisie',
     scenarios: [
-      ...(['saisie', 'trou', 'ordre', 'erreur', 'paires', 'classer', 'qcm', 'vraifaux', 'signe', 'ecriture', 'qcm-ecriture'] as const).map((type): Shot => ({
+      ...(['saisie', 'trou', 'ordre', 'erreur', 'paires', 'classer', 'qcm', 'vraifaux', 'signe', 'ecriture', 'qcm-ecriture', 'resoudre', 'inequation'] as const).map((type): Shot => ({
         name: type,
         fixture: 'debut-de-journee',
         route: `#/essai/questions?type=${type}`,
         before: freezeCaret,
       })),
+      { name: 'resoudre-tape', fixture: 'debut-de-journee', route: '#/essai/questions?type=resoudre', before: (page) => tapKeys(page, '3', '×', 'x', '=') },
       { name: 'trou-tape', fixture: 'debut-de-journee', route: '#/essai/questions?type=trou', before: (page) => tapKeys(page, '−', '1', '2') },
       { name: 'ordre-place', fixture: 'debut-de-journee', route: '#/essai/questions?type=ordre', before: async (page) => { await page.click('.tags .tag:nth-child(4)'); await page.click('.tags .tag:nth-child(2)'); } },
       { name: 'paires-touche', fixture: 'debut-de-journee', route: '#/essai/questions?type=paires', before: async (page) => { await page.click('.pairs__col:first-child .tag:nth-child(1)'); } },

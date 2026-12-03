@@ -1,5 +1,5 @@
 // Lire une ligne tapée par l'élève : « 2x+3=7 », « −x + 4 ⩾ 2x », « x = −3 ».
-// Le clavier de l'appli n'a que : chiffres, x, +, −, ÷ (une fraction : 12/3, 3x/3, −6/−2), =, <, >, ⩽, ⩾ (et l'espace, ignoré).
+// Le clavier de l'appli n'a que : chiffres, x, +, −, × (3×x se lit 3x), ÷ (une fraction : 12/3, 3x/3, −6/−2), =, <, >, ⩽, ⩾ (et l'espace, ignoré).
 import { type Equation, type Member, type Relation, cst, xt } from './equation';
 
 export type ParseError =
@@ -46,12 +46,24 @@ function member(s: string): Member | null {
   return out.length ? out : [cst(0)];
 }
 
+/** Produits « 3×x », « x×3 », « 2x×3 », « 2×3 » : remplacés par le terme calculé (6x, 6). Deux x multipliés : laissé tel quel (mal écrit). */
+function products(s: string): string {
+  return s.replace(/(\d*x|\d+)(?:×(\d*x|\d+))+/g, (prod) => {
+    const fs = prod.split('×');
+    const xs = fs.filter((f) => f.endsWith('x')).length;
+    if (xs > 1) return prod;
+    const c = fs.reduce((a, f) => a * (f === 'x' ? 1 : Number(f.replace('x', ''))), 1);
+    return xs ? `${c}x` : String(c);
+  });
+}
+
 export function parseEquation(text: string): ParseResult {
   const s = text
     .replace(/\s+/g, '')
     .replace(/[−–]/g, '-')
     .replace(/X/g, 'x')
-    .replace(/÷/g, '/');
+    .replace(/÷/g, '/')
+    .replace(/[*·]/g, '×');
   if (s === '') return { ok: false, error: 'vide' };
   const rels = s.match(/<=|>=|[=<>⩽⩾≤≥]/g) ?? [];
   if (rels.length === 0) return { ok: false, error: 'sans-signe' };
@@ -60,8 +72,8 @@ export function parseEquation(text: string): ParseResult {
   const i = s.indexOf(r);
   const [l, rt] = [s.slice(0, i), s.slice(i + r.length)];
   if (l === '' || rt === '') return { ok: false, error: 'membre-vide' };
-  const left = member(l);
-  const right = member(rt);
+  const left = member(products(l));
+  const right = member(products(rt));
   if (!left || !right) return { ok: false, error: 'mal-ecrit' };
   return { ok: true, eq: { left, right, rel: REL[r]! } };
 }

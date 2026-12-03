@@ -66,29 +66,37 @@ function typedLatex(typed: string): string | null {
   return p.ok ? equationLatex(p.eq) : null;
 }
 
-const KEYS_EQ = ['7', '8', '9', '÷', '4', '5', '6', 'x', '1', '2', '3', MINUS, '0', '+'];
-
-/** Clavier d'une ligne d'équation : chiffres, x, + − ÷ (fraction) et le signe du milieu. Le clavier du téléphone ne s'ouvre jamais. */
+/** Clavier d'une ligne d'équation, 5 colonnes, les quatre opérations toujours là :
+ *  7 8 9 x ⌫ / 4 5 6 + − / 1 2 3 × ÷ / puis 0 et le signe du milieu (= ou < > ⩽ ⩾), « Valider ».
+ *  Le clavier du téléphone ne s'ouvre jamais. */
 function LineKeypad({ inequality, onKey, onDelete, onSubmit, canSubmit }: { inequality: boolean; onKey: (k: string) => void; onDelete: () => void; onSubmit: () => void; canSubmit: boolean }) {
   const rel = inequality ? ['<', '>', '⩽', '⩾'] : ['='];
-  const sign = (k: string) => ['÷', MINUS, '+', '=', '<', '>', '⩽', '⩾'].includes(k);
+  const label: Record<string, string> = { '×': 'multiplier', '÷': 'diviser (fraction)', [MINUS]: 'moins', '+': 'plus' };
+  const key = (k: string, sign: boolean) => (
+    <button key={k} className={`key${sign ? ' key--sign' : ''}${k === 'x' ? ' key--x' : ''}`} type="button" aria-label={label[k]} onClick={() => onKey(k)}>
+      {k}
+    </button>
+  );
+  const del = (
+    <button key="del" className="key key--fn" type="button" aria-label="effacer" onClick={onDelete}>
+      <Icon name="backspace" />
+    </button>
+  );
   return (
     <div className="keypad keypad--line" aria-label="Clavier de la ligne">
-      {KEYS_EQ.map((k) => (
-        <button key={k} className={`key${sign(k) ? ' key--sign' : ''}${k === 'x' ? ' key--x' : ''}`} type="button" aria-label={k === '÷' ? 'diviser (fraction)' : undefined} onClick={() => onKey(k)}>
-          {k}
-        </button>
-      ))}
-      {rel.map((k) => (
-        <button key={k} className={`key key--sign${rel.length === 1 ? ' key--wide' : ''}`} type="button" onClick={() => onKey(k)}>
-          {k}
-        </button>
-      ))}
-      <button className="key key--fn key--wide" type="button" aria-label="effacer" onClick={onDelete}>
-        <Icon name="backspace" />
-      </button>
-      {/* inéquation : la rangée ⩽ ⩾ effacer est pleine, « Valider » prend toute la largeur en dessous */}
-      <button className={`key key--submit ${inequality ? 'key--full' : 'key--wide'}`} type="button" disabled={!canSubmit} onClick={() => canSubmit && onSubmit()}>
+      {['7', '8', '9'].map((k) => key(k, false))}
+      {key('x', false)}
+      {del}
+      {['4', '5', '6'].map((k) => key(k, false))}
+      {key('+', true)}
+      {key(MINUS, true)}
+      {['1', '2', '3'].map((k) => key(k, false))}
+      {key('×', true)}
+      {key('÷', true)}
+      {key('0', false)}
+      {rel.map((k) => key(k, true))}
+      {/* équation : « Valider » finit la rangée du 0 ; inéquation : la rangée < > ⩽ ⩾ est pleine, « Valider » prend toute la largeur dessous */}
+      <button className={`key key--submit ${inequality ? 'key--full' : 'key--span3'}`} type="button" disabled={!canSubmit} onClick={() => canSubmit && onSubmit()}>
         Valider
       </button>
     </div>
