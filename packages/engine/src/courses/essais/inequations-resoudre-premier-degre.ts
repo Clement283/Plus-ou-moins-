@@ -126,15 +126,15 @@ const REGLE2 = '**Je retire d’abord le nombre seul : le sens ne change pas. Je
 const REGLE3 = '**J’écris l’intervalle avec le sens obtenu après la division, pas avec celui de départ.**';
 
 const guess = choix(
-  mk(1, -2, 0, 6, '<'),
-  'Le nombre −5 est-il une solution ?',
+  mk(1, -4, 0, 8, '<'),
+  'Le nombre −3 est-il une solution de −4x < 8 ?',
   options3(
+    ['Non', '−4 × (−3) = 12, et 12 n’est pas plus petit que 8 : −3 n’est pas solution.'],
     ['On ne peut pas savoir', 'On peut toujours remplacer x par le nombre et calculer.'],
-    ['Non', '−2 × (−5) = 10, et 10 n’est pas plus petit que 6 : −5 n’est pas solution.'],
-    ['Oui', '−2 × (−5) = 10, et 10 n’est pas plus petit que 6. Remplace x par le nombre pour vérifier.'],
+    ['Oui', '−4 × (−3) = 12, et 12 n’est pas plus petit que 8. Remplace x par le nombre pour vérifier.'],
   ),
-  1,
-  '-2x < 6',
+  0,
+  '-4x < 8',
 );
 
 /** Une scène en lignes d'écriture, avec l'intervalle obtenu colorié sur la droite graduée. */
@@ -142,105 +142,105 @@ const ivScene = (calcs: (string | ReturnType<typeof hl>)[][], ...intervals: Inte
 const iv = (rel: Strict, b: number): Interval => intervalOfRelation(rel, rat(b));
 
 const retourne: EtapeStep[] = [
-  step('Partons d’une inégalité vraie : **2 < 5**.', {
-    scene: linesScene([hl('2 < 5')]),
+  step('Partons d’une inégalité vraie : **3 < 7**.', {
+    scene: linesScene([hl('3 < 7')]),
   }),
-  step('On multiplie les deux côtés par −1 : 2 devient −2, et 5 devient −5.', {
-    scene: linesScene(['2 < 5'], ['−2 ', hl('?'), ' −5']),
+  step('On multiplie les deux côtés par −1 : 3 devient −3, et 7 devient −7.', {
+    scene: linesScene(['3 < 7'], ['−3 ', hl('?'), ' −7']),
   }),
-  step('Sur la droite, −5 est à gauche de −2 : donc −2 est [ ? ] que −5.', {
-    scene: linesScene(['2 < 5'], ['−2 ', hl('?'), ' −5']),
-    after: linesScene(['2 < 5'], ['−2 ', hl('>'), ' −5']),
-    action: trouOf('Sur la droite, −5 est à gauche de −2 : donc −2 est [ ? ] que −5.', ['plus petit', 'plus grand'], 1, {
-      0: '−5 est à gauche, donc −5 est le plus petit. Donc −2 est le plus grand.',
+  step('Sur la droite, −7 est à gauche de −3 : donc −3 est [ ? ] que −7.', {
+    scene: linesScene(['3 < 7'], ['−3 ', hl('?'), ' −7']),
+    after: linesScene(['3 < 7'], ['−3 ', hl('>'), ' −7']),
+    action: trouOf('Sur la droite, −7 est à gauche de −3 : donc −3 est [ ? ] que −7.', ['plus grand', 'plus petit'], 0, {
+      1: '−7 est à gauche, donc −7 est le plus petit. Donc −3 est le plus grand.',
     }),
   }),
-  step(undefined, { scene: linesScene(['−2x < 6'], ['−2x ÷ (−2) ', hl('>'), ' 6 ÷ (−2)'], ['x > −3']), rule: { n: 1, text: REGLE1 } }),
+  step(undefined, { scene: linesScene(['−4x < 8'], ['−4x ÷ (−4) ', hl('>'), ' 8 ÷ (−4)'], ['x > −2']), rule: { n: 1, text: REGLE1 } }),
 ];
 
 const retirerDiviser: EtapeStep[] = [
-  step('Dans −2x + 1 ≥ 7, on retire 1 des deux côtés, comme pour une équation.', {
-    scene: linesScene(['−2x + 1 ≥ 7'], ['−2x + 1 − 1 ≥ 7 − 1']),
+  step('Dans −4x + 3 ≥ 11, on retire 3 des deux côtés, comme pour une équation.', {
+    scene: linesScene(['−4x + 3 ≥ 11'], ['−4x + 3 − 3 ≥ 11 − 3']),
   }),
-  step('Retirer 1 ne change pas le sens : on obtient −2x [ ? ] 6.', {
-    scene: linesScene(['−2x + 1 ≥ 7'], ['−2x + 1 − 1 ≥ 7 − 1']),
-    after: linesScene(['−2x + 1 ≥ 7'], ['−2x + 1 − 1 ≥ 7 − 1'], ['−2x ', hl('≥'), ' 6']),
-    action: trouOf('Retirer 1 ne change pas le sens : on obtient −2x [ ? ] 6.', ['≥', '≤'], 0, {
-      1: 'Retirer 1 est une soustraction : le sens reste ≥. Il ne change que pour une division par un négatif.',
+  step('Retirer 3 ne change pas le sens : on obtient −4x [ ? ] 8.', {
+    scene: linesScene(['−4x + 3 ≥ 11'], ['−4x + 3 − 3 ≥ 11 − 3']),
+    after: linesScene(['−4x + 3 ≥ 11'], ['−4x + 3 − 3 ≥ 11 − 3'], ['−4x ', hl('≥'), ' 8']),
+    action: trouOf('Retirer 3 ne change pas le sens : on obtient −4x [ ? ] 8.', ['≤', '≥'], 1, {
+      0: 'Retirer 3 est une soustraction : le sens reste ≥. Il ne change que pour une division par un négatif.',
     }),
   }),
-  step(undefined, { scene: linesScene(['−2x ≥ 6'], ['−2x ÷ (−2) ≤ 6 ÷ (−2)'], ['x ', hl('≤'), ' −3']), rule: { n: 2, text: REGLE2 } }),
+  step(undefined, { scene: linesScene(['−4x ≥ 8'], ['−4x ÷ (−4) ≤ 8 ÷ (−4)'], ['x ', hl('≤'), ' −2']), rule: { n: 2, text: REGLE2 } }),
 ];
 
 const intervalle: EtapeStep[] = [
-  step('On divise −3x > 12 par −3 : le sens se retourne, on obtient **x < −4**.', {
-    scene: linesScene(['−3x > 12'], ['x ', hl('<'), ' −4']),
+  step('On divise −5x > 15 par −5 : le sens se retourne, on obtient **x < −3**.', {
+    scene: linesScene(['−5x > 15'], ['x ', hl('<'), ' −3']),
   }),
-  step('Pour x < −4, l’intervalle est [ ? ].', {
-    scene: linesScene(['−3x > 12'], ['x < −4']),
-    after: ivScene([['−3x > 12'], ['x < −4'], [hl(']−∞ , −4[')]], iv('<', -4)),
-    action: trouOf('Pour x < −4, l’intervalle est [ ? ].', [']−∞ , −4[', ']−4 , +∞['], 0, {
-      1: 'C’est l’intervalle de x > −4, le sens de départ. Lis le sens obtenu après la division.',
+  step('Pour x < −3, l’intervalle est [ ? ].', {
+    scene: linesScene(['−5x > 15'], ['x < −3']),
+    after: ivScene([['−5x > 15'], ['x < −3'], [hl(']−∞ , −3[')]], iv('<', -3)),
+    action: trouOf('Pour x < −3, l’intervalle est [ ? ].', [']−3 , +∞[', ']−∞ , −3['], 1, {
+      0: 'C’est l’intervalle de x > −3, le sens de départ. Lis le sens obtenu après la division.',
     }),
   }),
-  step(undefined, { scene: ivScene([['−2x ≥ 4'], ['x ≤ −2'], [hl(']−∞ , −2]')]], iv('<=', -2)), rule: { n: 3, text: REGLE3 } }),
+  step(undefined, { scene: ivScene([['−6x ≥ 12'], ['x ≤ −2'], [hl(']−∞ , −2]')]], iv('<=', -2)), rule: { n: 3, text: REGLE3 } }),
 ];
 
-const exGuide = mk(1, -3, 8, 2, '<'); // −3x + 8 < 2, x > 2 (2 − 8 passe sous zéro)
+const exGuide = mk(1, -2, 7, 1, '>'); // −2x + 7 > 1, x < 3 (1 − 7 passe sous zéro)
 
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Un nombre qui ne convient pas',
-    intro: ['Une **inéquation** compare deux côtés avec < ou >, comme −2x < 6.', 'Ses **solutions** sont les nombres qui rendent cette comparaison vraie.'],
+    intro: ['Une **inéquation** compare deux côtés avec < ou >, comme −4x < 8.', 'Ses **solutions** sont les nombres qui rendent cette comparaison vraie.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, retourne),
   lecon(
-    small(mk(1, -3, 0, 9, '>'), '-3x > 9', 'On divise les deux côtés par −3. Que trouve-t-on ?', [
-      ['x > −3', 'Tu as divisé par −3 sans retourner le sens.'],
-      ['x < 3', 'Le sens est juste, mais 9 ÷ (−3) = −3 : le résultat est négatif.'],
-      ['x < −3', '9 ÷ (−3) = −3, et le sens se retourne : > devient <.'],
-    ], 2),
+    small(mk(1, -2, 0, 8, '>'), '-2x > 8', 'On divise les deux côtés par −2. Que trouve-t-on ?', [
+      ['x < −4', '8 ÷ (−2) = −4, et le sens se retourne : > devient <.'],
+      ['x > −4', 'Tu as divisé par −2 sans retourner le sens.'],
+      ['x < 4', 'Le sens est juste, mais 8 ÷ (−2) = −4 : le résultat est négatif.'],
+    ], 0),
   ),
   etapes(RULE_2.label, retirerDiviser),
   lecon(
-    small(mk(1, -3, 4, 10, '>='), '-3x + 4 \\geqslant 10', 'On retire 4, puis on divise par −3. Que trouve-t-on ?', [
-      ['x ≥ −2', 'Le nombre est bon, mais le sens n’a pas été retourné par la division par −3.'],
-      ['x ≤ −2', '−3x ≥ 6, puis on divise par −3 : le sens se retourne et 6 ÷ (−3) = −2.'],
-      ['x ≤ 2', 'Le sens est bon, mais 6 ÷ (−3) = −2.'],
+    small(mk(1, -2, 5, 9, '<='), '-2x + 5 \\leqslant 9', 'On retire 5, puis on divise par −2. Que trouve-t-on ?', [
+      ['x ≤ −2', 'Le nombre est bon, mais le sens n’a pas été retourné par la division par −2.'],
+      ['x ≥ −2', '−2x ≤ 4, puis on divise par −2 : le sens se retourne et 4 ÷ (−2) = −2.'],
+      ['x ≥ 2', 'Le sens est bon, mais 4 ÷ (−2) = −2.'],
     ], 1),
   ),
   etapes(RULE_3.label, intervalle),
   texted(
     decouverte(
       choix(
-        mk(1, -2, 0, 6, '<'),
+        mk(1, 3, 0, 12, '<'),
         'Dans laquelle des deux inéquations le sens se retourne-t-il ?',
         options3(
-          ['Dans A, 2x < 6', 'Dans A, on divise par 2, un nombre positif : le sens reste.'],
-          ['Dans B, −2x < 6', 'Dans B, on divise par −2, un nombre négatif.'],
-          ['Dans les deux', 'Le signe devant le 2 change tout : seul un négatif retourne le sens.'],
+          ['Dans A, 3x < 12', 'Dans A, on divise par 3, un nombre positif : le sens reste.'],
+          ['Dans les deux', 'Le signe devant le 3 change tout : seul un négatif retourne le sens.'],
+          ['Dans B, −3x < 12', 'Oui : dans B, on divise par −3, un nombre négatif.'],
         ),
-        1,
+        2,
       ),
     ),
     {
       title: 'Comparer deux cas',
-      intro: ['Regarde le signe devant le 2.'],
+      intro: ['Regarde le signe devant le 3.'],
       mention: NOT_COUNTED_UNDERSTAND,
       compare: {
-        a: { label: 'Inéquation A', latex: '2x < 6' },
-        b: { label: 'Inéquation B', latex: '-2x < 6' },
+        a: { label: 'Inéquation A', latex: '3x < 12' },
+        b: { label: 'Inéquation B', latex: '-3x < 12' },
         note: '',
         inPlace: true,
-        highlight: { a: toks(hl('2'), 'x < 6'), b: toks(hl('−2'), 'x < 6') },
-        after: ['Dans A, on divise par 2 : x < 3.', 'Dans B, on divise par −2 : x > −3.'],
+        highlight: { a: toks(hl('3'), 'x < 12'), b: toks(hl('−3'), 'x < 12') },
+        after: ['Dans A, on divise par 3 : x < 4.', 'Dans B, on divise par −3 : x > −4.'],
       },
     },
   ),
   texted(exemple({ kind: 'resoudre', ex: exGuide, start: eqOf(exGuide), guided: true }), {
     title: 'On le fait ensemble',
-    subtitle: 'À chaque ligne, une aide te dit quoi faire. Rappel : 2 − 8 donne −6, on passe sous zéro.',
+    subtitle: 'À chaque ligne, une aide te dit quoi faire. Rappel : 1 − 7 donne −6, on passe sous zéro.',
   }),
   annonceFin(),
 ];
