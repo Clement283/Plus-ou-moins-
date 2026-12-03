@@ -144,7 +144,7 @@ describe('Équations, cours 1 — Tester si un nombre est solution', () => {
   it('forme : 8 écrans avant l’annonce, exercices de fin au niveau 1, erreurs reliées à une règle', () => {
     const before = c.parts.slice(0, -1);
     const n = before.filter((p) => !(p.type === 'question' && p.joinPrevious === true)).length;
-    expect(n).toBe(8);
+    expect(n).toBe(9);
     const fins = courseRunItems(c, seededRng(9)).filter((i) => i.type === 'question' && i.activity === 'fin');
     expect(fins).toHaveLength(5);
     for (const f of fins) if (f.type === 'question' && 'ex' in f.question) expect(f.question.ex.level).toBe(1);

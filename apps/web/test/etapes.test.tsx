@@ -92,7 +92,7 @@ describe('Etapes : autres mises en page', () => {
     const p = part(16);
     const t = setup(p.steps, p.title);
     expect(t.$('.stage')).toBeNull();
-    expect(t.$('.etape')!.textContent).toContain("pas d'aide");
+    expect(t.$('.etape')!.textContent).toContain('sans aide');
     fireEvent.click(t.btn('Suite')!);
     fireEvent.click(t.btn('Suite')!);
     expect(t.$$('.etape')).toHaveLength(3);

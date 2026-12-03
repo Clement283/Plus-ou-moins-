@@ -7,7 +7,7 @@ description: Use when turning a math chapter of the French lycée programme (e.g
 
 ## Principe
 
-Entrée : **un chapitre du programme** et les documents de classe. Sortie : un **dossier de module** `docs/modules/NN-nom/` avec un `module.md` : le descriptif global du module et la **liste ordonnée de ses cours** (une méthode par cours). Chaque cours est ensuite détaillé dans sa **fiche** (`nom-du-cours.md`, même dossier), puis écrit avec `plus-ou-moins-ecrire-un-cours`.
+Entrée : **un chapitre du programme** et les documents de classe. Sortie : un **dossier de module** `docs/modules/NN-nom/` avec un `module.md` : le descriptif global du module et la **liste ordonnée de ses cours** (une méthode par cours). Chaque cours est ensuite détaillé dans sa **fiche** (`docs/modules/NN-nom/<id>/fiche.md`, un sous-dossier par cours), puis écrit avec `plus-ou-moins-ecrire-un-cours`.
 
 Le skill décide **ce qui est important** ; il ne rédige aucun texte d'écran. Ce skill ne contient **aucun plan de module** : la liste des modules, leur ordre et leur état sont dans **`docs/modules.md`**, qu'il lit en premier et met à jour en dernier.
 
@@ -31,7 +31,7 @@ NN = numéro du module dans `docs/modules.md`. Contenu (court, 60 lignes au plus
 
 À valider par le porteur du projet **avant toute fiche**. Pas de page HTML sauf demande. Ensuite : créer le dossier, ajouter la ligne à `docs/modules.md`.
 
-## 2. Détailler un cours : `nom-du-cours.md`
+## 2. Détailler un cours : `<id>/fiche.md`
 
 Sur demande, juste avant d'écrire un cours : une fiche au format de `references/modele-fiche.md` (40 lignes au plus), dans le dossier du module. Le skill lit alors le `module.md` du module et le **début (points importants) de chaque cours précédent du module** pour adapter le cours à ce qui a déjà été vu.
 

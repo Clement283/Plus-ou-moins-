@@ -83,7 +83,7 @@ describe('Cours 1 v2 — structure', () => {
     expect(stepsOf(1)[2]?.text).toBe('**Ajouter un nombre positif**, c\'est faire un bond vers la **droite**. On part de 0 et on ajoute 3.');
     expect(stepsOf(4)[2]?.rule?.text).toBe("**Deux nombres de même signe : j'additionne les nombres sans leur signe.**");
     expect(stepsOf(5)[3]?.rule?.text).toBe('**Je garde le signe des deux nombres.**');
-    expect(stepsOf(12).map((s) => s.text).join(' ')).toContain('4 exercices de fin justes sur 5');
+    expect(stepsOf(12).map((s) => s.text).join(' ')).toContain('4 exercices justes sur 5');
   });
 });
 

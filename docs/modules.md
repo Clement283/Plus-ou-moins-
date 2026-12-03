@@ -1,6 +1,6 @@
 # Registre des modules
 
-Lu en premier par les skills `plus-ou-moins-creer-un-module-de-cours` et `plus-ou-moins-ecrire-un-cours`. **Seule source de l'ordre des modules.** Un module = un dossier `docs/modules/NN-nom/` avec un `module.md` (descriptif global et points importants du module) et un fichier par cours `nom-du-cours.md` (points importants en haut, fiche en dessous).
+Lu en premier par les skills `plus-ou-moins-creer-un-module-de-cours` et `plus-ou-moins-ecrire-un-cours`. **Seule source de l'ordre des modules.** Un module = un dossier `docs/modules/NN-nom/` avec un `module.md` (descriptif global et points importants du module) et un sous-dossier par cours `<id>/` : `fiche.md` (points importants en haut, fiche en dessous), `acquis.md` (ce que l'élève a appris), `prerequis.md` (ce qu'il faut savoir avant, avec le cours d'origine), `tests/` (rapports des élèves IA).
 
 | # | Module | Dossier | Cours | État |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Ordre voulu par le porteur du projet (2026-11-25) : les modules de révision (Re
 - Dans un texte d'écran, désigner un autre cours par son **titre**, pas par son numéro.
 
 ## Qui lit quoi
-- **Écrire le cours d'un module** : ce registre ; le `module.md` de **chaque module précédent** ; le `module.md` du module courant ; le **début (points importants, 12 premières lignes) de chaque cours précédent du module** ; la fiche du cours à écrire.
+- **Écrire le cours d'un module** : ce registre ; le `module.md` de **chaque module précédent** ; le `module.md` du module courant ; l'**`acquis.md` de chaque cours précédent** (à défaut, les 12 premières lignes de sa `fiche.md`) ; la fiche du cours à écrire.
 - **Créer un module** : ce registre ; les `module.md` des modules précédents ; les documents de classe et la recherche ; écrit le `module.md` du nouveau module.
 
 ## Où est quoi

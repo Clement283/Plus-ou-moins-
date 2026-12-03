@@ -1,6 +1,6 @@
-# Modèle de fiche de cours (`docs/modules/NN-nom/nom-du-cours.md`)
+# Modèle de fiche de cours (`docs/modules/NN-nom/<id>/fiche.md`)
 
-Une par cours, dans le dossier de son module. **Points importants en haut** : on relit les 12 premières lignes des cours précédents pour adapter le suivant. Le skill cours lit la fiche en plus de son catalogue. 40 lignes au plus pour la fiche, des phrases courtes, pas de texte d'écran.
+Une par cours, dans le dossier de son module. **Points importants en haut**. Dans le même dossier `<id>/` : `acquis.md` (ce que l'élève sait faire à la fin) et `prerequis.md` (ce que le cours utilise sans l'enseigner, avec le cours d'origine), écrits par le skill cours ; ce sont eux qu'on relit pour adapter le cours suivant. Le skill cours lit la fiche en plus de son catalogue. 40 lignes au plus pour la fiche, des phrases courtes, pas de texte d'écran.
 
 ```markdown
 # Cours N — Titre
@@ -8,9 +8,8 @@ Module : … (`docs/modules/NN-nom/module.md`) · Précédent : cours M « … �
 
 ## Points importants
 (ébauchés au plan, complétés à la fin de l'écriture ; 8 lignes au plus ; c'est ce qu'on relit à la place du cours)
-- À retenir : les règles, une ligne chacune.
+- Acquis et prérequis : `acquis.md` et `prerequis.md` (même dossier).
 - Pièges : les erreurs reconnues, une ligne chacune.
-- Vu dans ce cours : notions, vocabulaire et techniques réellement enseignés (sert à adapter les cours suivants).
 - Écarts et choix : ce qui diffère du cours du prof ou du programme, décisions prises sans document, à valider.
 - Dans l'appli : n écrans, note sur n questions, niveaux, fichier du cours.
 

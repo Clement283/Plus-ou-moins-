@@ -2,7 +2,7 @@
 // Découverte (signe de (x − 2)(x + 1) en 0), 3 règles (valeurs et lignes, règle des signes par colonne, lecture de S),
 // 2 petites questions, une comparaison utile (≥ 0 contre ≤ 0), un exemple guidé (tableau complet de (3x + 6)(x − 4))
 // puis 5 exercices : tableau complet, S, tableau avec les lignes données, S, S.
-// Fiche : docs/modules/02-equations-inequations/inequations-tableau-signes-produit.md
+// Fiche : docs/modules/02-equations-inequations/inequations-tableau-signes-produit/fiche.md
 // L'exercice garde la plus petite valeur qui annule le produit dans `expr` et `answer` ; les facteurs sont dans `meta` ({ f1, f2 }).
 import { num, op } from '../../math/expr';
 import type { Interval } from '../../math/intervalle';

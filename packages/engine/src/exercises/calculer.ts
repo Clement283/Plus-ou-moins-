@@ -8,6 +8,7 @@ import { evaluate } from '../math/expr';
 import {
   type CalcErrorId,
   type CalcErrorKind,
+  type SignSlipOp,
   calcSteps,
   calcTokensLatex,
   exprTokens,
@@ -76,6 +77,18 @@ export const CALC_ERROR_TEXT: Record<CalcErrorId, { title: string; message: stri
   autre: { title: 'Cette ligne n’a pas la même valeur.', message: 'Reprends la ligne d’avant et calcule une seule opération.' },
 };
 
+/** Erreur de signe : la règle de l'opération où elle a eu lieu (pas la règle de × pour une soustraction). */
+export const SIGN_SLIP_TEXT: Record<SignSlipOp, { title: string; message: string }> = {
+  '*': { title: 'Erreur de signe.', message: 'Pour multiplier : même signe, résultat positif ; signes différents, résultat négatif.' },
+  '/': { title: 'Erreur de signe.', message: 'Pour diviser : même signe, résultat positif ; signes différents, résultat négatif.' },
+  '+': {
+    title: 'Erreur de signe.',
+    message: 'Pour additionner deux nombres de signes contraires, le résultat prend le signe du plus grand sans son signe : −6 + 4 = −2.',
+  },
+  '-': { title: 'Erreur de signe.', message: 'Soustraire, c’est ajouter l’opposé : 1 − 15 = 1 + (−15) = −14.' },
+  nombre: { title: 'Erreur de signe.', message: 'Un nombre a changé de signe : recopie le signe de chaque nombre.' },
+};
+
 export type CalcLineResult =
   /** Pas comptée : la ligne reste à corriger. */
   | { kind: 'illisible' | 'sans-remplacer' | 'recopiee' | 'plus-longue'; title: string; message: string }
@@ -99,7 +112,7 @@ export function judgeTypedCalcLine(q: CalculerQuestion, prevText: string | null,
     case 'plus-longue':
       return { kind: 'plus-longue', title: 'Cette ligne est plus longue.', message: 'Chaque ligne doit avoir moins d’opérations que la précédente, ou en changer une.' };
     case 'fausse':
-      return { kind: 'fausse', errorId: v.errorId, ...CALC_ERROR_TEXT[v.errorId] };
+      return { kind: 'fausse', errorId: v.errorId, ...(v.errorId === 'signe' && v.op ? SIGN_SLIP_TEXT[v.op] : CALC_ERROR_TEXT[v.errorId]) };
     case 'juste':
       return { kind: 'juste', final: v.final, title: 'Ligne juste.', message: v.final ? '' : 'Continue jusqu’à obtenir un seul nombre.' };
   }

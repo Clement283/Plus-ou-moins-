@@ -568,9 +568,9 @@ const parts: LessonPart[] = [
   texted(exemple(trou(ex1(-5, 3, -4, 2), '= \\square', -4)), { above: ['= 3 + 2 + (-5) + (-4)', '= 5 + (-9)'], mention: '' }),
   // 14 — Annonce des exercices de fin
   etapes('Place aux 5 exercices de fin', [
-    step("Cette fois, **pas d'aide**. Ils ressemblent à ce que tu verras en contrôle."),
-    step('Pour valider le cours, il faut : au moins **4 exercices de fin justes sur 5** ; et **80 % de bonnes réponses** sur tout le cours.'),
-    step("Si tu n'y arrives pas, ce n'est pas grave : tu feras une **série de validation**. Ce sont 5 exercices, sans refaire la leçon."),
+    step("Maintenant, **5 exercices sans aide**, comme en contrôle."),
+    step('Pour valider le cours : **4 exercices justes sur 5**, et **8 bonnes réponses sur 10** en tout.'),
+    step("Sinon, ce n'est pas grave : tu feras une **série de validation**, 5 exercices sans refaire la leçon."),
   ]),
 ];
 

@@ -13,8 +13,9 @@ Un cours est **du contenu**, pas du design : l'apparence (boutons, couleurs, sc�
 
 ## Ce que tu lis, et rien d'autre
 
-1. **La fiche du cours** (`docs/modules/NN-nom/nom-du-cours.md`, chemin donné dans la demande). Elle contient règles, erreurs, techniques, reprises, niveaux.
-2. **Ce qui a déjà été vu** : le `module.md` de **chaque module précédent**, le `module.md` du module courant (**dont ses « Règles de rédaction »**) et les **12 premières lignes (points importants) de chaque cours précédent du module** (`head -n 12`). Adapter le cours à cela : vocabulaire déjà donné, techniques déjà connues.
+1. **La fiche du cours** (`docs/modules/NN-nom/<id>/fiche.md`, chemin donné dans la demande). Elle contient règles, erreurs, techniques, reprises, niveaux.
+2. **Ce qui a déjà été vu** : le `module.md` de **chaque module précédent**, le `module.md` du module courant (**dont ses « Règles de rédaction »**) et les **`acquis.md` des cours précédents** (`docs/modules/NN-nom/<id>/acquis.md` ; pour un cours sans `acquis.md`, les 12 premières lignes de sa `fiche.md`). Adapter le cours à cela : vocabulaire déjà donné, techniques déjà connues.
+   La **grille de qualité** `docs/modules/norme-qualite.md`, si elle existe : le cours doit respecter chaque critère.
 3. `references/catalogue-ecrans.md` : tous les écrans, scènes, actions, questions, signatures.
 4. `references/gabarit-cours-guide.ts.txt` : **le cours type** (cours 2 du module Équations, validé par le porteur du projet le 2026-11-26 avec les cours 1 à 6), à copier. `references/gabarit-cours.ts.txt` est l'**ancien déroulé** (série de pratique, deux exemples) des cours du module Relatifs : ne plus le copier pour un nouveau cours.
 
@@ -81,7 +82,10 @@ La qualité d'abord, mais **court** : un cours compte une quinzaine d'écrans, e
 3. L'inscrire dans l'`index.ts` du dossier (import + liste).
 4. Écrire `packages/engine/test/courses/nom-du-cours.test.ts`, court : seulement ce qui dépend des maths du cours (`propertyChecks` pour le générateur et les calculs-pièges ; un test par message de `feedbackText`). La **forme** (nombre d'écrans, lectures d'affilée, règles des erreurs, pastille, exemple guidé, exercices de fin) est vérifiée **automatiquement** par `test/courses/contract.test.ts` pour tout cours `unePhrase`. **Aucun test de texte, aucun instantané** : le porteur du projet relit chaque cours.
 5. `cd packages/engine && npx vitest run test/courses/nom-du-cours.test.ts test/courses/contract.test.ts 2>&1 | tail -15` ; corriger ; recommencer.
-6. **Points importants** : compléter la section « Points importants » en haut de la fiche (format dans `modele-fiche.md`, 8 lignes au plus), notamment « Vu dans ce cours » ; si c'est le dernier cours du module, compléter aussi le `module.md`.
+6. **Acquis et prérequis**, dans le dossier du cours (formats ci-dessous) :
+   - `acquis.md` : ce que l'élève sait faire à la fin, une compétence vérifiable par ligne avec un exemple (« ## Je sais faire »), puis « ## Mots nouveaux » (mot : sens en mots simples).
+   - `prerequis.md` : ce que le cours utilise **sans l'enseigner**. Reprendre **chaque exercice** (leçon, exemple guidé, exercices de fin, tous niveaux) et se demander « que faut-il savoir faire pour réussir ça ? ». Une ligne par point, avec un exemple et l'origine : `— *Module › titre du cours*` (une ligne d'un `acquis.md` précédent) ou `— *collège*`. **Un prérequis qui n'est dans aucun `acquis.md` précédent ni du collège est un trou** : le rappeler dans le cours ou le signaler au porteur du projet.
+   - Compléter la section « Points importants » en haut de la fiche (pièges, écarts et choix, « Dans l'appli » ; format dans `modele-fiche.md`) ; si c'est le dernier cours du module, compléter aussi le `module.md`.
 7. À la fin, la suite complète une fois : `npm test 2>&1 | tail -8`. Si le cours allonge le calcul, vérifier la largeur du téléphone comme `apps/web/test/c05.test.tsx`.
 8. Rendre compte en quelques lignes : écrans, choix faits sans document, reste à faire. Mise en ligne **par lot** de cours. Même échec 3 fois de suite : s'arrêter et le dire.
 9. **Avant de dire qu'une pull request est « à jour », lire son état** (`merged`). Si elle a été fusionnée, tout ce qui est poussé ensuite sur la branche n'est dans aucune pull request : remettre la branche à jour avec `main` (`git merge origin/main`) et ouvrir une **nouvelle** pull request. Un cours n'est « en ligne » que lorsque le commit du build, affiché en bas du suivi, est celui de `main`.

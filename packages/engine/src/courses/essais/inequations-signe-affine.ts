@@ -2,7 +2,7 @@
 // Découverte (signe de 2x − 6 en 0 et en 5), 3 règles (valeur qui annule, signe de a à droite, signe contraire à gauche),
 // 2 petites questions, une comparaison utile (2x − 6 contre −2x + 6), un exemple guidé (3x + 9, tableau complet)
 // puis 5 exercices en question « tableau » (valeur, ligne, signes).
-// Fiche : docs/modules/02-equations-inequations/inequations-signe-affine.md
+// Fiche : docs/modules/02-equations-inequations/inequations-signe-affine/fiche.md
 // L'exercice garde la valeur qui annule −b/a dans `expr` et `answer` ; le facteur ax + b est dans `meta` ({ a, b }).
 import { num, op } from '../../math/expr';
 import { factorLatex, factorText, rootText } from '../../math/tableau';

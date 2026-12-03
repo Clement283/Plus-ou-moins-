@@ -161,18 +161,26 @@ const reduceAt = (t: CalcToken[], i: number, result?: Rational): CalcToken[] => 
  * d'un nombre oublié ou inversé (5 − (−3) lu 5 − 3, −3 × 4 + 7 lu −3 × 4 − 7).
  */
 export function signSlipValues(t: CalcToken[]): Rational[] {
-  const out: Rational[] = [];
+  return signSlips(t).map((x) => x.v);
+}
+
+/** Où l'erreur de signe a eu lieu : dans une opération (× ÷ + −), ou un nombre recopié avec le mauvais signe. */
+export type SignSlipOp = CalcOp | 'nombre';
+
+/** Comme `signSlipValues`, avec l'endroit de chaque erreur (les opérations d'abord). */
+export function signSlips(t: CalcToken[]): { v: Rational; op: SignSlipOp }[] {
+  const out: { v: Rational; op: SignSlipOp }[] = [];
   for (let i = 1; i < t.length; i += 2) {
     if (!reducible(t, i)) continue;
     const r = reduceAt(t, i);
     const slipped = reduceAt(t, i, neg((r[i - 1] as { v: Rational }).v));
     const v = evalFlat(slipped);
-    if (v) out.push(v);
+    if (v) out.push({ v, op: (t[i] as { o: CalcOp }).o });
   }
   for (let i = 0; i < t.length; i += 2) {
     const flipped = t.map((x, k) => (k === i ? ({ k: 'n', v: neg((x as { v: Rational }).v) } as CalcToken) : x));
     const v = evalFlat(flipped);
-    if (v) out.push(v);
+    if (v) out.push({ v, op: 'nombre' });
   }
   return out;
 }
@@ -259,7 +267,7 @@ export type CalcLineVerdict =
   | { kind: 'recopiee' }
   /** Plus d'opérations qu'avant : pas comptée. */
   | { kind: 'plus-longue' }
-  | { kind: 'fausse'; errorId: CalcErrorId }
+  | { kind: 'fausse'; errorId: CalcErrorId; op?: SignSlipOp }
   | { kind: 'juste'; value: Rational; final: boolean; ops: number };
 
 /**
@@ -279,8 +287,8 @@ export function judgeCalcLine(prevText: string | null, typed: string, first: str
   if (!same) {
     const alt = prev.flat ? evalFlat(prev.flat, true) : null;
     if (alt && alt.n === p.value.n && alt.d === p.value.d) return { kind: 'fausse', errorId: 'priorite' };
-    const slips = prev.flat ? signSlipValues(prev.flat) : [];
-    if (slips.some((v) => v.n === p.value.n && v.d === p.value.d)) return { kind: 'fausse', errorId: 'signe' };
+    const slip = (prev.flat ? signSlips(prev.flat) : []).find(({ v }) => v.n === p.value.n && v.d === p.value.d);
+    if (slip) return { kind: 'fausse', errorId: 'signe', op: slip.op };
     return { kind: 'fausse', errorId: 'autre' };
   }
   if (p.key === prev.key) return { kind: 'recopiee' };
