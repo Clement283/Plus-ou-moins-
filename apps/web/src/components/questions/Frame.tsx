@@ -59,8 +59,14 @@ export function LessonHeading({ title, subtitle }: { title: string; subtitle?: s
  * le pied de l'écran (`footer`) une fois verrouillée. `answer` : ce qu'on touche pour répondre (choix, cases, calculs à
  * ranger), dans une zone collée en bas du corps (`.answer-zone`, doc 08 n° 28) ; le calcul et les consignes restent en haut.
  */
-export function QFrame({ header, footer, locked, foot, notice, answer, children }: { header?: ReactNode; footer?: ReactNode; locked: boolean; foot?: ReactNode; notice?: ReactNode; answer?: ReactNode; children: ReactNode }) {
+export function QFrame({ header, footer, locked, foot, notice, answer, follow, children }: { header?: ReactNode; footer?: ReactNode; locked: boolean; foot?: ReactNode; notice?: ReactNode; answer?: ReactNode; /** Écran à clavier : à chaque changement de cette valeur, la zone de travail descend jusqu'à la ligne en cours. */ follow?: unknown; children: ReactNode }) {
   const sheet = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  // écran à clavier : la zone de travail défile seule (le clavier reste fixe), et montre toujours la ligne qu'on écrit
+  useEffect(() => {
+    const b = body.current;
+    if (follow !== undefined && b) b.scrollTo?.({ top: b.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [follow]);
   // le volet du retour apparaît : la page descend jusqu'en bas, pour que la réponse donnée (choix, lignes) reste visible juste au-dessus du volet
   useEffect(() => {
     if (!locked || !sheet.current) return;
@@ -69,7 +75,7 @@ export function QFrame({ header, footer, locked, foot, notice, answer, children 
   }, [locked]);
   return (
     <>
-      <div className={answer ? 'q-body is-scroll' : 'q-body'}>
+      <div ref={body} className={answer ? 'q-body is-scroll' : 'q-body'}>
         {header}
         {children}
         {!locked && notice}

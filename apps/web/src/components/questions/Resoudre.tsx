@@ -175,6 +175,7 @@ export function Resoudre({ q, course, locked, onAnswer, header, footer, texts }:
       header={header}
       footer={footer}
       locked={locked}
+      follow={`${lines.length}|${typed}|${fb?.kind ?? ''}|${hintOpen}`}
       foot={
         finished ? undefined : (
           <div className="q-pad">
