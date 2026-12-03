@@ -78,10 +78,12 @@ describe('judgeCalcLine', () => {
   it('wrong: priority forgotten, sign slip, other', () => {
     const p = '−3 × 4 + 7';
     expect(judgeCalcLine(p, '−3 × 11', first)).toEqual({ kind: 'fausse', errorId: 'priorite' });
-    expect(judgeCalcLine(p, '12 + 7', first)).toEqual({ kind: 'fausse', errorId: 'signe' }); // −3 × 4 écrit 12
-    expect(judgeCalcLine(p, '−12 − 7', first)).toEqual({ kind: 'fausse', errorId: 'signe' }); // + 7 écrit − 7
+    expect(judgeCalcLine(p, '12 + 7', first)).toEqual({ kind: 'fausse', errorId: 'signe', op: '*' }); // −3 × 4 écrit 12
+    expect(judgeCalcLine(p, '−12 − 7', first)).toEqual({ kind: 'fausse', errorId: 'signe', op: 'nombre' }); // + 7 écrit − 7
     expect(judgeCalcLine(p, '−13 + 7', first)).toEqual({ kind: 'fausse', errorId: 'autre' });
-    expect(judgeCalcLine('5 − (−3)', '5 − 3', q2.first)).toEqual({ kind: 'fausse', errorId: 'signe' });
+    expect(judgeCalcLine('5 − (−3)', '5 − 3', q2.first)).toEqual({ kind: 'fausse', errorId: 'signe', op: 'nombre' });
+    expect(judgeCalcLine('1 − 15', '14', q2.first)).toEqual({ kind: 'fausse', errorId: 'signe', op: '-' });
+    expect(judgeCalcLine('−6 + 4', '2', q2.first)).toEqual({ kind: 'fausse', errorId: 'signe', op: '+' });
   });
   it('unreadable', () => expect(judgeCalcLine('−3 × 4 + 7', '3 ×', first)).toEqual({ kind: 'illisible', error: 'mal-ecrit' }));
 });
@@ -91,6 +93,18 @@ describe('judgeTypedCalcLine, hint, grading', () => {
     expect(judgeTypedCalcLine(q, null, '−12 + 7')).toMatchObject({ kind: 'sans-remplacer', title: 'Commence par remplacer x.' });
     expect(judgeTypedCalcLine(q, '−3 × 4 + 7', '−3 × 11')).toMatchObject({ kind: 'fausse', title: 'On fait d’abord les × et les ÷.' });
     expect(judgeTypedCalcLine(q, '−3 × 4 + 7', '5−−3')).toMatchObject({ kind: 'illisible' });
+  });
+  it('erreur de signe : le message donne la règle de l\'opération où elle a eu lieu', () => {
+    const m = (prev: string, typed: string): string => {
+      const r = judgeTypedCalcLine(q, prev, typed);
+      return `${r.title} ${r.message}`;
+    };
+    expect(m('−3 × 4 + 7', '12 + 7')).toMatch(/multipli/);
+    expect(m('1 − 15', '14')).toMatch(/[Ss]oustraire/);
+    expect(m('1 − 15', '14')).not.toMatch(/multipli/);
+    expect(m('−6 + 4', '2')).toMatch(/additionn/);
+    expect(m('−6 + 4', '2')).not.toMatch(/multipli/);
+    expect(m('5 − (−3)', '5 − 3')).toMatch(/signe de chaque nombre/);
   });
   it('hint follows the course method', () => {
     expect(calcHint(q, null)).toContain('Remplace x par 4');
