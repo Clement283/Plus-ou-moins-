@@ -16,9 +16,9 @@
 | 1 | Additionner deux nombres de même signe | code seul (v2) |
 | 2 | Additionner deux nombres de signes contraires | code seul (v2) |
 | 3 | Additionner plusieurs relatifs | code seul (v2) |
-| 4 | Soustraire, c'est ajouter l'opposé | `c04-soustraire.md` |
-| 5 | Multiplier deux relatifs | `c05-multiplier-deux.md` |
-| 6 | Diviser deux relatifs | `c06-diviser-deux.md` |
-| 7 | Multiplier plusieurs relatifs | `c07-multiplier-plusieurs.md` |
+| 4 | Soustraire, c'est ajouter l'opposé | `c04-soustraire/fiche.md` |
+| 5 | Multiplier deux relatifs | `c05-multiplier-deux/fiche.md` |
+| 6 | Diviser deux relatifs | `c06-diviser-deux/fiche.md` |
+| 7 | Multiplier plusieurs relatifs | `c07-multiplier-plusieurs/fiche.md` |
 
 Code : `packages/engine/src/courses/calculs/`. Archive du plan d'origine : `docs/validation/10-calculs/A-relatifs.md`.

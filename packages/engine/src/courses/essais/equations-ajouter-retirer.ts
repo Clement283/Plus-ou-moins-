@@ -1,7 +1,7 @@
 // Cours 2 du module Équations et inéquations (déroulé guidé, 2026-11-26) : découverte, 3 règles, 2 petites questions,
 // une comparaison utile (x + 3 = 7 contre x − 3 = 7), un exemple guidé (l'écran des exercices
 // avec l'aide affichée d'office) puis les 5 exercices ligne par ligne. Pas de série de pratique, ni d'« autres façons de faire ».
-// Fiche : docs/modules/02-equations-inequations/equations-ajouter-retirer.md
+// Fiche : docs/modules/02-equations-inequations/equations-ajouter-retirer/fiche.md
 // L'exercice garde le calcul qui donne x (c − b) dans `expr` et la réponse x dans `answer` ; l'équation x + b = c est dans `meta`.
 import { num, op, toLatex } from '../../math/expr';
 import { applyOp } from '../../math/solve';

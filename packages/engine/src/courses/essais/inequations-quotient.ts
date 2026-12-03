@@ -1,7 +1,7 @@
 // Cours 11 du module Équations et inéquations (déroulé guidé) : le quotient, la valeur interdite (double barre, crochet ouvert).
 // Découverte (peut-on calculer en 2 ?), 3 règles (valeurs et lignes, 0 ou ‖, lecture de S), 2 petites questions,
 // une comparaison utile (produit contre quotient), un exemple guidé ((2x − 6) ÷ (x + 1), tableau complet) puis 5 exercices : tableau, S, tableau, S, S.
-// Fiche : docs/modules/02-equations-inequations/inequations-quotient.md
+// Fiche : docs/modules/02-equations-inequations/inequations-quotient/fiche.md
 // L'exercice garde la valeur interdite (celle du bas) dans `expr` et `answer` ; haut et bas sont dans `meta` ({ f1, f2 }).
 import { num, op } from '../../math/expr';
 import type { Interval } from '../../math/intervalle';

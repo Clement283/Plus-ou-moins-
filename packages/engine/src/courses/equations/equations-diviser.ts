@@ -1,4 +1,4 @@
-// Cours 3 — Diviser des deux côtés (ax = c), déroulé guidé (2026-11-26). Fiche : docs/modules/02-equations-inequations/equations-diviser.md.
+// Cours 3 — Diviser des deux côtés (ax = c), déroulé guidé (2026-11-26). Fiche : docs/modules/02-equations-inequations/equations-diviser/fiche.md.
 import { rat } from '../../math/rational';
 import type { Rng } from '../../rng';
 import type { Outcome, Question } from '../../exercises/types';

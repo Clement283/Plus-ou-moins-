@@ -2,7 +2,7 @@
 // La leçon utilise les écrans existants (phrases à trous, petites questions, comparaison). Les exercices de fin saisissent les DEUX
 // solutions (question « solutions » : S = { ▢ ; ▢ }, exemple guidé compris) ou résolvent UN facteur (« À toi de résoudre » sur px + q = 0).
 // La saisie d'une seule solution (« la plus petite » ou « la plus grande ») reste un format de révision.
-// Fiche : docs/modules/02-equations-inequations/equations-produit-nul.md
+// Fiche : docs/modules/02-equations-inequations/equations-produit-nul/fiche.md
 // L'exercice garde la racine demandée, −q ÷ p, dans `expr` ; les deux facteurs (p, q, r, s) et la demande (ask) sont dans `meta`.
 import { num, op } from '../../math/expr';
 import { cst, equation, memberLatex, xt, type Equation } from '../../math/equation';

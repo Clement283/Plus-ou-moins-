@@ -1,4 +1,4 @@
-// Cours 4 — Résoudre ax + b = c, déroulé guidé (2026-11-26). Fiche : docs/modules/02-equations-inequations/equations-resoudre-premier-degre.md.
+// Cours 4 — Résoudre ax + b = c, déroulé guidé (2026-11-26). Fiche : docs/modules/02-equations-inequations/equations-resoudre-premier-degre/fiche.md.
 import { rat } from '../../math/rational';
 import type { Rng } from '../../rng';
 import type { Outcome, Question } from '../../exercises/types';

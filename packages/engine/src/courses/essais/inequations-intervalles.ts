@@ -1,7 +1,7 @@
 // Cours 7 du module Équations et inéquations (déroulé guidé) : écrire un ensemble de solutions en intervalle.
 // Découverte, 3 règles (bornes et ∞, crochet selon < ≤, ∞ toujours ouvert), 2 petites questions (lire un intervalle),
 // une comparaison utile (x < 3 contre x ≤ 3), un exemple guidé (x > −2) puis 5 exercices en question « intervalle ».
-// Fiche : docs/modules/02-equations-inequations/inequations-intervalles.md
+// Fiche : docs/modules/02-equations-inequations/inequations-intervalles/fiche.md
 // L'exercice garde la borne dans `expr` (num(b)) et `answer` ; le symbole et la borne sont dans `meta` ({ rel, b }).
 import { num } from '../../math/expr';
 import { relationLatex } from '../../math/equation';

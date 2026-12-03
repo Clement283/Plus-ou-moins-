@@ -13,8 +13,8 @@ Un cours est **du contenu**, pas du design : l'apparence (boutons, couleurs, sc�
 
 ## Ce que tu lis, et rien d'autre
 
-1. **La fiche du cours** (`docs/modules/NN-nom/nom-du-cours.md`, chemin donné dans la demande). Elle contient règles, erreurs, techniques, reprises, niveaux.
-2. **Ce qui a déjà été vu** : le `module.md` de **chaque module précédent**, le `module.md` du module courant (**dont ses « Règles de rédaction »**) et les **12 premières lignes (points importants) de chaque cours précédent du module** (`head -n 12`). Adapter le cours à cela : vocabulaire déjà donné, techniques déjà connues.
+1. **La fiche du cours** (`docs/modules/NN-nom/<id>/fiche.md`, chemin donné dans la demande). Elle contient règles, erreurs, techniques, reprises, niveaux.
+2. **Ce qui a déjà été vu** : le `module.md` de **chaque module précédent**, le `module.md` du module courant (**dont ses « Règles de rédaction »**) et les **12 premières lignes (points importants) de la `fiche.md` de chaque cours précédent du module** (`head -n 12`). Adapter le cours à cela : vocabulaire déjà donné, techniques déjà connues.
 3. `references/catalogue-ecrans.md` : tous les écrans, scènes, actions, questions, signatures.
 4. `references/gabarit-cours-guide.ts.txt` : **le cours type** (cours 2 du module Équations, validé par le porteur du projet le 2026-11-26 avec les cours 1 à 6), à copier. `references/gabarit-cours.ts.txt` est l'**ancien déroulé** (série de pratique, deux exemples) des cours du module Relatifs : ne plus le copier pour un nouveau cours.
 

@@ -1,5 +1,5 @@
 // Cours 1 du module « Équations et inéquations » — Tester si un nombre est solution.
-// Fiche : docs/modules/02-equations-inequations/equations-tester-solution.md. Cours à l'essai (module « Essais »).
+// Fiche : docs/modules/02-equations-inequations/equations-tester-solution/fiche.md. Cours à l'essai (module « Essais »).
 import { evaluate, toLatex } from '../../math/expr';
 import { type Member, cst, equation, equationLatex, substitute, xt } from '../../math/equation';
 import { calculerQuestion } from '../../exercises/calculer';

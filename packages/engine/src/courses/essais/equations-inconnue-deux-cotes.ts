@@ -1,7 +1,7 @@
 // Cours 5 du module Équations et inéquations — « Résoudre ax + b = cx + d » (déroulé guidé, 2026-11-26) :
 // découverte, 3 règles (retirer le x de droite, compter les x, finir comme avant), une comparaison utile,
 // 2 petites questions, un exemple guidé (l'écran « À toi de résoudre » avec l'aide d'office), puis 5 résolutions écrites.
-// Fiche : docs/modules/02-equations-inequations/equations-inconnue-deux-cotes.md
+// Fiche : docs/modules/02-equations-inequations/equations-inconnue-deux-cotes/fiche.md
 // L'exercice garde le calcul qui donne x, (d − b) ÷ (a − c), dans `expr` ; l'équation est dans `meta` (a, b, c, d).
 import { num, op } from '../../math/expr';
 import { cst, equation, equationLatex, memberLatex, xt, type Equation } from '../../math/equation';

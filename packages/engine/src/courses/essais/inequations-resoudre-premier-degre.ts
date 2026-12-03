@@ -2,7 +2,7 @@
 // Découverte (−5 est-il solution de −2x < 6 ?), 3 règles (retournement, retirer puis diviser, intervalle après la division),
 // 2 petites questions, une comparaison utile (2x < 6 contre −2x < 6), un exemple guidé (−4x + 5 < 9) puis 5 exercices :
 // 2 en « À toi de résoudre » (résolution complète) et 3 en question « intervalle » (choix du symbole après la division, puis S).
-// Fiche : docs/modules/02-equations-inequations/inequations-resoudre-premier-degre.md
+// Fiche : docs/modules/02-equations-inequations/inequations-resoudre-premier-degre/fiche.md
 // L'exercice garde la borne x = (c − b) ÷ a dans `expr` et `answer` ; a, b, c, rel sont dans `meta`.
 import { num, op } from '../../math/expr';
 import { cst, equation, equationLatex, relationLatex, xt, type Equation, type Relation } from '../../math/equation';
