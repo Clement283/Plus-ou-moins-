@@ -104,15 +104,15 @@ const REGLE2 = '**À droite de la valeur qui annule, ax + b a le signe de a, le 
 const REGLE3 = '**À gauche de la valeur qui annule, ax + b a le signe contraire de celui de a.**';
 
 const guess = choix(
-  mk(1, 2, -6),
-  'Pour x = 0, puis pour x = 5, quel est son signe ?',
+  mk(1, 3, -12),
+  'Pour x = 0, puis pour x = 6, quel est le signe de 3x − 12 ?',
   options3(
-    ['Positif dans les deux cas', '2 × 0 − 6 = −6 : c’est négatif pour x = 0.'],
-    ['Négatif dans les deux cas', '2 × 5 − 6 = 4 : c’est positif pour x = 5.'],
-    ['Négatif pour x = 0, positif pour x = 5', '2 × 0 − 6 = −6 et 2 × 5 − 6 = 4. Le signe change quelque part entre 0 et 5.'],
+    ['Négatif pour x = 0, positif pour x = 6', '3 × 0 − 12 = −12 et 3 × 6 − 12 = 6. Le signe change quelque part entre 0 et 6.'],
+    ['Positif dans les deux cas', '3 × 0 − 12 = −12 : c’est négatif pour x = 0.'],
+    ['Négatif dans les deux cas', '3 × 6 − 12 = 6 : c’est positif pour x = 6.'],
   ),
-  2,
-  '2x - 6',
+  0,
+  '3x - 12',
 );
 
 /** Une scène en lignes d'écriture, avec le tableau de signes du facteur ax + b (`upTo` : jusqu'où il est dessiné). */
@@ -122,117 +122,117 @@ const tabScene = (a: number, b: number, upTo: 'valeurs' | 'lignes' | 'signes', .
 });
 
 const valeur: EtapeStep[] = [
-  step('Le signe de **2x − 6** change là où il vaut 0. Cette valeur de x est la solution de 2x − 6 = 0.', {
-    scene: linesScene(['2x − 6 = 0']),
+  step('Le signe de **3x − 12** change là où il vaut 0. Cette valeur de x est la solution de 3x − 12 = 0.', {
+    scene: linesScene(['3x − 12 = 0']),
   }),
-  step('On résout comme une équation : on ajoute 6 des deux côtés, puis on divise par 2. On trouve x = [ ? ].', {
-    scene: linesScene(['2x − 6 = 0'], ['2x = 6']),
-    after: tabScene(2, -6, 'valeurs', ['2x − 6 = 0'], ['2x = 6'], ['x = ', hl('3')]),
-    action: trouOf('On résout comme une équation : on ajoute 6 des deux côtés, puis on divise par 2. On trouve x = [ ? ].', ['−3', '3', '6'], 1, {
-      0: '2 × (−3) − 6 = −12, pas 0. On ajoute 6 des deux côtés : 2x = 6.',
-      2: '2x = 6 : il reste à diviser par 2.',
+  step('On résout comme une équation : on ajoute 12 des deux côtés, puis on divise par 3. On trouve x = [ ? ].', {
+    scene: linesScene(['3x − 12 = 0'], ['3x = 12']),
+    after: tabScene(3, -12, 'valeurs', ['3x − 12 = 0'], ['3x = 12'], ['x = ', hl('4')]),
+    action: trouOf('On résout comme une équation : on ajoute 12 des deux côtés, puis on divise par 3. On trouve x = [ ? ].', ['4', '−4', '12'], 0, {
+      1: '3 × (−4) − 12 = −24, pas 0. On ajoute 12 des deux côtés : 3x = 12.',
+      2: '3x = 12 : il reste à diviser par 3.',
     }),
   }),
-  step(undefined, { scene: tabScene(-2, 8, 'valeurs', ['−2x + 8 = 0'], ['x = ', hl('4')]), rule: { n: 1, text: REGLE1 } }),
+  step(undefined, { scene: tabScene(-4, 8, 'valeurs', ['−4x + 8 = 0'], ['x = ', hl('2')]), rule: { n: 1, text: REGLE1 } }),
 ];
 
 const droite: EtapeStep[] = [
-  step('Résolvons 2x − 6 ≥ 0 : on trouve x ≥ 3. Ce sont les nombres à droite de 3.', {
-    scene: tabScene(2, -6, 'valeurs', ['2x − 6 ≥ 0'], ['x ≥ 3']),
+  step('Résolvons 3x − 12 ≥ 0 : on trouve x ≥ 4. Ce sont les nombres à droite de 4.', {
+    scene: tabScene(3, -12, 'valeurs', ['3x − 12 ≥ 0'], ['x ≥ 4']),
   }),
-  step('Donc, à droite de 3, 2x − 6 est [ ? ].', {
-    scene: tabScene(2, -6, 'valeurs', ['2x − 6 ≥ 0'], ['x ≥ 3']),
-    after: tabScene(2, -6, 'signes', ['x > 3 donne 2x − 6 ', hl('> 0')]),
-    action: trouOf('Donc, à droite de 3, 2x − 6 est [ ? ].', ['positif', 'négatif'], 0, {
-      1: 'x ≥ 3 est la solution de 2x − 6 ≥ 0 : à droite de 3, 2x − 6 est positif.',
+  step('Donc, à droite de 4, 3x − 12 est [ ? ].', {
+    scene: tabScene(3, -12, 'valeurs', ['3x − 12 ≥ 0'], ['x ≥ 4']),
+    after: tabScene(3, -12, 'signes', ['x > 4 donne 3x − 12 ', hl('> 0')]),
+    action: trouOf('Donc, à droite de 4, 3x − 12 est [ ? ].', ['négatif', 'positif'], 1, {
+      0: 'x ≥ 4 est la solution de 3x − 12 ≥ 0 : à droite de 4, 3x − 12 est positif.',
     }),
   }),
-  step(undefined, { scene: tabScene(-2, 8, 'signes', ['−2x + 8 ≥ 0'], ['−2x ≥ −8'], ['x ≤ 4'], ['À droite de 4 : signe ', hl('−'), ', celui de a = −2']), rule: { n: 2, text: REGLE2 } }),
+  step(undefined, { scene: tabScene(-4, 8, 'signes', ['−4x + 8 ≥ 0'], ['−4x ≥ −8'], ['x ≤ 2'], ['À droite de 2 : signe ', hl('−'), ', celui de a = −4']), rule: { n: 2, text: REGLE2 } }),
 ];
 
 const gauche: EtapeStep[] = [
-  step('Dans 2x − 6, essayons x = 0, à **gauche** de 3 : 2 × 0 − 6 = −6.', {
-    scene: tabScene(2, -6, 'valeurs', ['x = 0 : 2 × 0 − 6 = ', hl('−6')]),
+  step('Dans 3x − 12, essayons x = 0, à **gauche** de 4 : 3 × 0 − 12 = −12.', {
+    scene: tabScene(3, -12, 'valeurs', ['x = 0 : 3 × 0 − 12 = ', hl('−12')]),
   }),
-  step('Pour x = 0, on trouve −6 : son signe est [ ? ] à celui de a = 2.', {
-    scene: tabScene(2, -6, 'valeurs', ['x = 0 : 2 × 0 − 6 = −6']),
-    after: tabScene(2, -6, 'signes', ['x = 0 : 2 × 0 − 6 = −6'], ['a = 2 est +, et −6 est ', hl('−')]),
-    action: trouOf('Pour x = 0, on trouve −6 : son signe est [ ? ] à celui de a = 2.', ['pareil', 'contraire'], 1, {
-      0: 'a = 2 est positif, mais −6 est négatif : les signes sont contraires.',
+  step('Pour x = 0, on trouve −12 : son signe est [ ? ] à celui de a = 3.', {
+    scene: tabScene(3, -12, 'valeurs', ['x = 0 : 3 × 0 − 12 = −12']),
+    after: tabScene(3, -12, 'signes', ['x = 0 : 3 × 0 − 12 = −12'], ['a = 3 est +, et −12 est ', hl('−')]),
+    action: trouOf('Pour x = 0, on trouve −12 : son signe est [ ? ] à celui de a = 3.', ['contraire', 'pareil'], 0, {
+      1: 'a = 3 est positif, mais −12 est négatif : les signes sont contraires.',
     }),
   }),
-  step(undefined, { scene: tabScene(2, 4, 'signes', ['2x + 4 vaut 0 pour x = −2'], ['x = −5 : 2 × (−5) + 4 = −6'], ['À gauche de −2 : signe ', hl('−'), ', contraire de a = 2']), rule: { n: 3, text: REGLE3 } }),
+  step(undefined, { scene: tabScene(5, 10, 'signes', ['5x + 10 vaut 0 pour x = −2'], ['x = −4 : 5 × (−4) + 10 = −10'], ['À gauche de −2 : signe ', hl('−'), ', contraire de a = 5']), rule: { n: 3, text: REGLE3 } }),
 ];
 
 const tableau: EtapeStep[] = [
-  step('Un **tableau de signes** a, en haut, la valeur qui annule : ici 3.', {
-    scene: tabScene(2, -6, 'valeurs', ['2x − 6']),
+  step('Un **tableau de signes** a, en haut, la valeur qui annule : ici 4.', {
+    scene: tabScene(3, -12, 'valeurs', ['3x − 12']),
   }),
-  step('À gauche, une ligne par **facteur**. Ici, un seul : 2x − 6.', {
-    scene: tabScene(2, -6, 'lignes', ['2x − 6']),
+  step('À gauche, une ligne par **facteur**. Ici, un seul : 3x − 12.', {
+    scene: tabScene(3, -12, 'lignes', ['3x − 12']),
   }),
-  step('Sous la valeur 3, on écrit [ ? ].', {
-    scene: tabScene(2, -6, 'lignes', ['2x − 6']),
-    after: tabScene(2, -6, 'signes', ['2x − 6 vaut ', hl('0'), ' pour x = 3']),
-    action: trouOf('Sous la valeur 3, on écrit [ ? ].', ['+', '0', '−'], 1, {
-      0: '2x − 6 n’est pas positif en 3 : il vaut 0.',
-      2: '2x − 6 n’est pas négatif en 3 : il vaut 0.',
+  step('Sous la valeur 4, on écrit [ ? ].', {
+    scene: tabScene(3, -12, 'lignes', ['3x − 12']),
+    after: tabScene(3, -12, 'signes', ['3x − 12 vaut ', hl('0'), ' pour x = 4']),
+    action: trouOf('Sous la valeur 4, on écrit [ ? ].', ['0', '+', '−'], 0, {
+      1: '3x − 12 n’est pas positif en 4 : il vaut 0.',
+      2: '3x − 12 n’est pas négatif en 4 : il vaut 0.',
     }),
   }),
-  step('Puis le signe de chaque côté de 3 : négatif à gauche, positif à droite.', {
-    scene: tabScene(2, -6, 'signes', ['2x − 6']),
+  step('Puis le signe de chaque côté de 4 : négatif à gauche, positif à droite.', {
+    scene: tabScene(3, -12, 'signes', ['3x − 12']),
   }),
 ];
 
-const exGuide = mk(1, 3, 9); // 3x + 9, valeur −3
+const exGuide = mk(1, -2, -6); // −2x − 6, valeur −3
 
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Un signe qui change',
-    intro: ['2x − 6 peut être positif ou négatif, selon x.', 'On cherche où son signe change.'],
+    intro: ['3x − 12 peut être positif ou négatif, selon x.', 'On cherche où son signe change.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, valeur),
   etapes(RULE_2.label, droite),
   lecon(
-    small(mk(1, -3, 6), '-3x + 6', '−3x + 6 s’annule en 2. Pour x = 5, à droite de 2, quel est son signe ?', [
-      ['Nul', 'Il n’est nul qu’en x = 2, pas en x = 5.'],
-      ['Négatif', 'À droite, c’est le signe de a = −3. Et −3 × 5 + 6 = −9.'],
-      ['Positif', 'Ce serait vrai si a était positif. Ici a = −3 est négatif.'],
-    ], 1),
+    small(mk(1, -2, 6), '-2x + 6', '−2x + 6 s’annule en 3. Pour x = 5, à droite de 3, quel est son signe ?', [
+      ['Nul', 'Il n’est nul qu’en x = 3, pas en x = 5.'],
+      ['Positif', 'Ce serait vrai si a était positif. Ici a = −2 est négatif.'],
+      ['Négatif', 'À droite, c’est le signe de a = −2. Et −2 × 5 + 6 = −4.'],
+    ], 2),
   ),
   etapes('Le signe à gauche', gauche),
   lecon(
-    small(mk(1, 4, 8), '4x + 8', '4x + 8 s’annule en −2. Pour x = −5, à gauche de −2, quel est son signe ?', [
+    small(mk(1, 5, 10), '5x + 10', '5x + 10 s’annule en −2. Pour x = −4, à gauche de −2, quel est son signe ?', [
       ['Positif', 'Positif est le signe de a, mais à gauche c’est le signe contraire.'],
-      ['Nul', 'Il n’est nul qu’en x = −2, pas en x = −5.'],
-      ['Négatif', 'À gauche, c’est le signe contraire de a = 4. Et 4 × (−5) + 8 = −12.'],
-    ], 2),
+      ['Négatif', 'À gauche, c’est le signe contraire de a = 5. Et 5 × (−4) + 10 = −10.'],
+      ['Nul', 'Il n’est nul qu’en x = −2, pas en x = −4.'],
+    ], 1),
   ),
   texted(
     decouverte(
       choix(
-        mk(1, 2, -6),
-        'Laquelle des deux est positive à droite de 3 ?',
+        mk(1, 3, -12),
+        'Laquelle des deux est positive à droite de 4 ?',
         options3(
-          ['A, 2x − 6', 'Dans A, a = 2 est positif, donc positif à droite de 3.'],
-          ['B, −2x + 6', 'Dans B, a = −2 est négatif : à droite de 3, c’est négatif.'],
-          ['Les deux', 'Le signe devant le 2 change tout : il inverse les deux côtés.'],
+          ['Les deux', 'Le signe devant le 3 change tout : il inverse les deux côtés.'],
+          ['A, 3x − 12', 'Dans A, a = 3 est positif, donc positif à droite de 4.'],
+          ['B, −3x + 12', 'Dans B, a = −3 est négatif : à droite de 4, c’est négatif.'],
         ),
-        0,
+        1,
       ),
     ),
     {
       title: 'Comparer deux cas',
-      intro: ['Les deux valent 0 en 3. Regarde le signe de a.'],
+      intro: ['Les deux valent 0 en 4. Regarde le signe de a.'],
       mention: NOT_COUNTED_UNDERSTAND,
       compare: {
-        a: { label: 'Cas A', latex: '2x - 6' },
-        b: { label: 'Cas B', latex: '-2x + 6' },
+        a: { label: 'Cas A', latex: '3x - 12' },
+        b: { label: 'Cas B', latex: '-3x + 12' },
         note: '',
         inPlace: true,
-        highlight: { a: toks(hl('2'), 'x − 6'), b: toks(hl('−2'), 'x + 6') },
-        after: ['Dans A : négatif à gauche de 3, positif à droite.', 'Dans B : positif à gauche de 3, négatif à droite.'],
+        highlight: { a: toks(hl('3'), 'x − 12'), b: toks(hl('−3'), 'x + 12') },
+        after: ['Dans A : négatif à gauche de 4, positif à droite.', 'Dans B : positif à gauche de 4, négatif à droite.'],
       },
     },
   ),
