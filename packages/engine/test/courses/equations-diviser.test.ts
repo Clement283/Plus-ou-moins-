@@ -51,9 +51,10 @@ describe('Cours 3 — Diviser des deux côtés (ax = c)', () => {
     const q = (a: number, x: number): Question => ({ kind: 'saisie', ex: ex(a, x), promptLatex: '' }) as Question;
     const o = (given: string, correct = false): Outcome =>
       ({ correct, unfinished: false, errorType: null, errorFamily: null, given, expected: '' }) as Outcome;
-    expect(c.feedbackText?.(q(3, 4), o('9'))).toContain('divisant, pas en soustrayant');
-    expect(c.feedbackText?.(q(3, 4), o('36'))).toContain('opération inverse');
+    expect(c.feedbackText?.(q(3, 4), o('9'))).toContain('Tu as soustrait');
+    expect(c.feedbackText?.(q(3, 4), o('36'))).toContain('opération contraire');
     expect(c.feedbackText?.(q(-3, 4), o('-4'))).toContain('même signe');
+    expect(c.feedbackText?.(q(-3, 4), o('-4'))).toContain('Le signe est faux');
     expect(c.feedbackText?.(q(-2, -3), o('3'))).toContain('contraires');
     expect(c.feedbackText?.(q(3, -4), o('4'))).toContain('contraires');
     expect(c.feedbackText?.(q(3, 4), o('100'))).toContain('x = 12 ÷ 3 = 4');

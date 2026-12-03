@@ -6,6 +6,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Pièges : soustraire a au lieu de diviser (3x = 12 → 9) ; multiplier (→ 36) ; perdre le signe (−2x = 6 → 3).
 - Vu dans ce cours : la ligne « opération » 3x ÷ 3 = 12 ÷ 3 (÷, pas de fraction en étage) ; balance (3 paquets de x) ; diviser par un négatif ; vérifier en remplaçant (reprise du cours 1) ; retirer ou diviser (reprise du cours 2).
 - Écarts et choix : a et x de 2 à 9 en valeur absolue (12, 15 aux niveaux 2 et 3), jamais 0 ni ±1 ; « comparer deux cas » seulement pour x + 3 = 12 contre 3x = 12 ; plus de série de pratique ni d'« Autres façons de faire ».
+- Relecture du 2026-12-03 : la lettre « a » (mot technique non expliqué) remplacée par « le nombre devant x » ; bonne réponse des choix en places variées ; écrans « balance » et « signe » allégés ; messages d'erreur disent ce qui a été fait de faux ; `acquis.md` et `prerequis.md` ajoutés. Détail : `tests/2026-12-03-relecture.md`.
 - Dans l'appli : déroulé guidé, 8 écrans avant l'annonce de la fin ; `courses/equations/equations-diviser.ts` (briques dans `lineaire.ts`) ; exemple guidé et 5 exercices en `resoudre` ; révision : `saisie` et `resoudre`.
 
 ## Fiche
