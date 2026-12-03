@@ -143,8 +143,8 @@ describe('Cours 11 — Quotient et valeur interdite', () => {
     const ex = c.generate(1, seededRng(2));
     const q = { kind: 'saisie', ex, promptLatex: '' } as Question;
     const o = { correct: false, unfinished: false, errorType: 'valeurs', errorFamily: 'calcul', given: '', expected: '' } as Outcome;
-    expect(c.feedbackText?.(q, o)).toContain('est interdite');
-    expect(c.feedbackText?.(q, { ...o, errorType: 'autre' })).toContain('annule le bas');
+    expect(c.feedbackText?.(q, o)).toContain('valeur interdite');
+    expect(c.feedbackText?.(q, { ...o, errorType: 'autre' })).toContain('vient du bas');
     expect(c.feedbackText?.(q, { ...o, correct: true })).toBeNull();
   });
 

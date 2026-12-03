@@ -7,6 +7,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Vu dans ce cours : valeur interdite, double barre ‖, quotient en fraction, ligne du quotient avec ÷, lecture de S avec ∪ et crochet ouvert sur la valeur interdite ; différence produit contre quotient (en 2, le produit vaut 0, le quotient n'existe pas).
 - Écarts et choix : quotient de deux facteurs ax + b seulement, valeurs distinctes (haut et bas ne partagent pas leur valeur) ; niveau 1 : valeurs entières de ±1 à ±6 ; niveau 3 : rationnelles possibles ; exercices de fin : tableau complet, S, tableau avec les lignes données (rang 2), S, S ; le rang 1 (lecture de S) est toujours en ≤ ou ≥, les autres 3 fois sur 4 ; la leçon montre le tableau avec double barre et la valeur interdite au crochet ouvert dans ses scènes.
 - Dans l'appli : 8 écrans pour apprendre (3 règles, 1 comparaison produit contre quotient, 2 petites questions, exemple guidé (2x − 6) ÷ (x + 1) en `tableau` complet) ; `essais/inequations-quotient.ts` ; révision : `saisie` (la valeur interdite), `tableau`, `intervalle`.
+- Relecture du 2026-12-03 : haut, bas, quotient et double barre ‖ expliqués avant emploi, étapes de la règle 2 séparées (la barre est introduite avant la question, 0 contre ‖ sous la valeur du haut), plus de triple répétition « on ne divise pas par 0 », bonnes réponses à des places variées, messages d'erreur reformulés ; acquis et prérequis écrits. Détail : `tests/2026-12-03-relecture.md`.
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite
