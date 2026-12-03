@@ -141,140 +141,137 @@ function feedbackText(q: Question, o: Outcome): string | null {
   return e ? e.explain(q.ex).rule : OTHER(q.ex);
 }
 
-// ——— Leçon : 8 écrans avant l'annonce de la fin (déroulé guidé, 2026-11-26 ; relecture du 2026-12-03) ———
+// ——— Leçon : 8 écrans avant l'annonce de la fin (déroulé guidé), réécrite le 2026-12-03 avec d'autres cas ———
 const REGLE1 = '**Je commence par enlever le nombre seul, des deux côtés.**';
 const REGLE2 = '**Ensuite, je divise les deux membres par le nombre devant x, avec son signe.**';
 const REGLE3 = '**Je vérifie : je remplace x par ma réponse dans l’équation de départ. Je dois retrouver le membre de droite.**';
 
 // 0 — Accroche : une question pour deviner (ne compte pas)
 const guess = choix(
-  eq4(2, 3, 2),
-  'À ton avis, combien vaut x ?',
+  eq4(3, 2, 3),
+  'À ton avis, combien vaut x dans 3x + 2 = 11 ?',
   options3(
-    ['4', "4, c'est 7 − 3 : il reste une étape. 2 × 4 + 3 = 11, pas 7. Le cours t'explique l'étape qui manque."],
-    ['2', 'Bonne intuition : 2 × 2 + 3 = 7. Le cours te montre comment le trouver à coup sûr, même avec des nombres plus grands.'],
-    ['5', "5, c'est 7 − 2. Mais 2x veut dire 2 × x, et 2 × 5 + 3 = 13. Le cours t'explique quoi faire."],
+    ['9', '9, c’est 11 − 2 : il reste une étape. 3 × 9 + 2 = 29, pas 11. Le cours t’explique l’étape qui manque.'],
+    ['13', '13, c’est 11 + 2. Mais 3 × 13 + 2 = 41, pas 11. Le cours t’explique quoi faire.'],
+    ['3', 'Bonne intuition : 3 × 3 + 2 = 11. Le cours te montre comment le trouver à coup sûr, même avec de plus grands nombres.'],
   ),
-  1,
-  '2x + 3 = 7',
+  2,
+  '3x + 2 = 11',
 );
 
 // 1 — Règle 1 : d'abord le nombre seul (reprise du cours « Retirer ou ajouter le même nombre des deux côtés »)
 const idee: EtapeStep[] = [
-  step('Dans 2x + 3 = 7, le 3 est **seul** : il n’est pas devant x. On l’appelle **le nombre seul**.', {
-    scene: linesScene(['2x ', hl('+ 3'), ' = 7']),
+  step('Dans 3x + 2 = 11, le 2 est **seul** : il n’est pas devant x. On l’appelle **le nombre seul**.', {
+    scene: linesScene(['3x ', hl('+ 2'), ' = 11']),
   }),
   step('On enlève d’abord le nombre seul. Comme sur une balance, on le fait **des deux côtés**.', {
-    scene: linesScene(['2x + 3 = 7']),
-    after: linesScene(['2x + 3 = 7'], [hl('2x + 3 − 3 = 7 − 3')]),
-    action: trouOf('On enlève le 3 [ ? ].', ['à gauche seulement', 'à droite seulement', 'des deux côtés'], 2, {
-      0: 'Si on enlève 3 à gauche seulement, la gauche devient plus légère : la balance penche. Ce qu’on fait d’un côté, on le fait de l’autre.',
-      1: 'Si on enlève 3 à droite seulement, la droite devient plus légère : la balance penche. Ce qu’on fait d’un côté, on le fait de l’autre.',
+    scene: linesScene(['3x + 2 = 11']),
+    after: linesScene(['3x + 2 = 11'], [hl('3x + 2 − 2 = 11 − 2')]),
+    action: trouOf('On enlève le 2 [ ? ].', ['des deux côtés', 'à gauche seulement', 'à droite seulement'], 0, {
+      1: 'À gauche seulement, la balance penche. Ce qu’on fait d’un côté, on le fait de l’autre.',
+      2: 'À droite seulement, la balance penche. Ce qu’on fait d’un côté, on le fait de l’autre.',
     }),
   }),
-  step(`Rappel du cours « Soustraire ». Si le membre de droite est négatif : ${M}7 − 2 = ${M}7 + (${M}2) = ${M}9.`, {
-    scene: linesScene([`3x + 2 = ${M}7`], [`3x + 2 − 2 = ${M}7 − 2`], ['3x = ', hl(`${M}9`)]),
+  step(`Rappel du cours « Soustraire ». Si le membre de droite est négatif : ${M}3 − 5 = ${M}3 + (${M}5) = ${M}8.`, {
+    scene: linesScene([`2x + 5 = ${M}3`], [`2x + 5 − 5 = ${M}3 − 5`], ['2x = ', hl(`${M}8`)]),
   }),
   step(undefined, {
-    scene: linesScene(['2x + 3 = 7'], ['2x + 3 − 3 = 7 − 3'], ['2x = 4']),
+    scene: linesScene(['3x + 2 = 11'], ['3x + 2 − 2 = 11 − 2'], ['3x = 9']),
     rule: { n: 1, text: REGLE1 },
   }),
 ];
 
+// 3 — Comparer : le signe du nombre seul change l'opération (retirer 4, ou ajouter 4)
+const compareQ = choix(
+  eq4(3, 4, 5),
+  'Dans quelle équation ajoute-t-on 4 des deux côtés ?',
+  options3(
+    ['Dans les deux', 'Non : le signe devant le 4 change l’opération. « + 4 » se retire, « − 4 » s’ajoute.'],
+    ['Dans A, 3x + 4 = 19', 'Dans A, il y a « + 4 » : on retire 4.'],
+    ['Dans B, 3x − 4 = 19', 'Oui : dans B, il y a « − 4 ». Pour le faire disparaître, on ajoute 4.'],
+  ),
+  2,
+);
+
 // 4 — Règle 2 : ensuite, on divise par le nombre devant x (reprise du cours « Diviser des deux côtés »)
 const regle2: EtapeStep[] = [
-  step('Il reste **2x = 4** : 2 paquets de x pèsent 4.', {
-    scene: linesScene(['2x + 3 − 3 = 7 − 3'], ['2x = 4']),
+  step('Dans **5x + 1 = 36**, on a retiré 1 des deux côtés. Il reste **5x = 35**.', {
+    scene: linesScene(['5x + 1 = 36'], ['5x + 1 − 1 = 36 − 1'], ['5x = 35']),
   }),
   step('Pour trouver un seul x, on divise les deux membres par **le nombre devant x**.', {
-    scene: linesScene(['2x = 4']),
-    after: linesScene(['2x = 4'], [hl('2x ÷ 2 = 4 ÷ 2')]),
-    action: trouOf('2x = 4 : on divise les deux membres par [ ? ].', ['4', '2', '3'], 1, {
-      0: '4 est le nombre de droite. On divise par le nombre devant x : dans 2x, c’est 2.',
-      2: '3 est le nombre qu’on a déjà enlevé à la première ligne. On divise par le nombre devant x : dans 2x, c’est 2.',
+    scene: linesScene(['5x = 35']),
+    after: linesScene(['5x = 35'], [hl('5x ÷ 5 = 35 ÷ 5')]),
+    action: trouOf('5x = 35 : on divise les deux membres par [ ? ].', ['1', '5', '35'], 1, {
+      0: '1 est le nombre qu’on a déjà enlevé. On divise par le nombre devant x : dans 5x, c’est 5.',
+      2: '35 est le nombre de droite. On divise par le nombre devant x : dans 5x, c’est 5.',
     }),
   }),
   step(undefined, {
-    scene: linesScene(['2x + 3 = 7'], ['2x = 4'], ['2x ÷ 2 = 4 ÷ 2'], ['x = 2']),
+    scene: linesScene(['5x + 1 = 36'], ['5x = 35'], ['5x ÷ 5 = 35 ÷ 5'], ['x = 7']),
     rule: { n: 2, text: REGLE2 },
   }),
 ];
 
-// 6 — Règle 3 : vérifier en remplaçant (reprise du cours « Tester si un nombre est solution »), cas nouveau : résultat négatif
+// 6 — Règle 3 : vérifier en remplaçant (reprise du cours « Tester si un nombre est solution ») : on passe par zéro
 const verifier: EtapeStep[] = [
-  step(`Pour 4x + 5 = ${M}7, on a trouvé x = ${M}3. Pour être sûr, on **remplace x** par ${M}3 dans l’équation de départ.`, {
-    scene: linesScene([`4x + 5 = ${M}7`], [`x = ${M}3`]),
+  step(`Pour 3x + 7 = 1, on a trouvé x = ${M}2. Pour être sûr, on **remplace x** par ${M}2 dans l’équation de départ.`, {
+    scene: linesScene(['3x + 7 = 1'], [`x = ${M}2`]),
   }),
-  step(`On calcule le membre de gauche, et on doit retrouver ${M}7.`, {
-    scene: linesScene([`4x + 5 = ${M}7`]),
-    after: linesScene([`4x + 5 = ${M}7`], [`4 × (${M}3) + 5 = ${M}12 + 5 = `, hl(`${M}7`)]),
-    action: trouOf(`4 × (${M}3) + 5 = [ ? ].`, ['17', `${M}7`, `${M}17`], 1, {
-      0: `17 oublie le signe de ${M}12. 4 × (${M}3) = ${M}12, puis ${M}12 + 5 : le plus grand sans son signe, 12, a le signe moins, donc ${M}7.`,
-      2: `${M}17 viendrait de ${M}12 − 5. Ici on ajoute 5 : ${M}12 + 5 = ${M}7.`,
+  step('On calcule le membre de gauche, et on doit retrouver 1.', {
+    scene: linesScene(['3x + 7 = 1']),
+    after: linesScene(['3x + 7 = 1'], [`3 × (${M}2) + 7 = ${M}6 + 7 = `, hl('1')]),
+    action: trouOf(`3 × (${M}2) + 7 = [ ? ].`, ['13', `${M}13`, '1'], 2, {
+      0: `13 viendrait de 6 + 7 : on a oublié le signe de ${M}6. Ici, ${M}6 + 7 : on part de 7 et on recule de 6.`,
+      1: `${M}13 viendrait de ${M}6 − 7. Ici on ajoute 7 : ${M}6 + 7 = 1.`,
     }),
   }),
   step(undefined, {
-    scene: linesScene([`gauche : 4 × (${M}3) + 5 = ${M}7`], [`droite : ${M}7`]),
+    scene: linesScene([`gauche : 3 × (${M}2) + 7 = 1`], ['droite : 1']),
     rule: { n: 3, text: REGLE3 },
   }),
 ];
 
-// Comparer deux cas : le signe de b change l'opération (retirer 3, ou ajouter 3), donc le résultat
-const compareQ = choix(
-  eq4(2, 3, 4),
-  'Dans quelle équation ajoute-t-on 3 des deux côtés ?',
-  options3(
-    ['Dans A, 2x + 3 = 11', 'Dans A, il y a « + 3 » : on retire 3.'],
-    ['Dans B, 2x − 3 = 11', 'Oui : dans B, il y a « − 3 ». Pour le faire disparaître, on ajoute 3.'],
-    ['Dans les deux', 'Non : le signe devant le 3 change l’opération. « + 3 » se retire, « − 3 » s’ajoute.'],
-  ),
-  1,
-);
-
-const exGuide = eq4(-3, 4, 5); // −3x + 4 = −11, x = 5
+const exGuide = eq4(-5, -3, -3); // −5x − 3 = 12, x = −3
 
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Résoudre ax + b = c',
-    intro: ['Dans 2x + 3 = 7, x est multiplié par 2, puis on ajoute 3.', 'Tu apprends à défaire ces deux étapes dans le bon ordre, **une ligne par opération**.'],
+    intro: ['Dans 3x + 2 = 11, x est multiplié par 3, puis on ajoute 2.', 'Tu apprends à défaire ces deux étapes dans le bon ordre, **une ligne par opération**.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(R1, idee),
   lecon(
-    small(eq4(5, 2, 3), '5x + 2 = 17', 'Dans 5x + 2 = 17, que fait-on en premier, des deux côtés ?', [
-      ['On divise par 5', 'Si on divise par 5, il faut aussi diviser le + 2 : ça se complique. On enlève d’abord le nombre seul.'],
-      ['On retire 2', 'Oui : on enlève d’abord le nombre seul, 2. À droite : 17 − 2 = 15.'],
-      ['On retire 5', '5 est devant x : il multiplie x, il ne s’enlève pas. On enlève le nombre seul, 2, puis on divise par 5.'],
-    ], 1),
+    small(eq4(4, 1, 3), '4x + 1 = 13', 'Dans 4x + 1 = 13, que fait-on en premier, des deux côtés ?', [
+      ['On divise par 4', 'Si on divise par 4, il faut aussi diviser le + 1 : ça se complique. On enlève d’abord le nombre seul.'],
+      ['On retire 4', '4 est devant x : il multiplie x, il ne s’enlève pas. On enlève le nombre seul, 1, puis on divise par 4.'],
+      ['On retire 1', 'Oui : on enlève d’abord le nombre seul, 1. À droite : 13 − 1 = 12.'],
+    ], 2),
   ),
-  texted(
-    decouverte(compareQ),
-    {
-      title: 'Comparer deux cas',
-      intro: ['Regarde le signe devant le 3.'],
-      mention: NOT_COUNTED_UNDERSTAND,
-      compare: {
-        a: { label: 'Équation A', latex: '2x + 3 = 11' },
-        b: { label: 'Équation B', latex: '2x - 3 = 11' },
-        note: '',
-        inPlace: true,
-        highlight: { a: toks('2x ', hl('+ 3'), ' = 11'), b: toks('2x ', hl('− 3'), ' = 11') },
-        after: ['Dans A, on retire 3 des deux côtés.', 'Dans B, on ajoute 3 des deux côtés.'],
-      },
+  texted(decouverte(compareQ), {
+    title: 'Comparer deux cas',
+    intro: ['Regarde le signe devant le 4.'],
+    mention: NOT_COUNTED_UNDERSTAND,
+    compare: {
+      a: { label: 'Équation A', latex: '3x + 4 = 19' },
+      b: { label: 'Équation B', latex: '3x - 4 = 19' },
+      note: '',
+      inPlace: true,
+      highlight: { a: toks('3x ', hl('+ 4'), ' = 19'), b: toks('3x ', hl('− 4'), ' = 19') },
+      after: ['Dans A, on retire 4 des deux côtés : 3x = 15.', 'Dans B, on ajoute 4 des deux côtés : 3x = 23.'],
     },
-  ),
+  }),
   etapes(R2, regle2),
   lecon(
-    small(eq4(-2, 4, -3), `${M}2x + 4 = 10`, `Dans ${M}2x + 4 = 10, on trouve ${M}2x = 6. Que vaut x ?`, [
-      ['x = 3', `3 a le bon chiffre, mais on divise par ${M}2 : les signes sont contraires, donc x est négatif.`],
-      ['x = 6', `${M}2x = 6 : il reste à diviser les deux membres par ${M}2.`],
-      [`x = ${M}3`, `6 ÷ (${M}2) : les signes sont contraires, donc x est négatif : ${M}3.`],
-    ], 2),
+    small(eq4(-4, 3, -2), `${M}4x + 3 = 11`, `Dans ${M}4x + 3 = 11, on trouve ${M}4x = 8. Que vaut x ?`, [
+      ['x = 2', `2 a le bon chiffre, mais on divise 8 par ${M}4 : les signes sont contraires, donc x est négatif.`],
+      [`x = ${M}2`, `8 ÷ (${M}4) : les signes sont contraires, donc x est négatif : ${M}2.`],
+      ['x = 8', `${M}4x = 8 : il reste à diviser les deux membres par ${M}4.`],
+    ], 1),
   ),
   etapes(R3, verifier),
   texted(exemple({ ...resoudreQ(exGuide), guided: true } as Question), {
     title: 'On le fait ensemble',
-    subtitle: `Résous ${M}3x + 4 = ${M}11. À chaque ligne, une aide te dit quoi faire.`,
+    subtitle: `Résous ${M}5x ${M} 3 = 12. À chaque ligne, une aide te dit quoi faire.`,
   }),
   annonceFin(),
 ];
@@ -311,7 +308,7 @@ export const equationsResoudrePremierDegre: CourseDef = {
     ],
     examples: [
       `3x ${M} 4 = 11 : 3x ${M} 4 + 4 = 11 + 4, puis 3x = 15, donc x = 5`,
-      '2x + 3 = 7 : 2x + 3 − 3 = 7 − 3, puis 2x = 4, donc x = 2',
+      '3x + 2 = 11 : 3x + 2 − 2 = 11 − 2, puis 3x = 9, donc x = 3',
     ],
     mistake: {
       wrong: '2x + 3 = 7, donc 2x = 7 + 3 = 10',
