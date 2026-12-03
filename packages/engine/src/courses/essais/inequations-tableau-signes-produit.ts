@@ -72,7 +72,7 @@ const RULE_2 = { n: 2, label: 'Les signes par colonne', partIndex: 2 };
 const RULE_3 = { n: 3, label: 'Lire S', partIndex: 4 };
 type Rule = NonNullable<ErrorDef['rule']>;
 const VALEUR = (ex: Exercise): string =>
-  `${factorText(smallestFactor(ex))} s’annule quand ${factorText(smallestFactor(ex))} = 0 : on résout cette équation, x = ${rootText(ex.answer)}.`;
+  `Attention au signe : on résout ${factorText(smallestFactor(ex))} = 0, et on trouve x = ${rootText(ex.answer)}.`;
 const error = (id: string, family: ErrorDef['family'], rule: Rule, explainText: (ex: Exercise) => string, wrong?: (ex: Exercise) => number): ErrorDef => {
   const usable = (ex: Exercise): boolean => wrong !== undefined && isInt(ex.answer) && wrong(ex) !== ex.answer.n;
   return {
@@ -87,19 +87,19 @@ const error = (id: string, family: ErrorDef['family'], rule: Rule, explainText: 
 };
 const errors: ErrorDef[] = [
   error('valeurs', 'calcul', RULE_1, VALEUR, (ex) => smallestFactor(ex).b),
-  error('valeurs-ordre', 'calcul', RULE_1, () => 'Écris les valeurs de la plus petite à la plus grande.'),
-  error('lignes-facteurs', 'autre', RULE_1, () => 'Une ligne par facteur, écrit comme dans l’énoncé.'),
-  error('ligne-totale', 'autre', RULE_1, () => 'La dernière ligne est le produit en entier, avec des parenthèses autour de chaque facteur.'),
-  error('signe-facteur', 'signe', RULE_2, () => 'À droite de sa valeur, un facteur a le signe de a ; à gauche, le signe contraire.'),
-  error('regle-signes', 'signe', RULE_2, () => 'Dans une colonne : deux signes pareils donnent +, deux signes différents donnent −.'),
-  error('zero-oublie', 'ecriture', RULE_2, () => 'Sous la valeur qui annule un facteur, le produit vaut 0.'),
-  error('zero-en-trop', 'ecriture', RULE_2, () => 'On met 0 seulement sous une valeur qui annule un facteur.'),
-  error('reunion', 'ecriture', RULE_3, () => 'Chaque morceau séparé est un intervalle, et ∪ les relie.'),
-  error('crochet', 'ecriture', RULE_3, () => 'Borne comprise (≤ ou ≥) : crochet fermé. Borne exclue (< ou >) : crochet ouvert.'),
+  error('valeurs-ordre', 'calcul', RULE_1, () => 'Les valeurs sont dans le désordre : range-les de la plus petite à la plus grande.'),
+  error('lignes-facteurs', 'autre', RULE_1, () => 'Une ligne est fausse : recopie chaque facteur comme dans l’énoncé.'),
+  error('ligne-totale', 'autre', RULE_1, () => 'La dernière ligne est fausse : écris le produit en entier, chaque facteur entre parenthèses.'),
+  error('signe-facteur', 'signe', RULE_2, () => 'Un signe est à l’envers : à droite de la valeur, c’est le signe du nombre devant x.'),
+  error('regle-signes', 'signe', RULE_2, () => 'Une colonne du produit est fausse : signes pareils, +. Signes différents, −.'),
+  error('zero-oublie', 'ecriture', RULE_2, () => 'Il manque un 0 : sous la valeur d’un facteur, le produit vaut 0.'),
+  error('zero-en-trop', 'ecriture', RULE_2, () => 'Un 0 est en trop : on le met seulement sous la valeur d’un facteur.'),
+  error('reunion', 'ecriture', RULE_3, () => 'Écris un intervalle pour chaque groupe de colonnes gardées, reliés par ∪.'),
+  error('crochet', 'ecriture', RULE_3, () => 'Un crochet est faux : fermé avec ≤ ou ≥, ouvert avec < ou >.'),
   error('crochet-infini', 'ecriture', RULE_3, () => 'On n’atteint jamais l’infini : contre ∞, le crochet est toujours ouvert.'),
-  error('cote', 'ecriture', RULE_3, () => 'Regarde quelles colonnes conviennent : à gauche ou à droite des valeurs.'),
-  error('ordre', 'calcul', RULE_3, () => 'On écrit la plus petite borne à gauche, la plus grande à droite.'),
-  error('borne', 'calcul', RULE_3, () => 'Les bornes sont les valeurs qui annulent les facteurs.'),
+  error('cote', 'ecriture', RULE_3, () => 'Ce ne sont pas les bonnes colonnes : garde celles où le signe convient.'),
+  error('ordre', 'calcul', RULE_3, () => 'Les bornes sont à l’envers : la plus petite à gauche, la plus grande à droite.'),
+  error('borne', 'calcul', RULE_3, () => 'Une borne est fausse : prends les valeurs de la 1re ligne du tableau.'),
   error('signe-borne', 'signe', RULE_3, () => 'La borne est la valeur du tableau, avec son signe.'),
 ];
 
@@ -127,23 +127,23 @@ const customQuestion: CourseDef['customQuestion'] = (kind, ctx) => {
 function feedbackText(q: Question, o: Outcome): string | null {
   if (o.correct || o.unfinished || o.errorFamily === 'ecriture' || q.kind !== 'saisie') return null;
   if (o.errorType === 'valeurs') return VALEUR(q.ex);
-  return `Résous ${factorText(smallestFactor(q.ex))} = 0 : x = ${rootText(q.ex.answer)}. L’autre facteur donne la plus grande valeur.`;
+  return `La plus petite valeur vient de ${factorText(smallestFactor(q.ex))} : ${factorText(smallestFactor(q.ex))} = 0 donne x = ${rootText(q.ex.answer)}.`;
 }
 
 // ——— Leçon ———
-const REGLE1 = '**Je cherche la valeur qui annule chaque facteur, je les range de la plus petite à la plus grande, et je fais une ligne par facteur.**';
-const REGLE2 = '**Dans chaque colonne : deux signes pareils donnent +, deux signes différents donnent −, et un facteur nul rend le produit nul.**';
-const REGLE3 = '**Je garde les colonnes qui conviennent (avec les 0 si ≥ ou ≤), puis j’écris un intervalle par morceau, reliés par ∪.**';
+const REGLE1 = '**Je cherche quand chaque facteur vaut 0. Je range ces valeurs, puis je fais une ligne par facteur.**';
+const REGLE2 = '**Dans une colonne : signes pareils, produit +. Signes différents, produit −. Un facteur nul, produit 0.**';
+const REGLE3 = '**Je garde les colonnes qui conviennent, avec les 0 si ≥ ou ≤. J’écris un intervalle par morceau, reliés par ∪.**';
 
 const guess = choix(
   mk(1, { a: 1, b: -2 }, { a: 1, b: 1 }),
   'Pour x = 0, quel est le signe de (x − 2)(x + 1) ?',
   options3(
-    ['Négatif', 'Oui : (0 − 2) × (0 + 1) = −2 × 1 = −2. Un facteur négatif et un positif donnent un produit négatif.'],
-    ['Positif', '(0 − 2) × (0 + 1) = −2 × 1 = −2 : c’est négatif.'],
-    ['Nul', 'Le produit n’est nul que si un facteur est nul. Pour x = 0, ni 0 − 2 ni 0 + 1 ne vaut 0.'],
+    ['Positif', '(0 − 2) × (0 + 1) = (−2) × 1 = −2 : c’est négatif.'],
+    ['Négatif', 'Oui : (0 − 2) × (0 + 1) = (−2) × 1 = −2. Un facteur négatif et un facteur positif donnent un produit négatif.'],
+    ['Nul', 'Le produit est nul seulement si un facteur vaut 0. Pour x = 0, ni 0 − 2 ni 0 + 1 ne vaut 0.'],
   ),
-  0,
+  1,
   '(x - 2)(x + 1)',
 );
 
@@ -167,29 +167,32 @@ const piece = (lo: number | null, hi: number | null, loClosed: boolean, hiClosed
 });
 
 const lignes: EtapeStep[] = [
-  step('Pour **(x − 2)(x + 1)**, on étudie chaque facteur : x − 2 s’annule en 2, et x + 1 s’annule en −1.', {
+  step('x − 2 vaut 0 quand x = 2. x + 1 vaut 0 quand x = −1.', {
     scene: linesScene(['(x − 2)(x + 1)'], ['x − 2 = 0 : x = 2'], ['x + 1 = 0 : x = −1']),
   }),
-  step('Dans la 1re ligne du tableau, les valeurs vont de la plus petite à la plus grande : −1 est écrite [ ? ] 2.', {
-    scene: linesScene(['x − 2 : 2'], ['x + 1 : −1']),
+  step('On range les valeurs de la plus petite à la plus grande : −1 se place [ ? ] 2.', {
+    scene: linesScene(['x − 2 = 0 : x = 2'], ['x + 1 = 0 : x = −1']),
     after: tab({ factors: [F(1, -2), F(1, 1)], upTo: 'valeurs' }, [['Valeurs : ', hl('−1'), ' ; 2']]),
-    action: trouOf('Dans la 1re ligne du tableau, les valeurs vont de la plus petite à la plus grande : −1 est écrite [ ? ] 2.', ['avant', 'après'], 0, {
-      1: '−1 est plus petit que 2 : il s’écrit à gauche, donc avant.',
+    action: trouOf('On range les valeurs de la plus petite à la plus grande : −1 se place [ ? ] 2.', ['après', 'avant'], 1, {
+      0: '−1 est plus petit que 2 : il se place à gauche, donc avant.',
     }),
   }),
-  step(undefined, { scene: tab({ factors: [F(2, -4), F(1, 3)], upTo: 'lignes' }, [['(2x − 4)(x + 3)'], ['Valeurs : −3 ; 2']]), rule: { n: 1, text: REGLE1 } }),
+  step(undefined, {
+    scene: tab({ factors: [F(2, -4), F(1, 3)], upTo: 'lignes' }, [['(2x − 4)(x + 3)'], ['Valeurs : −3 ; 2'], ['Rappel : −5 est plus petit que −4.']]),
+    rule: { n: 1, text: REGLE1 },
+  }),
 ];
 
 const signes: EtapeStep[] = [
-  step('Chaque facteur se remplit comme au cours précédent. Pour (x + 1)(x − 2), les valeurs sont −1 et 2.', {
+  step('Chaque ligne se remplit comme avec un seul facteur : le signe change à sa valeur.', {
     scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', rows: 2 }, [['(x + 1)(x − 2)']]),
   }),
-  step('Dans la colonne entre −1 et 2, x + 1 est + et x − 2 est − : les signes sont différents, le produit est [ ? ].', {
+  step('Entre −1 et 2, x + 1 est positif et x − 2 est négatif. Leur produit est [ ? ].', {
     scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', rows: 2 }, [['(x + 1)(x − 2)']]),
-    after: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes' }, [['Entre −1 et 2, le produit est ', hl('−')]]),
-    action: trouOf('Dans la colonne entre −1 et 2, x + 1 est + et x − 2 est − : les signes sont différents, le produit est [ ? ].', ['−', '+', '0'], 0, {
-      1: '+ × − donne −. Deux signes pareils donnent +, deux signes différents donnent −.',
-      2: 'Le produit n’est nul que si un facteur est nul : ce n’est pas le cas dans cette colonne.',
+    after: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes' }, [['Entre −1 et 2, le produit est négatif : ', hl('−')]]),
+    action: trouOf('Entre −1 et 2, x + 1 est positif et x − 2 est négatif. Leur produit est [ ? ].', ['positif', 'nul', 'négatif'], 2, {
+      0: 'Un nombre positif fois un nombre négatif donne un résultat négatif.',
+      1: 'Le produit est nul seulement si un facteur vaut 0. Ce n’est pas le cas entre −1 et 2.',
     }),
   }),
   step(undefined, {
@@ -199,15 +202,18 @@ const signes: EtapeStep[] = [
 ];
 
 const lecture: EtapeStep[] = [
-  step('Pour résoudre **(x + 1)(x − 2) ≥ 0**, on garde les colonnes où le produit est + ou 0.', {
+  step('Résoudre ≥ 0, c’est garder les colonnes + et 0 : le produit est positif ou nul.', {
     scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [['(x + 1)(x − 2) ≥ 0 : on garde ', hl('+ et 0')]]),
   }),
-  step('Le produit vaut 0 en −1 et en 2, et ≥ garde le 0 : les crochets de −1 et de 2 sont [ ? ].', {
+  step('Avec ≥, on garde les 0 : les crochets de −1 et de 2 sont [ ? ].', {
     scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [['(x + 1)(x − 2) ≥ 0']]),
     after: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [[']−∞ , ', hl('−1'), '] ∪ [', hl('2'), ' , +∞[']], [piece(null, -1, false, true), piece(2, null, true, false)]),
-    action: trouOf('Le produit vaut 0 en −1 et en 2, et ≥ garde le 0 : les crochets de −1 et de 2 sont [ ? ].', ['fermés', 'ouverts'], 0, {
+    action: trouOf('Avec ≥, on garde les 0 : les crochets de −1 et de 2 sont [ ? ].', ['fermés', 'ouverts'], 0, {
       1: 'Avec ≥, le 0 est gardé : la borne est comprise, donc le crochet est fermé.',
     }),
+  }),
+  step('S a deux morceaux, un par groupe de colonnes. Le signe ∪ les relie.', {
+    scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [[']−∞ , −1] ', hl('∪'), ' [2 , +∞[']], [piece(null, -1, false, true), piece(2, null, true, false)]),
   }),
   step(undefined, {
     scene: tab({ factors: [F(-1, 1), F(1, 3)], upTo: 'signes', ghost: '<' }, [['(−x + 1)(x + 3) < 0 : on garde ', hl('−')], [']−∞ , −3[ ∪ ]1 , +∞[']], [piece(null, -3, false, false), piece(1, null, false, false)]),
@@ -220,37 +226,37 @@ const exGuide = mk(1, { a: 3, b: 6 }, { a: 1, b: -4 }); // (3x + 6)(x − 4), va
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Le signe d’un produit',
-    intro: ['Un produit change de signe quand l’un de ses facteurs change de signe.', 'Un tableau range tous ces changements, colonne par colonne.'],
+    intro: ['Dans (x − 2)(x + 1), les facteurs sont x − 2 et x + 1.', 'Le produit change de signe quand un facteur change de signe.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, lignes),
   etapes(RULE_2.label, signes),
   lecon(
-    small(mk(1, { a: -1, b: 3 }, { a: 1, b: 2 }), '(-x + 3)(x + 2)', 'Pour x = 5, −x + 3 est négatif et x + 2 est positif. Quel est le signe du produit ?', [
-      ['−', 'Oui : un signe négatif et un positif, différents, donnent −. Et (−2) × 7 = −14.'],
-      ['+', 'Les deux signes sont différents : le produit est négatif, pas positif.'],
-      ['0', 'Le produit est nul seulement en x = 3 ou x = −2, pas en x = 5.'],
+    small(mk(1, { a: -1, b: 3 }, { a: 1, b: 2 }), '(-x + 3)(x + 2)', 'Pour x = 5, −x + 3 vaut −2 et x + 2 vaut 7. Quel est le signe du produit ?', [
+      ['négatif', 'Oui : (−2) × 7 = −14, c’est négatif.'],
+      ['positif', 'Un facteur est négatif et l’autre positif : le produit est négatif.'],
+      ['nul', 'Le produit est nul seulement en x = 3 ou x = −2, pas en x = 5.'],
     ], 0),
   ),
   etapes(RULE_3.label, lecture),
   lecon(
-    small(mk(1, { a: 1, b: -1 }, { a: 1, b: 4 }), '(x - 1)(x + 4) \\leqslant 0', 'Le produit est + 0 − 0 + (valeurs −4 et 1). Quel est S pour ≤ 0 ?', [
-      ['[−4 , 1]', 'Oui : on garde la colonne − et les deux 0, donc un seul morceau aux crochets fermés.'],
-      [']−∞ , −4] ∪ [1 , +∞[', 'Ce sont les colonnes + : S serait celui de ≥ 0.'],
-      [']−4 , 1[', 'Avec ≤, les 0 sont gardés : les crochets sont fermés.'],
-    ], 0),
+    small(mk(1, { a: 1, b: -2 }, { a: 1, b: 5 }), '(x - 2)(x + 5) > 0', 'Le produit est +, puis −, puis + (0 en −5 et en 2). Quel est S ?', [
+      [']−5 , 2[', 'Ce sont les colonnes −. Avec > 0, on garde les colonnes +.'],
+      [']−∞ , −5] ∪ [2 , +∞[', 'Avec > 0, les 0 ne sont pas gardés : les crochets sont ouverts.'],
+      [']−∞ , −5[ ∪ ]2 , +∞[', 'Oui : on garde les deux colonnes +, sans les 0, donc deux morceaux aux crochets ouverts.'],
+    ], 2),
   ),
   texted(
     decouverte(
       choix(
         mk(1, { a: 1, b: -1 }, { a: 1, b: 4 }),
-        'Dans laquelle des deux inéquations S est-il en deux morceaux ?',
+        'Dans laquelle des deux inéquations S a-t-il deux morceaux ?',
         options3(
+          ['Dans les deux', 'Le symbole décide des colonnes gardées : + ou −.'],
           ['Dans A, ≥ 0', 'Oui : les colonnes + sont aux deux bouts, séparées par la colonne −.'],
           ['Dans B, ≤ 0', 'Dans B, on garde la colonne − du milieu : un seul morceau.'],
-          ['Dans les deux', 'Le symbole décide des colonnes gardées : + ou −.'],
         ),
-        0,
+        1,
       ),
     ),
     {
