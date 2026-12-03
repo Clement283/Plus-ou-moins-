@@ -6,7 +6,7 @@
 - Multiplier deux relatifs (règle des signes) : 3 × (−2) = −6 ; (−3) × (−4) = 12 — *Relatifs › Multiplier deux relatifs*
 - Additionner deux nombres de signes contraires : −6 + 4 = −2 — *Relatifs › Additionner deux nombres de signes contraires*
 - Additionner deux nombres de même signe : −3 + (−5) = −8 — *Relatifs › Additionner deux nombres de même signe*
-- Soustraire un négatif, c'est ajouter son opposé : 9 − (−28) = 9 + 28 = 37 — *Relatifs › Soustraire, c'est ajouter l'opposé*
-- Une soustraction qui passe sous zéro : 1 − 15 = −14 — *Relatifs › Soustraire, c'est ajouter l'opposé*
+- Soustraire un négatif, c'est ajouter son opposé : 9 − (−28) = 9 + 28 = 37 — *Relatifs › Soustraire, c'est ajouter l'opposé* (rappelé dans le cours)
+- Une soustraction qui passe sous zéro : 1 − 15 = −14 — *Relatifs › Soustraire, c'est ajouter l'opposé* (rappelé dans le cours)
 - Priorités : la multiplication avant l'addition et la soustraction : 6 + 2 × 3 = 6 + 6 — *collège*
 - Comparer deux nombres relatifs (égaux ou différents) : −3 ≠ 3 — *collège*

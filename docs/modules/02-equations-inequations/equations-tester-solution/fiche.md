@@ -3,9 +3,10 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 
 ## Points importants
 - Acquis et prérequis : `acquis.md` et `prerequis.md` (même dossier).
+- Corrections du test du 2026-11-27 : « membre » et « solution » définis avant usage ; « on remplace chaque x » ; « le nombre devant x » ; 3 × (−2) écrit en clair ; l'appli donne la valeur de l'autre membre ; bonne réponse à des places variées dans les choix.
 - Pièges : 2x lu « 2 collé à 3 » (23) ou « 2 + 3 » ; signe perdu sans parenthèses (5 − x pour x = −3 → 2) ; priorité oubliée (4 + 3x lu (4 + 3) × x) ; conclure en comparant au nombre testé ou en ne calculant qu'un membre.
 - Écarts et choix : membres ax + b ou b + ax (niveau 2 : ax + b = cx + d) ; pas de x² ; nombres testés entiers ; pas de comparaison de deux cas (rien ne se confond vraiment) ; pas de série de pratique ni d'« Autres façons de faire ».
-- Dans l'appli : déroulé guidé, 8 écrans avant l'annonce de la fin (exemple guidé compris) ; `essais/equations-tester-solution.ts` ; exemple guidé et 5 exercices de fin en « Calculer par lignes » (`calculer`, indice d'office dans l'exemple guidé : `guided`).
+- Dans l'appli : déroulé guidé, 9 écrans avant l'annonce de la fin (exemple guidé compris, rappel sur la soustraction après la règle 1) ; `essais/equations-tester-solution.ts` ; exemple guidé et 5 exercices de fin en « Calculer par lignes » (`calculer`, indice d'office dans l'exemple guidé : `guided`).
 
 ## Fiche
 ### Structure du cours (déroulé guidé)
