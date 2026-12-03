@@ -15,6 +15,8 @@ import { login, runCourse, type RunOptions } from './driver';
  * PARCOURS_COURSES : cours (identifiant, numéro, morceau du titre, `tous`), séparés par des virgules.
  * PARCOURS_PROFILS : profils (défaut : les quatre). PARCOURS_DIR : dossier du rapport (défaut : parcours/).
  * Rapport : <dossier>/<cours>.md, un paragraphe par profil (résultat, messages d'erreur vus, problèmes relevés).
+ * Le test échoue (pull request en rouge) si : le parcours s'interrompt, le cours n'est pas validé sans erreur, il l'est en se trompant
+ * toujours, ou un écran déborde en largeur. Défilement, longueur et place de la bonne réponse : remarques du rapport seulement.
  *   PARCOURS_COURSES=equations-diviser npx playwright test e2e/parcours.spec.ts --trace off
  */
 type Profil = 'jamais' | 'moitie' | 'toujours' | 'prof';
@@ -148,10 +150,11 @@ test.describe('Parcours automatiques', () => {
           echec = `${lastAt} : ${msg.slice(0, 4).join(' — ')}`;
         }
 
+        const bloquants: string[] = []; // ce qui met la pull request en rouge (le reste : remarques du rapport)
         const lignes = [`## ${NOMS[profil]}`, '', `Joué le ${new Date().toISOString().slice(0, 16).replace('T', ' à ')} (UTC).`, ''];
         lignes.push(echec ? `**Parcours interrompu** (${echec}).` : `Résultat : **${resultat}**.`);
-        if (profil === 'jamais' && !echec && !valide(resultat)) lignes.push('', '**Problème :** sans aucune erreur, le cours devrait être validé.');
-        if (profil === 'toujours' && !echec && valide(resultat)) lignes.push('', '**Problème :** en se trompant toujours, le cours ne devrait pas être validé.');
+        if (profil === 'jamais' && !echec && !valide(resultat)) bloquants.push('sans aucune erreur, le cours devrait être validé');
+        if (profil === 'toujours' && !echec && valide(resultat)) bloquants.push('en se trompant toujours, le cours ne devrait pas être validé');
         if (profil !== 'jamais' && profil !== 'prof') {
           lignes.push('', `Messages d'erreur vus (${messages.length}) :`, '', ...(messages.length ? regrouper(messages) : ['- aucun']));
         }
@@ -161,14 +164,17 @@ test.describe('Parcours automatiques', () => {
           const bavards = mesures.filter((m) => m.mots > 90);
           const places = placesBonnesReponses(id);
           const memePlace = places.length >= 3 && new Set(places).size === 1;
+          if (larges.length) bloquants.push('un écran déborde en largeur');
           lignes.push('', `Écrans contrôlés : ${mesures.length}.`, '');
           lignes.push(`- Débordement en largeur : ${larges.length ? larges.map((m) => `${m.ecran} (${m.largeur} px)`).join(' ; ') : 'aucun'}.`);
           lignes.push(`- Écrans à faire défiler (plus de 40 px) : ${longs.length ? longs.map((m) => `${m.ecran} (${m.depasse} px)`).join(' ; ') : 'aucun'}.`);
           lignes.push(`- Écrans chargés (plus de 90 mots) : ${bavards.length ? bavards.map((m) => `${m.ecran} (${m.mots} mots)`).join(' ; ') : 'aucun'}.`);
           lignes.push(`- Place de la bonne réponse dans les choix : ${places.length ? places.join(', ') : 'pas de question à choix'}${memePlace ? ' — **toujours la même : elle se devine**' : ''}.`);
         }
+        for (const b of bloquants) lignes.splice(5, 0, '', `**Problème :** ${b}.`);
         ecrireRapport(id, profil, lignes.join('\n'));
         expect(echec, 'le parcours doit aller jusqu’au bout').toBe('');
+        expect(bloquants, 'problèmes du parcours').toEqual([]);
       });
     }
   }

@@ -52,11 +52,25 @@ jobs:
       - name: Navigateur des tests
         if: steps.diff.outputs.app == 'true'
         run: npx playwright install --with-deps chromium
-      - name: Chaque cours du début à la fin (et captures des cours modifiés)
+      - name: Chaque cours du début à la fin, 4 profils d'élève (et captures des cours modifiés)
         if: steps.diff.outputs.app == 'true'
+        # Parcours automatiques (e2e/parcours.spec.ts) sur tous les cours : ne se trompe jamais, une fois sur deux, toujours, prof.
+        # Un cours qui casse, ou qui se valide en se trompant toujours : la pull request est rouge.
         run: |
           export CAPTURE_FILES="$(cat changed.txt)"
+          export PARCOURS_COURSES=tous
           npx playwright test --trace off
+      - name: Rapports des parcours (page de ce lancement)
+        if: ${{ !cancelled() && hashFiles('parcours/*.md') != '' }}
+        run: |
+          { echo "# Parcours automatiques des cours"; echo; for f in parcours/*.md; do sed 's/^# /### /; s/^## /#### /' "$f"; echo; done; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Envoyer les rapports des parcours
+        if: ${{ !cancelled() && hashFiles('parcours/*.md') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parcours-des-cours
+          path: parcours/*.md
+          retention-days: 30
       - name: Détails de l'échec
         if: failure() && steps.diff.outputs.app == 'true'
         uses: actions/upload-artifact@v4
