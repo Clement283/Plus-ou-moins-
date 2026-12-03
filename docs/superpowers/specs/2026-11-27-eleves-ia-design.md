@@ -1,123 +1,144 @@
 # Élèves IA — tester la compréhension d'un cours (conception)
 
-Date : 2026-11-27. Décidé avec Clément en séance de questions (« grill »).
+Date : 2026-11-27, révisée le 2026-12-03 après le premier essai (`docs/modules/02-equations-inequations/tests/equations-tester-solution-2026-11-27.md`, à déplacer, voir « Dossiers »). Décidé avec Clément en séance de questions.
 
 ## Pourquoi
 
-Les nouveaux cours sont parfois difficiles à comprendre : phrases compliquées, mots trop difficiles, cours trop gros ou trop lourd. Avant de sortir un cours du module « Essais », Clément veut que **plusieurs élèves différents** l'essaient et qu'un **prof de maths** le relise, pour savoir si le cours est logique et compréhensible, puis décider lui-même quoi corriger.
+Les nouveaux cours sont parfois difficiles à comprendre : phrases compliquées, mots trop difficiles, cours trop lourd ou trop léger, messages d'erreur qui ne font pas avancer. Clément veut que **plusieurs élèves différents** essaient chaque cours et qu'un **prof de maths** le relise, pour juger si le cours est logique et compréhensible, puis décider lui-même quoi corriger.
 
-Ce n'est **pas** un test « le cours est-il cassé » : ce rôle reviendra plus tard à des bots programmés (sans IA) lancés par `npm test` sur tous les cours. Hors de ce document.
+But à terme : une **norme qualitative des cours**. On l'établit en testant et corrigeant des cours jusqu'à **2 modules entiers validés** ; ensuite chaque nouveau cours est testé contre cette norme. Le qualitatif prime : chaque écran doit valider quelque chose, chaque message d'erreur doit permettre d'avancer.
+
+Ce n'est **pas** un test « le cours est-il cassé » : ce rôle reviendra plus tard à des bots programmés (sans IA) lancés par `npm test`. Hors de ce document.
 
 ## Objectifs
 
-- Faire lire un cours (ou un module entier) par **3 élèves IA** de niveaux différents et par **un prof de maths IA**.
-- Produire **un rapport** qui liste les problèmes, du plus grave au moins grave, avec une proposition de réécriture pour chacun.
-- Coût raisonnable : environ 100 000 tokens pour un cours, 400 000 à 600 000 pour un module de 11 cours. Le rapport donne le coût réel mesuré.
+- Faire suivre un cours par **3 élèves IA** (fort, moyen, faible) **comme dans l'appli**, et le faire relire par **un prof de maths IA**.
+- Donner à chaque cours **deux documents** : ce qu'on y apprend (`acquis.md`) et ce qu'il faut savoir avant (`prerequis.md`).
+- Produire **un rapport par cours**, gardé dans son dossier, avec l'historique des tests.
+- Construire une **grille de qualité** (la norme), validée par Clément, à partir des tests.
 
 ## Hors objectifs
 
-- Vérifier l'exactitude des calculs ou que le cours fonctionne (les tests du moteur le font déjà, les bots programmés le feront).
-- Juger le visuel (couleurs, mise en page).
-- Tester dans la vraie application (navigateur) : trop coûteux (plusieurs millions de tokens par cours).
-- Faire tourner les élèves IA sur GitHub.
+- Vérifier l'exactitude des calculs ou que le cours fonctionne (tests du moteur, futurs bots programmés).
+- Juger le visuel. Tester dans le navigateur. Faire tourner les élèves IA sur GitHub.
 
-## À éviter absolument (anti-objectifs)
+## À éviter absolument
 
-- **Un élève faible qui comprend tout** parce qu'une IA fait semblant d'être faible. Les connaissances de chaque élève sont écrites et la règle est stricte (voir plus bas).
-- **Un élève qui apprend dans la fiche** au lieu du cours : il ne verrait pas les trous du cours.
-- **Modifier un cours sans le go de Clément.** Le rapport propose ; Clément décide ; la correction se fait ensuite avec la méthode `plus-ou-moins-ecrire-un-cours`.
+- **Un élève faible qui comprend tout** parce qu'une IA fait semblant d'être faible : connaissances écrites, règle stricte.
+- **Un élève qui apprend ailleurs que dans le cours** : il ne lit jamais la fiche.
+- **Modifier un cours sans le go de Clément.** Le rapport propose ; Clément décide ; la correction se fait avec `plus-ou-moins-ecrire-un-cours`.
+- **Une norme figée sur des cours défectueux** : la grille et les repères ne viennent que de cours corrigés et validés.
 
-## Ce qu'on teste (5 points)
+## Dossiers (décision de Clément)
 
-1. **Phrases et mots difficiles** : phrase trop longue, deux idées dans une phrase, mot inconnu ou trop compliqué, consigne ambiguë.
-2. **Dosage : trop lourd ou trop léger** (précisé par Clément) : trop de choses nouvelles apprises dans un seul cours ou trop d'écrans (l'élève décroche) — ou à l'inverse, presque rien appris, cours trop maigre. Chaque élève liste à la fin de chaque cours **ce qu'il a appris de nouveau** ; le prof compte les notions nouvelles d'après la fiche.
-3. **Trous dans l'explication** : un exercice demande une chose que la leçon n'a pas montrée.
-4. **Messages d'erreur inutiles** : l'élève s'est trompé, lit le message, et ne sait toujours pas quoi corriger.
-5. **Incohérences** : mot ou notation qui change d'un cours à l'autre, mot utilisé avant d'être expliqué.
+Un dossier par module, un sous-dossier par cours, qui contient **tous** ses documents :
+
+```
+docs/modules/02-equations-inequations/
+  module.md
+  equations-tester-solution/
+    fiche.md        ← ancien docs/modules/02-equations-inequations/equations-tester-solution.md
+    acquis.md
+    prerequis.md
+    tests/AAAA-MM-JJ.md
+docs/modules/norme-qualite.md   ← la grille (quand elle existe)
+```
+
+Tous les cours existants sont déplacés (Relatifs compris ; les cours 0 à 3 sans fiche n'ont que `acquis.md`). Les références aux anciens chemins sont mises à jour : `CLAUDE.md`, `docs/modules.md`, les skills `plus-ou-moins-creer-un-module-de-cours` et `plus-ou-moins-ecrire-un-cours` (et son modèle de fiche), les commentaires d'en-tête des fichiers de cours (`// Fiche : …`), la note de `contract.test.ts`, le plan d'avancement.
+
+## Les deux documents d'un cours
+
+- **`acquis.md` — ce que j'ai appris** : ce que l'élève sait faire à la fin, en phrases courtes et vérifiables, une par ligne (« Je remplace x par le nombre, entre parenthèses s'il est négatif. »). Mots nouveaux du cours listés à part.
+- **`prerequis.md` — ce qu'il faut savoir avant** : ce que le cours utilise sans l'enseigner, une ligne par point, **avec le cours d'origine** (« Soustraire un négatif : 9 − (−28) = 9 + 28 — *Relatifs › Soustraire* ») ou « collège ».
+
+Écrits et tenus à jour **pendant la création du cours** (skill d'écriture). Pour comprendre un cours, ou écrire le suivant, on lit ces deux documents en premier. La partie « Points importants » de la fiche ne garde que les pièges et les choix d'écriture (les acquis ne sont pas écrits deux fois).
+
+Règle de cohérence : **chaque prérequis doit se trouver dans les acquis d'un cours précédent, ou être du niveau collège** ; sinon c'est un trou. Pour écrire les prérequis, on reprend chaque exercice du cours et on se demande « que faut-il savoir faire pour réussir ça ? » ; le prof IA vérifie la liste.
+
+## Ce qu'on teste
+
+1. **Phrases et mots difficiles** : phrase trop longue, deux idées, mot inconnu ou trop compliqué, consigne ambiguë.
+2. **Dosage : trop lourd ou trop léger** : trop de choses nouvelles ou d'écrans — ou presque rien appris.
+3. **Trous** : un exercice demande ce que ni la leçon ni les prérequis ne donnent.
+4. **Messages d'erreur** : est-ce que le message permet d'avancer ?
+5. **Incohérences** : mot ou notation qui change, mot utilisé avant d'être expliqué, règle contredite.
 
 ## Approches envisagées
 
 | Approche | Pour | Contre |
 |---|---|---|
-| (a) L'élève joue dans la vraie application (Playwright, écran lu en texte, clics) | Fidèle à ce que voit l'élève | 4 à 7 millions de tokens et 100 à 170 actions par cours |
-| **(b) L'élève lit une version texte du cours, écran par écran** — **choisie** | ~100 000 tokens par cours ; permet un module entier d'un coup ; le moteur sait déjà sortir tous les textes | On ne touche pas les vrais boutons (ce n'est pas ce qu'on teste) |
-| (c) Une seule IA relit le cours sans jouer de rôle | Encore moins cher | Ne montre pas où un élève faible ou distrait décroche |
-
-Clément a choisi (b) après avoir vu le coût de (a).
+| Jouer dans la vraie appli (navigateur) | Le plus proche du réel | Millions de tokens, lent |
+| Lire tout le cours d'un coup, messages à la fin (premier essai) | Bon marché | Ne montre pas si un message fait avancer à l'écran suivant |
+| **Suivre le déroulé de l'appli en texte, message juste après chaque réponse** — **choisie** | Fidèle là où ça compte (qualitatif) ; moteur réel pour l'ordre et les corrections | Un aller-retour par question : il faut un élève léger pour tenir le coût |
 
 ## Comment ça marche
 
-### 1. Le script « cours en texte »
+### Le cours en texte et le déroulé réel
 
-Un script (TypeScript, lancé avec `tsx`, dans `scripts/`) prend un identifiant de cours ou de module et écrit, pour chaque cours, un fichier texte qui reproduit **les écrans dans l'ordre** :
+Un script (`scripts/eleves/`, TypeScript, `tsx`, tests Vitest dans `npm test`) **pilote le vrai déroulé de l'appli** : `createActivity` / `current` / `answer` sur `courseRunItems(course, rng)`. À chaque pas il écrit l'écran courant **en texte** (titres, consignes, blocs, choix **mélangés comme dans l'appli**, dessins décrits en une ligne), sans jamais la bonne réponse. Après une erreur, la question « du même type » revient plus loin, comme pour un vrai élève : on voit si le message a fait comprendre.
 
-- chaque partie de `course.parts` (explication, étapes, autres, question, pratique) devient un ou plusieurs écrans numérotés, avec leurs titres, sous-titres, consignes et blocs de texte. Les blocs math sont écrits en clair (LaTeX simple accepté) ;
-- pour chaque question : les choix proposés s'il y en a, la **bonne réponse** et, pour chaque erreur typique connue (`errors`, `wrongValues`, erreurs prévues dans les étapes), **le message affiché** (comme les instantanés de textes des tests, ex. `c06.test.ts.snap`) ;
-- les dessins (droite graduée, tableau, animation) sont décrits en une ligne (« [droite graduée de −5 à 5, saut de +3 depuis −2] ») ;
-- les 5 exercices de fin : tirés avec une graine fixe (`seededRng`), même présentation que les questions ;
-- la fiche mémo du cours si elle existe ;
-- en tête, les **chiffres du cours** : nombre d'écrans, de mots, de questions.
+La réponse de l'élève (texte) est convertie au format `Answer` et jugée par la correction de l'appli (`checkAnswer`, `feedbackFor`, `feedbackText`, juges des tableaux, `judgeTypedCalcLine` ligne par ligne pour « Calculer par lignes ») : l'élève reçoit **le vrai message**.
 
-Les bonnes réponses ne sont **jamais** dans le fichier donné à l'élève : l'orchestrateur les garde (voir 3).
+### Le déroulé d'un élève, pour un cours
 
-**Correction par le moteur (décision de Claude)** : un second script, `corriger`, reçoit le cours, la question (n° d'écran) et la réponse de l'élève en texte, la convertit au format `Answer` du moteur et appelle la correction de l'application (`checkAnswer`, `feedbackText`, explications des erreurs). L'élève reçoit donc **le vrai message** qu'il verrait dans l'appli, même pour une erreur non prévue. Tous les formats de question des cours testés doivent être couverts (nombre, choix, `resoudre`, `intervalle`, `tableau`, `solutions`…) ; si une réponse ne peut pas être convertie, le script le dit, l'élève reçoit le message général et le rapport le signale.
+1. L'élève reçoit l'écran courant. Écran d'explication : il dit en une ligne ce qu'il a compris (ou pas, en citant), puis « suite ». Question : il répond, plus une ligne de ressenti.
+2. Faux : il reçoit le vrai message, dit s'il l'aide (oui / un peu / non, en citant ce qui coince), et le déroulé continue comme dans l'appli.
+3. On note pour chaque message : **débloqué** (juste ensuite et sait dire pourquoi), **juste par hasard**, **toujours bloqué**.
+4. Fin du cours : « ce que j'ai appris de nouveau ».
 
-Le script calcule aussi le **repère de dosage** (décision de Clément) : la moyenne (écrans, mots, questions par cours) de **tous les cours existants** — en ligne et « Essais » — **recalculée à chaque lancement**, car les cours actuels pourront eux-mêmes changer après ces tests. Ce n'est pas une référence figée : le rapport dit si un cours s'écarte nettement de la moyenne, vers le haut ou vers le bas. Pour les notions nouvelles, le script compte les « points importants » en haut du fichier de chaque cours (`docs/modules/NN-nom/<cours>.md`) et en fait la moyenne. Ce repère ne demande **aucun** élève IA : les anciens cours ne sont jamais retestés pour le calculer.
+Chaque élève passe **une fois**. Les 3 élèves et le prof travaillent en parallèle.
 
-### 2. Les personnages
+### Vérifier tous les messages
 
-Chaque personnage est un sous-agent lancé par la session (outil Agent, modèle **Sonnet**, comme pour l'écriture des cours — décision de Claude : un modèle moins cher jouerait moins bien l'élève faible), avec une consigne de rôle écrite dans la méthode.
+Les élèves ne déclenchent que les erreurs qu'ils font. En fin de cours, on montre à l'élève **faible** et à l'élève **moyen** chaque erreur typique connue de chaque question (`errors`/`wrongValues`, erreurs prévues des étapes) : « tu as répondu −5, voici le message : comprends-tu pourquoi c'est faux et quoi faire ? ». Chaque message du cours reçoit un verdict.
 
-**Ce que l'élève sait déjà** vient des documents existants (`docs/modules.md`, `module.md`, les « points importants » en haut des fichiers de cours) pour **tout ce qui précède** les cours testés :
+### Les personnages
 
-Chaque élève retient une part des points importants de **tous les cours précédents** (modules d'avant et cours d'avant dans le même module), tirés au hasard avec une graine notée dans le rapport, qui liste aussi les points oubliés (décision de Clément) :
+Sous-agents **légers** : un type d'agent du projet (`.claude/agents/`), **sans outils**, consigne courte, modèle **Sonnet**. L'orchestrateur leur donne le texte ; ils ne lisent aucun fichier. Le prof, lui, a la lecture de fichiers.
 
-- **Élève fort** : retient **90 %** des points précédents. Lit vite, comprend bien, repère les ambiguïtés. S'il bloque, c'est le cours.
-- **Élève moyen et distrait** : retient **50 %** des points précédents. Saute les longs textes, répond vite. Connaît le vocabulaire courant, pas les mots techniques vus une seule fois.
-- **Élève en difficulté** : retient **25 %** des points précédents, en plus des bases du collège ; se trompe sur les signes des relatifs, priorités floues. Décroche dès qu'une phrase dépasse ~15 mots ou porte deux idées. Un mot technique (« membre », « inconnue », « intervalle ») qu'il n'a pas retenu, il ne le connaît pas tant que le cours testé ne l'a pas réexpliqué.
+Ce que l'élève sait déjà : les **acquis des cours précédents** (`acquis.md`), tirés au hasard avec une graine notée dans le rapport :
+- **Fort** : 90 %. Lit vite et bien, repère les ambiguïtés. S'il bloque, c'est le cours.
+- **Moyen et distrait** : 50 %. Saute les longs textes, répond vite ; pas les mots techniques vus une seule fois.
+- **Faible** : 25 % + bases du collège ; erreurs de signes, priorités floues ; décroche au-delà de ~15 mots ou de deux idées par phrase.
 
-**Règle stricte pour les trois** : tout mot ou notion qui n'est ni dans sa liste ni expliqué plus tôt dans ce qu'il a lu, il ne le connaît pas et doit le signaler en citant la phrase. Dans les cours testés, il n'apprend **que par ce qu'il lit**. Il ne lit jamais les fiches.
+Règle stricte : tout mot ou notion ni retenu ni expliqué plus tôt dans ce qu'il a lu est inconnu, et il le signale en citant la phrase. Dans le cours testé, il n'apprend **que par ce qu'il lit**.
 
-**Prof de maths** : lit le cours (ou le module) en texte **avec** les fiches et le `module.md`, sans le jouer, sans voir les rapports des élèves. Donne son avis sur : (1) le cours enseigne-t-il ce que la fiche prévoit, ni plus ni moins ; (2) mots et notations justes et conformes au programme de seconde ; (3) ordre des explications logique.
+**Prof de maths** : lit le cours en texte avec `fiche.md`, `acquis.md`, `prerequis.md` et `module.md`, sans le jouer, sans les rapports des élèves. Il juge : le cours enseigne-t-il ses acquis, ni plus ni moins ; les prérequis sont-ils complets (chaque exercice repris) et tous dans des acquis précédents ; mots et notations conformes au programme de seconde ; ordre logique ; nombre de notions nouvelles.
 
-### 3. Le déroulé d'un élève (option B, choix de Clément)
+### Le dosage
 
-Pour chaque cours, dans l'ordre :
-1. L'élève reçoit **tout le cours en texte** (écrans dans l'ordre). Il lit, répond à chaque question sans connaître la bonne réponse et écrit une ligne sur chaque écran (compris, pas compris, phrase citée, envie de sauter…).
-2. L'orchestrateur corrige chaque réponse avec le script `corriger`.
-3. L'élève reçoit **ses erreurs avec le vrai message** de l'application. Pour chacune, il dit si le message l'aide à corriger, et **réessaie** ; la nouvelle réponse est corrigée aussi.
-4. Cours suivant (pour un module) : l'élève garde ce qu'il a appris — ou mal compris — au cours précédent.
+Le script compte écrans, mots et questions ; les notions nouvelles se comptent dans `acquis.md`. Repère : la moyenne de **tous** les cours, recalculée à chaque lancement — jusqu'à ce que la norme existe ; ensuite, les repères de la norme.
 
-Le continuer d'un même sous-agent se fait avec SendMessage. Limite assumée : le message de la question 1 ne peut pas aider l'élève à la question 2 du même cours. Coût visé : ~100 000 tokens par cours.
+### Le rapport
 
-Chaque élève passe **une seule fois**. Les 3 élèves et le prof travaillent en parallèle.
+Un par cours : `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ.md`, commité ; pour un lancement de module, plus `docs/modules/NN-nom/tests-module-AAAA-MM-JJ.md` (problèmes qui traversent plusieurs cours). Avant un nouveau test, la méthode lit le dernier rapport du cours.
 
-### 4. Le rapport
+Contenu, dans l'ordre :
+0. **Depuis le dernier test** (s'il y en a un) : corrigé, encore là, nouveau.
+1. **Résumé** : chaque élève (réussite, où il a décroché) ; dosage comparé aux repères ; une fois la norme écrite, **critères de la grille respectés ou non**.
+2. **Problèmes, du plus grave au moins grave** : écran, phrase exacte, type (un des 5 points), élèves concernés, pourquoi, réécriture proposée.
+3. **Messages d'erreur** : tableau message par message (débloqué / par hasard / bloqué / pas aidé).
+4. **Prérequis** : manquants, ou absents des acquis précédents.
+5. **Avis du prof.**
+6. **Annexe** : parcours de chaque élève (une ligne par écran), acquis précédents oubliés par chacun.
+7. **Coût réel** : tokens et actions de chaque sous-agent.
 
-**Un rapport par cours**, en Markdown, enregistré à côté des fiches et commité sur la branche :
-`docs/modules/NN-nom/tests/<cours>-AAAA-MM-JJ.md`. Quand on lance un module entier, on écrit un rapport par cours **plus** une synthèse `docs/modules/NN-nom/tests/module-AAAA-MM-JJ.md` (problèmes qui traversent plusieurs cours, résumé de chaque cours). Chaque cours garde ainsi son historique.
+### La norme (grille de qualité)
 
-**Relancer un test** : les élèves refont entièrement le cours demandé (il a changé). Avant, la méthode lit le **dernier rapport de ce cours** s'il existe, et le nouveau rapport commence par une partie **« Depuis le dernier test »** : problèmes corrigés, problèmes encore là, nouveaux problèmes. Les autres cours ne sont pas retestés.
+`docs/modules/norme-qualite.md` : critères tirés de ce que les tests montrent (exemples du premier essai : tout mot technique expliqué avant usage ; tout ce que demandent les exercices est enseigné ou en prérequis ; un message d'erreur dit ce qui est faux et quoi faire, pour la bonne opération ; une question ne se réussit pas en recopiant la phrase d'au-dessus ; dosage dans une fourchette), avec les **valeurs repères** des cours validés. Validée par Clément, enrichie à chaque cours validé, figée quand 2 modules entiers sont validés. La skill de test vérifie chaque critère ; la skill d'écriture la lit.
 
-Contenu d'un rapport de cours, dans cet ordre (après « Depuis le dernier test » s'il y a lieu) :
-1. **Résumé en 5 lignes** : chaque élève est-il allé au bout, où a-t-il décroché ; dosage : chiffres du cours et nombre de notions nouvelles comparés à la moyenne de tous les cours (« 28 écrans, 900 mots et 5 notions nouvelles : presque deux fois plus que la moyenne » ou « 1 seule notion nouvelle : cours léger »).
-2. **Problèmes, du plus grave au moins grave** — pour chacun : écran (n° et titre), phrase exacte citée, type (l'un des 5 points), élèves qui l'ont rencontré, pourquoi c'est un problème, proposition de réécriture.
-3. **Avis du prof**, à part.
-4. **Annexe** : parcours de chaque élève, une ligne par écran ; la liste des points des cours précédents oubliés par chaque élève.
-5. **Coût réel** : tokens et actions de chaque sous-agent (donnés par le résultat de l'outil Agent).
+### La méthode enregistrée
 
-### 5. La méthode enregistrée
+Skill `.claude/skills/plus-ou-moins-tester-un-cours-avec-des-eleves/`. Clément dit « teste le cours X avec les élèves » ou « teste le module Y ». Rapport seulement. Ligne dans `CLAUDE.md`. La skill `plus-ou-moins-ecrire-un-cours` est mise à jour : écrire `acquis.md` et `prerequis.md` pendant la création, les lire en premier, lire la grille.
 
-Une skill de projet `.claude/skills/plus-ou-moins-tester-un-cours-avec-des-eleves/` (même forme que `plus-ou-moins-ecrire-un-cours`). Clément lance en disant « teste le cours X avec les élèves » ou « teste le module Y ». La skill décrit : lancer le script, préparer les connaissances de chaque élève, lancer les 4 sous-agents avec leurs consignes, faire l'aller-retour des réponses, assembler et commiter le rapport. Elle rappelle : rapport seulement, aucune modification de cours sans go.
+## Ordre de travail (décision de Clément)
 
-Ajouter une ligne dans `CLAUDE.md` (section Modules et cours) qui pointe vers cette skill.
-
-## Premier essai
-
-Sur **« Tester une solution »** (`equations-tester-solution`, module « Essais »). Si le rapport ne convient pas à Clément, on ajuste la méthode avant de l'utiliser pour de vrai.
+1. **Le cours 1 du module 2** (« Tester si un nombre est solution ») : acquis des 9 cours Relatifs (rédigés à partir de leurs fiches et de leur code, relus par Clément) ; les deux documents du cours 1 ; corrections du cours d'après le premier rapport, avec son go ; nouveau test. Si l'outil dit « c'est bon » et que Clément est d'accord, **l'outil est validé**. Coût réel mesuré sur ce cours.
+2. **2 cours**, relecture.
+3. **Un peu plus de cours**, jusqu'à **2 modules entiers validés** : la skill est alors presque parfaite et la norme figée.
 
 ## Laissé au constructeur
 
-- La forme exacte du fichier texte des écrans et la description des dessins.
-- Le découpage du script (une fonction par type de partie) et ses tests (Vitest, dans `scripts/`, lancés par `npm test`).
-- Le texte précis des consignes de rôle, tant qu'il respecte les profils et la règle stricte ci-dessus.
+- La forme exacte du texte d'écran et des descriptions de dessins.
+- Le découpage des scripts et leurs tests.
+- Le texte précis des consignes de rôle, dans le respect des profils et de la règle stricte.
