@@ -1,7 +1,27 @@
-# Modèle de rapport — `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ-audit.md`
+# Modèles de rapport
+
+## 1. Résumé pour Clément — `docs/modules/NN-nom/<cours>/tests/AAAA-MM-JJ-audit.md`
+
+Lisible en 30 secondes : 15 lignes au plus, 5 points à corriger au plus, une ligne chacun. Verdict vert : « À corriger : rien » et les détails mineurs.
 
 ```markdown
-# Audit — <titre du cours> (`<courseId>`) — AAAA-MM-JJ
+# Audit cours N — <titre> — AAAA-MM-JJ
+
+**🟢 Vert | 🟠 Orange | 🔴 Rouge** : <une phrase>.
+
+À corriger :
+1. **Écran n** : <problème en quelques mots>. → <correction proposée>.
+2. …
+
+Détails mineurs : <nombre> (<thèmes en quelques mots>). Tout est dans `AAAA-MM-JJ-audit-detail.md`.
+
+Élèves IA : <x> sur 3 réussissent (<une précision>). Coût : <n> M jetons.
+```
+
+## 2. Détail pour corriger — `…/tests/AAAA-MM-JJ-audit-detail.md`
+
+```markdown
+# Audit — détail (pour corriger) — <titre du cours> (`<courseId>`) — AAAA-MM-JJ
 
 **Verdict : vert | orange | rouge** — <une phrase : pourquoi>.
 

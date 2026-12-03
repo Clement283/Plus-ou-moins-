@@ -52,8 +52,10 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-design
 
 4. **Tous les messages d'erreur.** Envoyer `messages.md` (par paquets de 5 questions) aux élèves **faible** et **moyen** : « Pour chaque cas : tu as répondu ceci, l'appli t'a dit cela. Comprends-tu pourquoi c'est faux et quoi faire ? oui / un peu / non, en citant ». Chaque message du cours reçoit un verdict.
 
-5. **Rapport** : `docs/modules/NN-nom/<courseId>/tests/AAAA-MM-JJ-audit.md` selon `rapport.md`, verdict puis sections 0 à 7. Problèmes du plus grave au moins grave, chacun avec écran, phrase exacte, un des types, qui l’a vu, réécriture proposée. Dosage : comparer `mesures.json` (cours / moyenne ; une fois la norme écrite, ses repères). Prérequis : avis du prof + exercices où un élève a bloqué faute d'un savoir absent de `prerequis.md`. Coût réel : le tableau de `scripts/jetons.ts` (voir **Jetons**).
-   Commit du rapport seul, push ; à Clément : résumé (3 problèmes principaux) + chemin du rapport. `git diff --stat` ne doit toucher que `tests/`.
+5. **Deux fichiers** (modèle `rapport.md`) :
+   - `tests/AAAA-MM-JJ-audit.md` : **le résumé pour Clément, lisible en 30 secondes** (15 lignes au plus) : verdict, **5 points à corriger au plus** (une ligne chacun : écran, problème, correction proposée), une ligne pour les détails mineurs, une ligne élèves + coût. Rien d'autre : pas de tableau, pas de jargon.
+   - `tests/AAAA-MM-JJ-audit-detail.md` : le détail, pour l'IA qui corrigera (sections 0 à 7 : problèmes avec phrase exacte et réécriture, messages d'erreur, prérequis, avis, parcours écran par écran, tableau de `scripts/jetons.ts`). Dosage : `mesures.json` ; prérequis : avis du prof + blocages faute d'un savoir absent de `prerequis.md`.
+   Commit des deux fichiers seuls, push ; à Clément : le contenu du résumé, tel quel. `git diff --stat` ne doit toucher que `tests/`.
 
 Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`, un rapport par cours, puis `docs/modules/NN-nom/tests-module-AAAA-MM-JJ.md` pour les problèmes qui traversent plusieurs cours.
 
