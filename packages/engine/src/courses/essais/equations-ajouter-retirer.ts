@@ -61,12 +61,25 @@ const sens = (ex: Exercise): string => contrary(ex).replace('-', '−');
 const rhs = (ex: Exercise): string => toLatex(num(bc(ex).c));
 const lines3 = (ex: Exercise, middle: string, w: number): string[] => [equationLatex(eqOf(ex)), middle, xLine(w)];
 
+/** Pourquoi le signe du résultat c − b est celui-là (une phrase, selon le cas). */
+function signHint(ex: Exercise): string {
+  const { b, c: cc } = bc(ex);
+  if (b > 0) {
+    if (cc < 0) return `On enlève ${b} à ${txt(cc)}, déjà négatif : on descend encore, le résultat est négatif.`;
+    return ex.answer.n < 0
+      ? `On enlève ${b} à ${cc} : on passe sous zéro, le résultat est négatif.`
+      : `On enlève ${b} à ${cc} : on reste au-dessus de zéro, le résultat est positif.`;
+  }
+  if (cc > 0) return `On additionne deux nombres positifs : le résultat est positif.`;
+  return `On compare ${Math.abs(cc)} et ${abs(ex)} sans leur signe : le plus grand donne le signe du résultat.`;
+}
+
 const specs: ErrorSpec[] = [
   {
     id: 'un-seul-cote',
     family: 'calcul',
     detect: (ex, given) => is(given, bc(ex).c),
-    text: (ex) => `Tu as changé seulement le membre de gauche. Ce qu’on fait à gauche, on le fait à droite : ${txt(bc(ex).c)} ${sens(ex)} ${abs(ex)} = ${txt(ex.answer.n)}.`,
+    text: (ex) => `Tu as ${bc(ex).b > 0 ? 'retiré' : 'ajouté'} ${abs(ex)} à gauche seulement. Fais la même opération à droite : ${txt(bc(ex).c)} ${sens(ex)} ${abs(ex)} = ${txt(ex.answer.n)}.`,
     draw: (level, rng) => generate(level, rng),
     sample: (ex) => bc(ex).c,
     wrongLines: (ex, w) => (w === bc(ex).c ? lines3(ex, `x ${sgn(ex)} ${abs(ex)} ${contrary(ex)} ${abs(ex)} = ${rhs(ex)}`, w) : null),
@@ -77,8 +90,8 @@ const specs: ErrorSpec[] = [
     detect: (ex, given) => is(given, bc(ex).c + bc(ex).b),
     text: (ex) =>
       bc(ex).b > 0
-        ? `Tu as ajouté ${abs(ex)} au lieu de le retirer. Dans x + ${abs(ex)}, le ${abs(ex)} s’ajoute à x : l’opération contraire est de retirer ${abs(ex)}.`
-        : `Tu as retiré ${abs(ex)} au lieu de l’ajouter. Dans x − ${abs(ex)}, le ${abs(ex)} est retiré de x : l’opération contraire est d’ajouter ${abs(ex)}.`,
+        ? `Tu as ajouté ${abs(ex)}, mais x + ${abs(ex)} contient déjà un ajout. Pour l’effacer, retire ${abs(ex)} des deux côtés.`
+        : `Tu as retiré ${abs(ex)}, mais x − ${abs(ex)} contient déjà un retrait. Pour l’effacer, ajoute ${abs(ex)} des deux côtés.`,
     draw: (level, rng) => generate(level, rng),
     sample: (ex) => bc(ex).c + bc(ex).b,
     wrongLines: (ex, w) =>
@@ -88,7 +101,7 @@ const specs: ErrorSpec[] = [
     id: 'signe-calcul',
     family: 'signe',
     detect: (ex, given) => ex.answer.n !== 0 && is(given, -ex.answer.n),
-    text: (ex) => `Le signe du résultat est faux : ${toText(ex.expr)} = ${txt(ex.answer.n)}. Regarde si tu passes de l’autre côté de 0.`,
+    text: (ex) => `Le signe du résultat est faux : ${toText(ex.expr)} = ${txt(ex.answer.n)}. ${signHint(ex)}`,
     draw: (level, rng) => generate(level, rng),
     sample: (ex) => -ex.answer.n,
     wrongLines: (ex, w) => (w === -ex.answer.n ? lines3(ex, opLineOf(ex), w) : null),
@@ -114,58 +127,58 @@ function feedbackText(q: Question, o: Outcome): string | null {
   const spec = specs.find((s) => s.id === o.errorType);
   if (spec) return spec.text(q.ex);
   const a = abs(q.ex);
-  return `Écris la ligne « opération » : x ${bc(q.ex).b > 0 ? '+' : '−'} ${a} ${sens(q.ex)} ${a} = ${txt(bc(q.ex).c)} ${sens(q.ex)} ${a}, puis calcule ${toText(q.ex.expr)}.`;
+  return `Écris la ligne « opération » : x ${bc(q.ex).b > 0 ? '+' : '−'} ${a} ${sens(q.ex)} ${a} = ${txt(bc(q.ex).c)} ${sens(q.ex)} ${a}. Puis calcule ${toText(q.ex.expr)}.`;
 }
 
 // ——— Leçon ———
 const REGLE1 = '**Ce que je fais à gauche du signe =, je le fais aussi à droite.**';
-const REGLE2 = '**Je fais l’opération contraire du nombre collé à x : je retire s’il s’ajoute, j’ajoute s’il est retiré.**';
-const REGLE3 = '**Je calcule le membre de droite avec la règle des signes, puis j’écris x = …**';
+const REGLE2 = '**Je fais l’opération contraire du nombre ajouté ou retiré à x : s’il est ajouté, je le retire ; s’il est retiré, je l’ajoute.**';
+const REGLE3 = '**Je calcule le membre de droite, en passant sous zéro si besoin. Puis j’écris x = …**';
 
 const guess = choix(
   mk(1, 3, 7),
   'À ton avis, quel nombre cache x ?',
   options3(
-    ['4', 'Oui : 4 + 3 = 7. On cherche le nombre qui, plus 3, fait 7.'],
-    ['10', '10 + 3 = 13, pas 7. Ici, il faut trouver ce qui manque pour arriver à 7.'],
-    ['7', '7 + 3 = 10, pas 7. Le 7 est le résultat de l’autre côté, ce n’est pas x.'],
+    ['10', '10 + 3 = 13, pas 7. Il faut un nombre plus petit.'],
+    ['4', 'Oui : 4 + 3 = 7.'],
+    ['7', '7 + 3 = 10, pas 7. Le 7 est le résultat à droite, pas x.'],
   ),
-  0,
+  1,
   'x + 3 = 7',
 );
 
 const balance: EtapeStep[] = [
   step('Une équation est comme une **balance en équilibre** : à gauche x + 3, à droite 7.', { scene: linesScene(['x + 3 = 7']) }),
-  step('Si je retire 3 à gauche, la balance penche. Pour garder l’équilibre, je retire aussi 3 du plateau de droite.', {
+  step('Je retire 3 à gauche : la balance penche. Pour la rééquilibrer, je retire aussi 3 du plateau de droite.', {
     scene: linesScene(['x + 3 = 7']),
     after: linesScene(['x + 3 = 7'], ['x + 3 ', hl('− 3'), ' = 7 ', hl('− 3')]),
-    action: trouOf('Si je retire 3 à gauche, la balance penche. Pour garder l’équilibre, je retire aussi 3 [ ? ].', ['du plateau de droite', 'du plateau de gauche encore'], 0, {
-      1: 'Retirer encore à gauche ne rééquilibre rien. Il faut toucher l’autre plateau, celui de droite.',
+    action: trouOf('Je retire 3 à gauche : la balance penche. Pour la rééquilibrer, je retire aussi 3 [ ? ].', ['du plateau de gauche encore', 'du plateau de droite'], 1, {
+      0: 'Retirer encore à gauche ne rééquilibre rien. Retire 3 de l’autre plateau, celui de droite.',
     }),
   }),
   step(undefined, { scene: linesScene(['x + 3 = 7'], ['x + 3 − 3 = 7 − 3']), rule: { n: 1, text: REGLE1 } }),
 ];
 
 const contraire: EtapeStep[] = [
-  step('Dans **x − 3 = 5**, le 3 est **retiré** de x. Pour le faire disparaître, on fait le contraire : on l’**ajoute**, des deux côtés.', {
+  step('Dans **x − 3 = 5**, on **retire** 3 à x. Pour l’effacer, on fait le contraire : on **ajoute** 3 des deux côtés.', {
     scene: linesScene(['x ', hl('− 3'), ' = 5']),
     after: linesScene(['x − 3 = 5'], ['x − 3 ', hl('+ 3'), ' = 5 ', hl('+ 3')]),
-    action: trouOf('Pour faire disparaître − 3, il faut [ ? ] 3 des deux côtés.', ['ajouter', 'retirer'], 0, {
-      1: 'Retirer 3 donnerait x − 6 : le 3 ne disparaît pas. Il faut faire le contraire de « − 3 ».',
+    action: trouOf('Pour effacer « − 3 », il faut [ ? ] 3 des deux côtés.', ['ajouter', 'retirer'], 0, {
+      1: 'Retirer 3 donnerait x − 6 : le 3 reste. Il faut faire le contraire de « − 3 ».',
     }),
   }),
   step(undefined, { scene: linesScene(['x − 3 = 5'], ['x − 3 + 3 = 5 + 3'], ['x = ', hl('8')]), rule: { n: 2, text: REGLE2 } }),
 ];
 
 const calculer: EtapeStep[] = [
-  step('Parfois le membre de droite est **plus petit** que le nombre retiré. Dans x + 9 = 4, on retire 9 des deux côtés : x = 4 − 9.', {
-    scene: linesScene(['x + 9 = 4'], ['x + 9 − 9 = 4 − 9'], ['x = 4 − 9']),
+  step('Dans **x + 9 = 4**, on retire 9 des deux côtés.', {
+    scene: linesScene(['x + 9 = 4'], ['x + 9 ', hl('− 9'), ' = 4 ', hl('− 9')]),
   }),
-  step('Je pars de 4 et je retire 9 : je passe de l’autre côté de 0, donc le résultat est négatif.', {
-    scene: linesScene(['x + 9 = 4'], ['x + 9 − 9 = 4 − 9'], ['x = 4 − 9']),
+  step('À droite, il reste 4 − 9. On enlève 9 à 4 : on passe sous zéro, donc le résultat est négatif.', {
+    scene: linesScene(['x + 9 − 9 = 4 − 9'], ['x = ', hl('4 − 9')]),
     after: linesScene(['x + 9 − 9 = 4 − 9'], ['x = 4 − 9 = ', hl('−5')]),
-    action: trouOf('Je pars de 4 et je retire 9 : je passe de l’autre côté de 0, donc le résultat est [ ? ].', ['négatif', 'positif'], 0, {
-      1: 'Retirer 9 à partir de 4 dépasse 0 : on arrive du côté des négatifs.',
+    action: trouOf('À droite, il reste 4 − 9. On enlève 9 à 4 : on passe sous zéro, donc le résultat est [ ? ].', ['positif', 'négatif'], 1, {
+      0: 'Enlever 9 à 4 dépasse 0 : on arrive du côté des négatifs.',
     }),
   }),
   step(undefined, { scene: linesScene(['x + 9 = 4'], ['x + 9 − 9 = 4 − 9'], ['x = ', hl('−5')]), rule: { n: 3, text: REGLE3 } }),
@@ -176,17 +189,17 @@ const exGuide = mk(1, 6, 2); // x + 6 = 2, x = −4
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Trouver le nombre caché',
-    intro: ['Dans une équation, une lettre cache un nombre.', 'Ici, tu apprends à le trouver en gardant la balance en équilibre.'],
+    intro: ['Dans une équation, une lettre cache un nombre.', 'Tu vas le trouver avec une balance en équilibre.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, balance),
   etapes(RULE_2.label, contraire),
   lecon(
-    small(mk(1, -4, 9), 'x - 4 = 9', 'Quelle opération fait disparaître le − 4 ?', [
-      ['Ajouter 4 des deux côtés', 'Oui : − 4 + 4 = 0, il reste x.'],
-      ['Retirer 4 des deux côtés', 'Retirer 4 donnerait x − 8 : le 4 ne disparaît pas.'],
+    small(mk(1, -4, 9), 'x - 4 = 9', 'Quelle opération efface « − 4 » ?', [
+      ['Retirer 4 des deux côtés', 'Retirer 4 donnerait x − 8 : le 4 reste.'],
       ['Ajouter 4 à gauche seulement', 'Il faut le faire des deux côtés pour garder l’équilibre.'],
-    ], 0),
+      ['Ajouter 4 des deux côtés', 'Oui : − 4 + 4 = 0, il reste x.'],
+    ], 2),
   ),
   etapes(RULE_3.label, calculer),
   lecon(
@@ -202,11 +215,11 @@ const parts: LessonPart[] = [
         mk(1, 3, 7),
         'Dans laquelle des deux équations ajoute-t-on 3 des deux côtés ?',
         options3(
-          ['Dans B, x − 3 = 7', 'Oui : dans B, le 3 est retiré de x, on l’ajoute.'],
-          ['Dans A, x + 3 = 7', 'Dans A, le 3 s’ajoute à x : on le retire.'],
+          ['Dans A, x + 3 = 7', 'Dans A, le 3 est ajouté à x : on le retire.'],
           ['Dans les deux', 'Le signe devant le 3 change l’opération.'],
+          ['Dans B, x − 3 = 7', 'Oui : dans B, le 3 est retiré de x, on l’ajoute.'],
         ),
-        0,
+        2,
       ),
     ),
     {
@@ -256,8 +269,8 @@ export const equationsAjouterRetirer: CourseDef = {
     rule: RULE,
     ruleBullets: [
       'Ce que je fais à gauche du signe =, je le fais à droite.',
-      'Je fais l’opération contraire du nombre collé à x.',
-      'Je calcule le membre de droite avec la règle des signes.',
+      'Je fais l’opération contraire du nombre ajouté ou retiré à x.',
+      'Je calcule le membre de droite, en passant sous zéro si besoin.',
     ],
     examples: ['x + 3 = 7 ; x + 3 − 3 = 7 − 3 ; x = 4', 'x − 3 = 5 ; x − 3 + 3 = 5 + 3 ; x = 8'],
     mistake: { wrong: 'x + 3 − 3 = 7, donc x = 7', why: 'On a retiré 3 à gauche **seulement**. Il faut aussi le retirer à droite : x = 7 − 3 = 4.' },

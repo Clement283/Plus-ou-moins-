@@ -7,6 +7,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 - Vu dans ce cours : balance, « des deux côtés », opération contraire, ligne « opération » (x + 3 − 3 = 7 − 3), x tout seul.
 - Écarts et choix : x + b = c seulement, b de signe quelconque ; x et c entiers, négatifs à partir du niveau 2 ; équations en noir ; plus de série de pratique ni d'« Autres façons de faire ».
 - Dans l'appli : déroulé guidé, 8 écrans avant l’annonce de la fin (exemple guidé compris) ; `essais/equations-ajouter-retirer.ts` ; l'exercice garde c − b dans `expr` et l'équation dans `meta` (b, c).
+- Relecture du 2026-12-03 : bonne réponse des choix en places variées ; « règle des signes » (multiplication) retirée de la règle 3 ; « nombre collé à x » devient « nombre ajouté ou retiré à x » ; écrans « calculer » allégés ; messages d'erreur précis ; `acquis.md` et `prerequis.md` ajoutés. Détail : `tests/2026-12-03-relecture.md`.
 
 ## Fiche
 ### Structure du cours (déroulé guidé)
