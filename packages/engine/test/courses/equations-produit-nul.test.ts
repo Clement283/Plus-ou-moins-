@@ -122,4 +122,12 @@ describe('Cours 6 — Équation produit nul', () => {
     const lines = [`${f.a}x${sign}${B}${f.b > 0 ? '−' : '+'}${B}=0${f.b > 0 ? '−' : '+'}${B}`, `${f.a}x=${-f.b}`, `x=${r.ex.answer.n}`];
     expect(checkAnswer(c, r, { lines, hinted: false })).toMatchObject({ correct: true });
   });
+
+  it('À toi de résoudre : la consigne dit que l’équation est un facteur du produit', () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const r = buildQuestion(c, 'resoudre', { rng: seededRng(seed), level: 2, timesSeen: 0 });
+      if (r.kind !== 'resoudre') throw new Error('resoudre');
+      expect(r.consigne).toMatch(/^Dans \(.+\)\(.+\) = 0, cherche quand le facteur .+ vaut 0 : résous .+ = 0, ligne par ligne, jusqu'à avoir x tout seul\.$/);
+    }
+  });
 });

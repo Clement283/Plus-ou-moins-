@@ -34,6 +34,12 @@ describe('hint, course method, solution', () => {
     expect(hintFor(start)).toEqual({ text: 'Méthode du cours : fais cette opération des deux côtés.', opLatex: '-x' });
     expect(hintFor(equation([xt(4), xt(-1)], [cst(12)])).opLatex).toBeNull();
   });
+  it('hint to compute: only the numbers when x appears once (no « regroupe les x »)', () => {
+    // x + 6 − 6 = 2 − 6 (cours « retirer le même nombre ») : pas de x à regrouper
+    expect(hintFor(equation([xt(1), cst(6), cst(-6)], [cst(2), cst(-6)])).text).toBe('Méthode du cours : calcule les nombres de chaque côté.');
+    // 4x − x = 12 : là, il y a des x à regrouper
+    expect(hintFor(equation([xt(4), xt(-1)], [cst(12)])).text).toBe('Méthode du cours : regroupe d’abord les x entre eux et les nombres entre eux, dans chaque membre.');
+  });
   it('course method lines', () =>
     expect(courseMethod(start).map(({ latex, opLatex }) => ({ latex, opLatex }))).toEqual([
       { latex: '3x - 3 = 9', opLatex: '-x' },

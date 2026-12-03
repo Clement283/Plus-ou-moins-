@@ -86,7 +86,8 @@ function SceneView({
                 {calcOverride.node}
               </span>
             ) : (
-              <span key={i} className={`stage__calc${scene.layout === 'lines' && i === scene.calcs.length - 1 ? ' stage__calc--last' : ''}`}>
+              // la dernière ligne est surlignée en entier, sauf si elle a ses propres morceaux surlignés (eux seuls, alors)
+              <span key={i} className={`stage__calc${scene.layout === 'lines' && i === scene.calcs.length - 1 && !c.tokens.some((t) => t.hl) ? ' stage__calc--last' : ''}`}>
                 {c.tag && <span className="scene-tag">{c.tag}</span>}
                 <Calc tokens={c.tokens} />
                 {c.label && <span className="scene-label">{c.label}</span>}

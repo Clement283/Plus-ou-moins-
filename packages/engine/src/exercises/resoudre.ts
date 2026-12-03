@@ -92,7 +92,12 @@ export function judgeTypedLine(prev: Equation, typed: string): LineResult {
 /** L'indice : l'étape suivante de la méthode du cours, en une phrase (LaTeX de l'opération à part). */
 export function hintFor(cur: Equation): { text: string; opLatex: string | null } {
   if (hasReducibleFraction(cur)) return { text: 'Méthode du cours : simplifie la fraction (par exemple 12 ÷ 3 = 4).', opLatex: null };
-  if (!isReduced(cur)) return { text: 'Méthode du cours : regroupe d’abord les x entre eux et les nombres entre eux, dans chaque membre.', opLatex: null };
+  if (!isReduced(cur)) {
+    // au plus un terme en x par membre (x + 6 − 6 = 2 − 6) : il n'y a que des nombres à calculer, pas de x à regrouper
+    const xs = (m: Equation['left']) => m.filter((t) => t.k === 'x').length;
+    if (xs(cur.left) <= 1 && xs(cur.right) <= 1) return { text: 'Méthode du cours : calcule les nombres de chaque côté.', opLatex: null };
+    return { text: 'Méthode du cours : regroupe d’abord les x entre eux et les nombres entre eux, dans chaque membre.', opLatex: null };
+  }
   const op = nextStep(cur);
   if (!op) return { text: 'Méthode du cours : x est tout seul, la résolution est finie.', opLatex: null };
   if (op.k === 'swap')

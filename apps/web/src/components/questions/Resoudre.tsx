@@ -186,7 +186,7 @@ export function Resoudre({ q, course, locked, onAnswer, header, footer, texts }:
         )
       }
     >
-      <Prompt texts={texts} fallback={`Résous ${inequality ? 'cette inéquation' : 'cette équation'} : écris chaque ligne, jusqu'à avoir x tout seul.`} cls="q-ask" />
+      <Prompt texts={texts} fallback={q.consigne ?? `Résous ${inequality ? 'cette inéquation' : 'cette équation'} : écris chaque ligne, jusqu'à avoir x tout seul.`} cls="q-ask" />
       <div className="solve-sheet" data-copie>
         {lines.map((l, i) => (
           <div key={i} className="solve-step">
