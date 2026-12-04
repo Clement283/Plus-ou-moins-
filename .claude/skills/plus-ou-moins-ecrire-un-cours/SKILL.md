@@ -86,7 +86,7 @@ La qualité d'abord, mais **court** : un cours compte une quinzaine d'écrans, e
 
 **Modèle : Sonnet.** Si la conversation tourne sur un autre modèle (Opus, par exemple), **confier l'écriture à un assistant lancé avec l'outil Agent, `model: "sonnet"`**. Si la conversation est déjà sur Sonnet, écrire le cours directement.
 
-- **Un assistant peut écrire deux cours à la suite** : le 2e coûte moins (documents lus une fois). Mesures du 2026-11-26 sur Sonnet : ancien déroulé, un cours seul 190 000 à 200 000 jetons et 32 à 43 actions, deux cours à la suite 133 000 par cours ; **déroulé guidé, deux cours à la suite (fiches comprises) 193 000 jetons et 40 actions, soit environ 97 000 par cours**. La consommation se lit à la fin de l'assistant, pas dans son compte rendu.
+- **Un assistant peut écrire deux cours à la suite** : le 2e coûte moins (documents lus une fois). Le coût se mesure avec `scripts/jetons.ts` (étape 9), pas avec le compteur affiché à la fin d'un assistant (il ne donne que la taille de sa mémoire au dernier tour).
 - **Plusieurs assistants en parallèle** : possible si chacun a **son propre espace de travail** (`isolation: "worktree"`) et **part de la branche en cours** (leur message demande `git merge --ff-only <branche>` avant tout, puis `npm ci`) ; chacun commite sur sa branche sans pousser ; la conversation principale fusionne et résout à la main les conflits de `essais/index.ts`.
 - Son message contient : le chemin de la fiche (ou la demande de l'écrire), les chemins des `module.md` et des cours précédents à lire, la consigne d'appliquer ce skill, les décisions du porteur du projet déjà prises, la consigne de ne pas toucher aux fichiers communs (ou de le dire), et de rendre un compte rendu court. La conversation principale relit le compte rendu, lance `npm test` et décide de la suite.
 
@@ -113,7 +113,7 @@ La qualité d'abord, mais **court** : un cours compte une quinzaine d'écrans, e
    ```bash
    npx tsx scripts/jetons.ts --etapes "Écriture@<h1>,Audit@<h2>,Corrections@<h3>"
    ```
-   Le tableau (par étape : lecture, écriture, commandes, chaque sous-agent) va dans le compte rendu au porteur du projet et dans la section 7 du détail de l'audit (une ligne de coût dans le résumé). Repère : l'écriture d'un cours (fiche comprise) coûte environ 100 000 jetons sur Sonnet (mesure du 2026-11-26) ; un écart fort se signale avec sa cause.
+   Le tableau (par étape : lecture, écriture, commandes, chaque sous-agent) va dans le compte rendu au porteur du projet et dans la section 7 du détail de l'audit (une ligne de coût dans le résumé).
 10. Rendre compte en quelques lignes : écrans, choix faits sans document, verdict de l'audit, jetons, reste à faire. Mise en ligne **par lot** de cours. Même échec 3 fois de suite : s'arrêter et le dire.
 11. **Avant de dire qu'une pull request est « à jour », lire son état** (`merged`). Si elle a été fusionnée, tout ce qui est poussé ensuite sur la branche n'est dans aucune pull request : remettre la branche à jour avec `main` (`git merge origin/main`) et ouvrir une **nouvelle** pull request. Un cours n'est « en ligne » que lorsque le commit du build, affiché en bas du suivi, est celui de `main`.
 
