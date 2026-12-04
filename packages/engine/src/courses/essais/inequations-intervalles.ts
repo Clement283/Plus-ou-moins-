@@ -203,8 +203,8 @@ export const inequationsIntervalles: CourseDef = {
   id: ID,
   moduleId: 'essais',
   order: 7,
-  title: 'Écrire un ensemble de solutions en intervalle',
-  shortTitle: 'Intervalles',
+  title: 'Écrire un ensemble de solutions en intervalle (version 2)',
+  shortTitle: 'Intervalles v2',
   rule: RULE,
   parts,
   // pas de série de pratique : la pastille s'arrête avant l'exemple guidé
