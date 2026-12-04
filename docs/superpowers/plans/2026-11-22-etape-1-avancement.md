@@ -197,3 +197,8 @@ Voir la liste « minor (deferred) » relevée par les relectures : applyEvent en
 - Cours 6 : question `solutions` dans 3 exercices de fin sur 5 et dans l'exemple guidé.
 - Coût de la passe : 44 413 jetons, 16 actions (compteur système). Total des cours 7 à 11 et corrections : 316 136 jetons.
 - Tests : moteur 1 291, api 35, web 477 (verts).
+
+## À améliorer : tests automatiques sur GitHub (2026-12-04)
+- Décision de Clément : les parcours automatiques (`e2e/parcours.spec.ts`, 4 profils) ne sont plus lancés dans l'audit d'un cours (skill `plus-ou-moins-tester-un-cours-avec-des-eleves`) : ils tournent sur GitHub à chaque pull request. À retravailler : les tests automatiques de GitHub (parcours et autres e2e).
+- Constat du premier audit du cours 3 : les parcours sont verts même quand des élèves IA trouvent de vrais défauts (clavier de saisie sans parenthèses, alors que le cours écrit « ÷ (−3) »). Ils prouvent que le cours ne casse pas, pas qu'il est bon. Piste : un parcours qui tape les lignes comme le cours les écrit, parenthèses comprises.
+- Le skill d'audit ne pilote plus les parcours : le designer et le game designer lisent les captures et `messages.md`.

@@ -27,7 +27,7 @@ Détails mineurs : <nombre> (<thèmes en quelques mots>). Tout est dans `AAAA-MM
 
 **Verdict : vert | orange | rouge** — <une phrase : pourquoi>.
 
-Graine : <n>. Parcours : 4 profils. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof, designer, game designer : agents généraux, Sonnet.
+Graine : <n>. Élèves : fort, moyen, faible (`eleve-ia`, Sonnet). Prof, designer, game designer : agents généraux, Sonnet.
 
 ## 0. Depuis le dernier test
 (Seulement s'il y a un rapport précédent : `tests/<date>.md`.)
@@ -36,7 +36,6 @@ Graine : <n>. Parcours : 4 profils. Élèves : fort, moyen, faible (`eleve-ia`, 
 - Nouveau : …
 
 ## 1. Résumé
-- Parcours : ne se trompe jamais / une fois sur deux / toujours → résultat de chacun ; prof : débordement, défilement, mots, place de la bonne réponse.
 - Fort : réussite x/y, a décroché à … (ou jamais).
 - Moyen : …
 - Faible : …
@@ -47,7 +46,7 @@ Graine : <n>. Parcours : 4 profils. Élèves : fort, moyen, faible (`eleve-ia`, 
 ### P1 — <titre court>
 - Écran : n — « phrase exacte »
 - Type : phrases et mots | dosage | trou | message d'erreur | incohérence | maths | forme | intuitif et agréable
-- Vu par : élève … | prof | designer | game designer | parcours
+- Vu par : élève … | prof | designer | game designer
 - Élèves concernés : …
 - Pourquoi : …
 - Réécriture proposée : « … »
@@ -55,7 +54,7 @@ Graine : <n>. Parcours : 4 profils. Élèves : fort, moyen, faible (`eleve-ia`, 
 ## 3. Messages d'erreur
 | Écran / question | Réponse fausse | Message (début) | Faible | Moyen | Verdict |
 |---|---|---|---|---|---|
-Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqué / pas aidé. Chaque message du cours a une ligne (ceux vus pendant le parcours et ceux de `messages.md`).
+Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqué / pas aidé. Chaque message du cours a une ligne (ceux vus pendant le déroulé et ceux de `messages.md`).
 
 ## 4. Prérequis
 - Manquants dans `prerequis.md` : …
@@ -67,7 +66,7 @@ Verdicts : débloqué (juste ensuite et sait dire pourquoi) / par hasard / bloqu
 - Game designer : …
 
 ## 6. Annexe
-### Parcours
+### Déroulé écran par écran
 | Écran | Fort | Moyen | Faible |
 |---|---|---|---|
 (une ligne par écran : réponse juste/fausse + ressenti en quelques mots)

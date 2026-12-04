@@ -2,6 +2,7 @@
 Module : Équations et inéquations (`docs/modules/02-equations-inequations/module.md`) · Précédent : cours 3 « Diviser des deux côtés » · Sources : cycle 4 p. 10 ; Éduscol, « Résolution des équations, méthode accessible » (d'abord le nombre seul, puis le coefficient).
 
 ## Points importants
+- Réécriture du 2026-12-03 (demande de Clément) : mêmes règles, erreurs et exercices, nouveaux cas et phrases à tous les écrans de leçon.
 - Relecture du 2026-12-03 : règles écrites en mots (« nombre seul », « nombre devant x » au lieu de b et a), messages d'erreur justes quand b est négatif, bonne réponse à des places variées, rappel « Soustraire » (−7 − 2) dans la règle 1 ; détail dans `tests/2026-12-03-relecture.md`, acquis et prérequis dans le dossier.
 - À retenir : (1) j'enlève b des deux côtés (b négatif : j'ajoute son opposé) : ax + b = c devient ax = c − b ; (2) je divise les deux membres par a, avec son signe ; (3) je vérifie en remplaçant x dans l'équation de départ.
 - Pièges : diviser un seul terme avant d'enlever b (2x + 4 = 10 → 1) ; ajouter b à droite au lieu de le retirer (2x + 3 = 7 → 5) ; s'arrêter à ax = c − b (→ 4) ; perdre le signe en divisant.
@@ -12,12 +13,12 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 
 ## Fiche
 ### Structure du cours (déroulé guidé)
-1. Deviner : 2x + 3 = 7, combien vaut x ? (ne compte pas).
-2. Règle 1 : enlever le nombre seul des deux côtés (2x + 3 = 7, balance) ; petite question : 5x + 2 = 17, que fait-on en premier ?
-3. Comparer deux cas (sur place) : 2x + 3 = 11 contre 2x − 3 = 11, retirer ou ajouter 3.
-4. Règle 2 : puis diviser par a (2x = 4, reprise du cours 3) ; petite question : −2x + 4 = 10 (signe).
-5. Règle 3 : vérifier en remplaçant (x = −3 dans 4x + 5 = −7).
-6. Exemple guidé : −3x + 4 = −11 (a négatif, résultat positif), aide d'office, non noté.
+1. Deviner : 3x + 2 = 11, combien vaut x ? (ne compte pas).
+2. Règle 1 : enlever le nombre seul des deux côtés (3x + 2 = 11, balance) ; petite question : 4x + 1 = 13, que fait-on en premier ?
+3. Comparer deux cas (sur place) : 3x + 4 = 19 contre 3x − 4 = 19, retirer ou ajouter 4.
+4. Règle 2 : puis diviser par a (5x = 35, reprise du cours 3) ; petite question : −4x + 3 = 11 (signe).
+5. Règle 3 : vérifier en remplaçant (x = −2 dans 3x + 7 = 1, on passe par zéro).
+6. Exemple guidé : −5x − 3 = 12 (nombre devant x et nombre seul négatifs, x négatif), aide d'office, non noté.
 7. Annonce de la fin, puis 5 exercices « À toi de résoudre » (niveau 1), fiche mémo.
 ### Règles (3) et erreurs reconnues
 1. J'enlève b d'abord : `signe-b-garde` (→ 5), `diviser-avant` (→ 1).

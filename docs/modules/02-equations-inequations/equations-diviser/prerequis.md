@@ -4,7 +4,7 @@
 
 - Lire 3x comme 3 × x, le membre de gauche et de droite, la balance — *Équations › Tester si un nombre est solution*
 - Faire la même opération des deux côtés, retirer ou ajouter pour effacer un nombre — *Équations › Retirer ou ajouter le même nombre des deux côtés*
-- Diviser deux relatifs, avec la règle des signes : −20 ÷ 4 = −5 ; −42 ÷ (−6) = 7 — *Relatifs › Diviser deux relatifs*
-- Multiplier deux relatifs (vérification) : 5 × (−7) = −35 — *Relatifs › Multiplier deux relatifs*
-- Écrire un nombre négatif entre parenthèses après un signe : 6 ÷ (−2) — *Relatifs › Bien écrire un calcul*
-- 3x ÷ 3 donne x (3 paquets partagés en 3 : un paquet) — enseigné par l'image des paquets, écrans 2 et 3 du cours
+- Diviser deux relatifs, avec la règle des signes : −18 ÷ 6 = −3 ; −42 ÷ (−6) = 7 — *Relatifs › Diviser deux relatifs*
+- Multiplier deux relatifs (vérification) : −4 × (−7) = 28 — *Relatifs › Multiplier deux relatifs*
+- Écrire un nombre négatif entre parenthèses après un signe : 12 ÷ (−3) — *Relatifs › Bien écrire un calcul*
+- 4x ÷ 4 donne x (4 sacs partagés en 4 : un sac) — enseigné par l'image des sacs, écrans 2 et 3 du cours

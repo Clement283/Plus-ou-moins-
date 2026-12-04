@@ -35,7 +35,7 @@ const divided = (ex: Exercise): string => {
 
 // ——— Erreurs reconnues ———
 const R1 = 'Défaire une multiplication';
-const R2 = 'Le signe de a';
+const R2 = 'Le signe du nombre devant x';
 const R3 = 'Vérifier en remplaçant';
 const RULES: Record<string, NonNullable<ErrorDef['rule']>> = {
   'soustraire-coef': { n: 1, label: R1, partIndex: 1 },
@@ -91,128 +91,128 @@ function feedbackText(q: Question, o: Outcome): string | null {
   return e ? e.explain(q.ex).rule : OTHER(q.ex);
 }
 
-// ——— Leçon : 8 écrans avant l'annonce de la fin (déroulé guidé, 2026-11-26) ———
+// ——— Leçon : 8 écrans avant l'annonce de la fin (déroulé guidé), réécrite le 2026-12-03 avec d'autres cas ———
 const REGLE1 = '**Le nombre devant x multiplie x. Pour trouver x, je divise les deux membres par ce nombre.**';
 const REGLE2 = '**Je divise avec le signe du nombre devant x. Même signe : x est positif. Signes contraires : x est négatif.**';
 const REGLE3 = '**Je vérifie : je remplace x par ma réponse. Je dois retrouver le membre de droite.**';
 
 // 0 — Accroche : une question pour deviner (ne compte pas)
 const guess = choix(
-  eq3(3, 4),
-  'Pour commencer, à ton avis : si 3x = 12, combien vaut x ?',
+  eq3(4, 5),
+  'À ton avis, quel nombre cache x dans 4x = 20 ?',
   options3(
-    ['9', 'Tu as retiré 3 de 12. Mais 3x veut dire 3 × x, pas 3 + x.'],
-    ['36', "36, c'est 12 × 3. Mais 3 × 36 ne fait pas 12."],
-    ['4', 'Oui : 3 × 4 = 12. Le cours t’explique comment le trouver à coup sûr.'],
+    ['16', 'Tu as retiré 4 de 20. Mais 4x veut dire 4 × x, pas 4 + x.'],
+    ['5', 'Oui : 4 × 5 = 20. Le cours te donne une méthode qui marche à coup sûr.'],
+    ['80', '80, c’est 20 × 4. Mais 4 × 80 ne fait pas 20.'],
   ),
-  2,
-  '3x = 12',
+  1,
+  '4x = 20',
 );
 
-// 1 — Règle 1 : la balance, on partage les deux côtés
+// 1 — Règle 1 : x est le poids d'un sac, on partage le poids total
 const idee: EtapeStep[] = [
-  step('Sur la balance, **3 paquets de x** pèsent 12.', {
-    scene: linesScene([hl('3x'), ' = 12']),
+  step('Quatre sacs identiques pèsent 20 kilos en tout. Le poids d’un sac est x : on écrit **4x = 20**.', {
+    scene: linesScene([hl('4x'), ' = 20']),
   }),
-  step('Un seul paquet pèse **12 ÷ 3**. On divise donc les deux membres par 3.', {
-    scene: linesScene(['3x = 12']),
-    after: linesScene(['3x = 12'], [hl('3x ÷ 3 = 12 ÷ 3')]),
-    action: trouOf('Un seul paquet pèse 12 ÷ 3. On [ ? ] donc les deux membres par 3.', ['soustrait', 'divise', 'multiplie'], 1, {
-      0: 'Soustraire 3 enlèverait 3 à chaque côté, sans rien partager. Pour partager en 3, on divise.',
-      2: 'Multiplier par 3 ferait 9x = 36 : les paquets seraient plus gros. Pour partager en 3, on divise.',
+  step('Pour connaître le poids d’un seul sac, on partage 20 en 4 parts égales.', {
+    scene: linesScene(['4x = 20']),
+    after: linesScene(['4x = 20'], [hl('4x ÷ 4 = 20 ÷ 4')]),
+    action: trouOf('Pour partager en 4, on [ ? ] les deux membres par 4.', ['divise', 'soustrait', 'multiplie'], 0, {
+      1: 'Soustraire 4 enlèverait 4 à chaque membre, sans rien partager. Pour partager en 4, on divise.',
+      2: 'Multiplier par 4 ferait 16x = 80 : les sacs seraient plus lourds. Pour partager en 4, on divise.',
     }),
   }),
   step(undefined, {
-    scene: linesScene(['3x = 12'], ['3x ÷ 3 = 12 ÷ 3'], ['x = 4']),
+    scene: linesScene(['4x = 20'], ['4x ÷ 4 = 20 ÷ 4'], ['x = 5']),
     rule: { n: 1, text: REGLE1 },
   }),
 ];
 
-// 4 — Règle 2 : le signe de a
+// 3 — Comparer : le 5 multiplie x, ou s'ajoute à x (cours précédent) : diviser ou retirer
+const compareQ = choix(
+  eq3(5, 4),
+  'Dans quelle équation divise-t-on par 5 ?',
+  options3(
+    ['Dans A, 5x = 20', 'Oui : dans A, 5 multiplie x, on le défait en divisant.'],
+    ['Dans B, x + 5 = 20', 'Dans B, 5 est ajouté à x : on le retire, on ne divise pas.'],
+    ['Dans les deux', 'Non : une addition se défait en retirant, une multiplication en divisant.'],
+  ),
+  0,
+);
+
+// 4 — Règle 2 : le signe du nombre devant x
 const regle2: EtapeStep[] = [
-  step('Quand le nombre devant x est **négatif**, on divise par ce nombre négatif : on garde son signe.', {
-    scene: linesScene([hl(`${M}2`), 'x = 6']),
+  step(`Dans **${M}3x = 12**, le nombre devant x est négatif : on divise par ${M}3, avec son signe.`, {
+    scene: linesScene([hl(`${M}3`), 'x = 12']),
   }),
-  step(`6 ÷ (${M}2) : les signes sont **contraires**, donc x est **négatif**.`, {
-    scene: linesScene([`${M}2x = 6`], [`${M}2x ÷ (${M}2) = 6 ÷ (${M}2)`]),
-    after: linesScene([`${M}2x = 6`], [`${M}2x ÷ (${M}2) = 6 ÷ (${M}2)`], ['x = ', hl(`${M}3`)]),
-    action: trouOf(`6 ÷ (${M}2) : les signes sont contraires, donc x est [ ? ].`, ['positif', 'négatif'], 1, {
-      0: `Des signes contraires donnent un résultat négatif, comme pour diviser deux relatifs : 6 ÷ (${M}2) = ${M}3, et ${M}2 × (${M}3) = 6.`,
+  step(`12 ÷ (${M}3) : un nombre positif divisé par un négatif donne un résultat négatif.`, {
+    scene: linesScene([`${M}3x = 12`], [`${M}3x ÷ (${M}3) = 12 ÷ (${M}3)`]),
+    after: linesScene([`${M}3x = 12`], [`${M}3x ÷ (${M}3) = 12 ÷ (${M}3)`], ['x = ', hl(`${M}4`)]),
+    action: trouOf(`12 ÷ (${M}3) : les signes sont contraires, donc x est [ ? ].`, ['négatif', 'positif'], 0, {
+      1: `Des signes contraires donnent un résultat négatif : 12 ÷ (${M}3) = ${M}4, et ${M}3 × (${M}4) = 12.`,
     }),
   }),
   step(undefined, {
-    scene: linesScene([`${M}2x = 6`], [`${M}2x ÷ (${M}2) = 6 ÷ (${M}2)`], [`x = ${M}3`]),
+    scene: linesScene([`${M}3x = 12`], [`${M}3x ÷ (${M}3) = 12 ÷ (${M}3)`], [`x = ${M}4`]),
     rule: { n: 2, text: REGLE2 },
   }),
 ];
 
 // 6 — Règle 3 : vérifier en remplaçant (reprise du cours « Tester si un nombre est solution »)
 const verifier: EtapeStep[] = [
-  step("Pour être sûr, on **remplace x** par la réponse, dans l'équation de départ.", {
-    scene: linesScene([`5x = ${M}35`], [`x = ${M}7`]),
+  step(`On a trouvé x = ${M}7 pour ${M}4x = 28. Pour être sûr, on **remplace x** dans l’équation de départ.`, {
+    scene: linesScene([`${M}4x = 28`], [`x = ${M}7`]),
   }),
-  step(`Avec x = ${M}7, on calcule 5 × (${M}7). On doit retrouver ${M}35.`, {
-    scene: linesScene([`5x = ${M}35`], [`5 × (${M}7) = ?`]),
-    after: linesScene([`5x = ${M}35`], [`5 × (${M}7) = `, hl(`${M}35`)]),
-    action: trouOf(`Avec x = ${M}7, on calcule 5 × (${M}7). Le résultat est [ ? ].`, ['35', `${M}2`, `${M}35`], 2, {
-      0: `5 et ${M}7 ont des signes contraires : le produit est négatif, donc ${M}35 et non 35.`,
-      1: `${M}2, c'est 5 + (${M}7) : tu as additionné. Ici, on multiplie : 5 × 7 = 35, puis le signe ${M}.`,
+  step(`On calcule ${M}4 × (${M}7). On doit retrouver 28.`, {
+    scene: linesScene([`${M}4x = 28`], [`${M}4 × (${M}7) = ?`]),
+    after: linesScene([`${M}4x = 28`], [`${M}4 × (${M}7) = `, hl('28')]),
+    action: trouOf(`${M}4 × (${M}7) : deux nombres négatifs, le résultat est [ ? ].`, [`${M}28`, '28', `${M}11`], 1, {
+      0: `Deux nombres négatifs ont un produit positif : 4 × 7 = 28, sans signe moins.`,
+      2: `${M}11, c’est ${M}4 + (${M}7) : tu as additionné. Ici, on multiplie.`,
     }),
   }),
   step(undefined, {
-    scene: linesScene([`5 × (${M}7) = ${M}35`], [`On retrouve ${M}35.`]),
+    scene: linesScene([`${M}4 × (${M}7) = 28`], ['On retrouve 28.']),
     rule: { n: 3, text: REGLE3 },
   }),
 ];
-
-// Comparer deux cas : le 3 multiplie x, ou s'ajoute à x (cours précédent) : retirer ou diviser
-const compareQ = choix(
-  eq3(3, 4),
-  'Dans quelle équation divise-t-on par 3 ?',
-  options3(
-    ['Dans les deux', 'Non : une addition se défait en retirant, une multiplication en divisant.'],
-    ['Dans A, 3x = 12', 'Oui : dans A, 3 multiplie x, on le défait en divisant.'],
-    ['Dans B, x + 3 = 12', 'Dans B, 3 est ajouté à x : on le retire, on ne divise pas.'],
-  ),
-  1,
-);
 
 const exGuide = eq3(-6, 7); // −6x = −42, x = 7
 
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Diviser des deux côtés',
-    intro: ['Dans 3x = 12, le 3 est devant x : 3x veut dire 3 × x.', 'Tu vas trouver x en faisant **la même opération des deux côtés**.'],
+    intro: ['Dans 4x = 20, le 4 est devant x : 4x veut dire 4 × x.', 'Tu vas trouver x en faisant **la même opération des deux côtés**.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(R1, idee),
   lecon(
-    small(eq3(5, 7), '5x = 35', 'Pour trouver x dans 5x = 35, que fait-on des deux côtés ?', [
-      ['On retire 5', 'Retirer 5 donnerait 5x − 5 = 30 : x n’est pas seul. 5x veut dire 5 × x, on divise.'],
-      ['On multiplie par 5', 'Multiplier par 5 donnerait 25x = 175 : x est encore plus loin d’être seul. On divise.'],
-      ['On divise par 5', 'Oui : 5x veut dire 5 × x, on le défait en divisant les deux membres par 5. 35 ÷ 5 = 7.'],
-    ], 2),
+    small(eq3(8, 7), '8x = 56', 'Dans 8x = 56, que vaut x ?', [
+      ['x = 48', '48, c’est 56 − 8 : tu as soustrait. 8x veut dire 8 × x, on divise les deux membres par 8.'],
+      ['x = 7', 'Oui : on divise les deux membres par 8, et 56 ÷ 8 = 7.'],
+      ['x = 448', '448, c’est 56 × 8 : tu as multiplié. On divise les deux membres par 8.'],
+    ], 1),
   ),
   texted(decouverte(compareQ), {
     title: 'Comparer deux cas',
-    intro: ['Ces deux équations se ressemblent : regarde comment 3 est écrit à côté de x.'],
+    intro: ['Ces deux équations se ressemblent : regarde comment 5 est écrit à côté de x.'],
     mention: NOT_COUNTED_UNDERSTAND,
     compare: {
-      a: { label: 'Équation A', latex: '3x = 12' },
-      b: { label: 'Équation B', latex: 'x + 3 = 12' },
+      a: { label: 'Équation A', latex: '5x = 20' },
+      b: { label: 'Équation B', latex: 'x + 5 = 20' },
       note: '',
       inPlace: true,
-      highlight: { a: toks(hl('3x'), ' = 12'), b: toks('x ', hl('+ 3'), ' = 12') },
-      after: ['Dans A, 3 multiplie x : on divise par 3, x = 12 ÷ 3 = 4.', 'Dans B, 3 est ajouté à x : on retire 3, x = 12 − 3 = 9.'],
+      highlight: { a: toks(hl('5x'), ' = 20'), b: toks('x ', hl('+ 5'), ' = 20') },
+      after: ['Dans A, 5 multiplie x : on divise par 5, x = 20 ÷ 5 = 4.', 'Dans B, 5 est ajouté à x : on retire 5, x = 20 − 5 = 15.'],
     },
   }),
   etapes(R2, regle2),
   lecon(
-    small(eq3(4, -5), `4x = ${M}20`, `Dans 4x = ${M}20, que vaut x ?`, [
-      ['x = 5', `${M}20 est négatif et 4 est positif : les signes sont contraires, donc x est négatif.`],
-      [`x = ${M}5`, `${M}20 ÷ 4 : les signes sont contraires, donc x est négatif : ${M}5.`],
-      [`x = ${M}24`, `${M}24, c'est ${M}20 − 4 : tu as soustrait. On divise les deux membres par 4.`],
-    ], 1),
+    small(eq3(6, -3), `6x = ${M}18`, `Dans 6x = ${M}18, que vaut x ?`, [
+      [`x = ${M}24`, `${M}24, c’est ${M}18 − 6 : tu as soustrait. On divise les deux membres par 6.`],
+      ['x = 3', `${M}18 est négatif et 6 est positif : les signes sont contraires, donc x est négatif.`],
+      [`x = ${M}3`, `Oui : ${M}18 ÷ 6, les signes sont contraires, donc x est négatif : ${M}3.`],
+    ], 2),
   ),
   etapes(R3, verifier),
   texted(exemple({ ...resoudreQ(exGuide), guided: true } as Question), {
