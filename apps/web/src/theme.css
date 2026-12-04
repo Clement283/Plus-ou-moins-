@@ -120,6 +120,8 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+/* Coupures de ligne : pas de mot seul en dernière ligne, titres équilibrés (formules et citations courtes : Bold.tsx) */
+p,li{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
 :focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* =========================================================================
@@ -141,6 +143,7 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased}
 .t-math{font:500 28px/1.2 var(--font-math);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--on-surface)}
 .t-math-xl{font:500 40px/1.15 var(--font-math);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--on-surface);letter-spacing:.01em}
 .math{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nowrap{white-space:nowrap}  /* une formule dans une phrase ne se coupe pas (Bold.tsx) */
 .math--long{font-size:.85em}
 .math--xlong{font-size:.72em}
 /* Un grand calcul de question peut passer à la ligne après un signe (KaTeX coupe entre deux morceaux) */

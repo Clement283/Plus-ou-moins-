@@ -145,5 +145,5 @@ export function Resolution({ texts, part }: { texts?: PartTexts | undefined; par
 
 /** Mention sous la question (« ne compte pas ») ; vide ou absente : rien. */
 export function Mention({ text }: { text?: string | undefined }) {
-  return text ? <p className="t-caption">{text}</p> : null;
+  return text ? <p className="t-body2">{text}</p> : null;
 }
