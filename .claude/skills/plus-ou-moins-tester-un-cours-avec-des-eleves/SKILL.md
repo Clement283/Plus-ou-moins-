@@ -66,7 +66,7 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 
 ## Pièges
 
-- **Lancer l'audit depuis une session neuve** (ou juste après l'écriture, contexte court) : la conversation principale relit tout son contexte à chaque tour. Premier audit (cours 6, 2026-12-03) : 25 M jetons, dont 21 M pour la conversation principale (contexte de 170 000) et 4 M pour les 6 agents.
+- **Lancer l'audit depuis une session neuve** (ou juste après l'écriture, contexte court) : la conversation principale relit tout son contexte à chaque tour. C'est elle qui coûte le plus.
 - **C'est la conversation principale qui pilote** : un sous-agent ne peut pas lancer d'autres agents (pas d'agent « chef d'audit »).
 - **Enchaîner les écrans « suite »** : passer à `pas` la réponse puis les écrans sans question dans le même appel Bash, et envoyer le tout à l'élève en un seul message (un tour par question, pas par écran).
 - Le texte d'un message d'erreur envoyé à l'élève (étape 4) se copie de `messages.md` ou du rapport des parcours, jamais de mémoire.
@@ -74,8 +74,8 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 - **Ne pas aider l'élève** : ne rien reformuler, ne rien expliquer, ne pas corriger sa réponse avant de la passer à `pas`. Le cours seul enseigne.
 - Un élève faible qui réussit tout sans peine : vérifier qu'il suit sa règle stricte (le lui rappeler une fois, sans donner de réponse).
 - Les choix sont dans l'ordre de l'appli (non mélangés) : si la bonne réponse est souvent la 1re, c'est un vrai problème du cours, à signaler.
-- Coût : environ un appel par écran et par élève. Contexte de départ mesuré d'un `eleve-ia` : voir la ligne ci-dessous.
+- Coût : environ un appel par écran et par élève, et chaque appel relit tout le contexte de l'agent. Le mesurer à chaque audit avec `scripts/jetons.ts`.
 
-Contexte de départ d'un `eleve-ia`, mesuré le 2026-12-03 en session cloud : **environ 80 000 tokens** (dont l'essentiel en cache), avec `tools: ListAgents` comme avec une liste d'outils interdits. L'environnement cloud ajoute à tout sous-agent ses propres outils (MCP, Artifact…), quoi que dise le fichier de l'agent : le plancher n'est pas réductible depuis le projet. L'élève n'a ni Bash, ni lecture de fichiers. À remesurer sur un autre environnement (`subagent_tokens` du premier message court).
+L'environnement cloud ajoute à tout sous-agent ses propres outils (MCP, Artifact…), quoi que dise le fichier de l'agent : le contexte de départ d'un élève ne se réduit pas depuis le projet. L'élève n'a ni Bash, ni lecture de fichiers.
 
-Si `eleve-ia` est introuvable (« Agent type not found ») : agent général, `model: sonnet`, avec le corps de `.claude/agents/eleve-ia.md` en tête du premier message. Plus cher (environ 75 000 tokens de départ, surtout en cache), même méthode.
+Si `eleve-ia` est introuvable (« Agent type not found ») : agent général, `model: sonnet`, avec le corps de `.claude/agents/eleve-ia.md` en tête du premier message. Même méthode.
