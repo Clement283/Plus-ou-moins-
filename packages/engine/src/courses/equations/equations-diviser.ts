@@ -70,7 +70,7 @@ const errors: ErrorDef[] = buildErrors(
       text: (ex) => {
         const { a, c } = paramsOf(ex);
         const same = c < 0 === a < 0;
-        return `Le signe est faux. On divise ${sgn(c)} par ${paren(a)} : ${same ? 'les deux nombres ont le même signe, donc x est positif' : 'les signes sont contraires, donc x est négatif'}. Le bon résultat est x = ${sgn(xOf(ex))}.`;
+        return `Le signe est faux. On divise ${sgn(c)} par ${paren(a)} : ${same ? 'les deux nombres ont le même signe, donc le résultat est positif' : 'les signes sont contraires, donc le résultat est négatif'}. Le bon résultat est x = ${sgn(xOf(ex))}.`;
       },
       draw: (level, rng) => redraw(() => generate(level, rng), (ex) => paramsOf(ex).a < 0 || paramsOf(ex).c < 0),
       sample: (ex) => -xOf(ex),
@@ -93,7 +93,7 @@ function feedbackText(q: Question, o: Outcome): string | null {
 
 // ——— Leçon : 8 écrans avant l'annonce de la fin (déroulé guidé), réécrite le 2026-12-03 avec d'autres cas ———
 const REGLE1 = '**Le nombre devant x multiplie x. Pour trouver x, je divise les deux membres par ce nombre.**';
-const REGLE2 = '**Je divise avec le signe du nombre devant x. Même signe : x est positif. Signes contraires : x est négatif.**';
+const REGLE2 = '**Je divise avec le signe du nombre devant x. Même signe : le résultat est positif. Signes contraires : le résultat est négatif.**';
 const REGLE3 = '**Je vérifie : je remplace x par ma réponse. Je dois retrouver le membre de droite.**';
 
 // 0 — Accroche : une question pour deviner (ne compte pas)
@@ -122,7 +122,7 @@ const idee: EtapeStep[] = [
       2: 'Multiplier par 4 ferait 16x = 80 : les sacs seraient plus lourds. Pour partager en 4, on divise.',
     }),
   }),
-  step(undefined, {
+  step('4x veut dire **4 fois x**. Pour retrouver x, on fait l’inverse de « fois 4 » : on divise par 4. Avec 4 × x ÷ 4, le 4 s’en va : on retrouve x. Donc x = 20 ÷ 4 = 5.', {
     scene: linesScene(['4x = 20'], ['4x ÷ 4 = 20 ÷ 4'], ['x = 5']),
     rule: { n: 1, text: REGLE1 },
   }),
@@ -152,7 +152,7 @@ const regle2: EtapeStep[] = [
       1: `Des signes contraires donnent un résultat négatif : 12 ÷ (${M}3) = ${M}4, et ${M}3 × (${M}4) = 12.`,
     }),
   }),
-  step(undefined, {
+  step(`Pareil ici : ${M}3 × x ÷ (${M}3), le ${M}3 s’en va, on retrouve x. Donc x = 12 ÷ (${M}3) = ${M}4.`, {
     scene: linesScene([`${M}3x = 12`], [`${M}3x ÷ (${M}3) = 12 ÷ (${M}3)`], [`x = ${M}4`]),
     rule: { n: 2, text: REGLE2 },
   }),
@@ -249,7 +249,7 @@ export const equationsDiviser: CourseDef = {
     rule: RULE,
     ruleBullets: [
       'Le nombre devant x multiplie x : on divise les deux membres par ce nombre.',
-      'On garde son signe : même signe, x positif ; signes contraires, x négatif.',
+      'On garde son signe : même signe, le résultat est positif ; signes contraires, le résultat est négatif.',
       'On vérifie en remplaçant x par la réponse.',
     ],
     examples: [`3x = 12 : 3x ÷ 3 = 12 ÷ 3, donc x = 4`, `${M}2x = 6 : ${M}2x ÷ (${M}2) = 6 ÷ (${M}2), donc x = ${M}3`],
