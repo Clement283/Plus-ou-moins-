@@ -13,6 +13,11 @@ describe('Bold : gras et formules insécables', () => {
     expect(container.querySelector('b .nowrap')?.textContent).toBe('(x − 1)(x + 4) = 0');
   });
 
+  it('une citation courte garde ses guillemets sur la même ligne', () => {
+    const { container } = render(<p><Bold text="Deux parenthèses collées veulent dire « fois »." /></p>);
+    expect(container.querySelector('.nowrap')?.textContent).toBe('« fois »');
+  });
+
   it('une phrase sans calcul reste telle quelle', () => {
     const { container } = render(<p><Bold text="Une phrase **sans** calcul, avec une virgule." /></p>);
     expect(container.querySelectorAll('.nowrap')).toHaveLength(0);

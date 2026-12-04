@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 
-/** Une formule : des morceaux reliés par un signe de calcul entouré d'espaces (« x + 3 = 7 », « ]−∞ , 3[ »). */
-const FORMULA = /\S+(?: [+−×÷=<>≤≥,] \S+)+/g;
+/** Une citation courte (« fois », guillemets compris) ou une formule : des morceaux reliés par un signe de calcul entouré d'espaces (« x + 3 = 7 », « ]−∞ , 3[ »). */
+const FORMULA = /« [^«»]{1,24} »|\S+(?: [+−×÷=<>≤≥,] \S+)+/g;
 
 /** Chaque formule dans une balise insécable : elle ne se coupe jamais en fin de ligne ; le texte lui-même ne change pas. */
 function keepFormulas(text: string): ReactNode[] {
