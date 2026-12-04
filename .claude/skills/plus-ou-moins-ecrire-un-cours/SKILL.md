@@ -51,12 +51,12 @@ Une action remplace « Suite » : erreur → message court, elle réessaie, rien
 | Sujet | Règle |
 |---|---|
 | Écran | Jamais vide : une **scène** occupe le haut dès la 1re étape et se transforme. |
-| Texte | Phrases courtes et complètes, **gras** sur l'idée clé, dire *pourquoi*. Titre, phrase et encadré ne se répètent pas ; **un message n'est écrit qu'une fois par écran** (pas de « Juste » dans l'écran puis encore en bas). Écrit pour être lu à voix haute (pas d'abréviation, calculs lisibles en clair) : le bouton Écouter lit titre, phrase et consigne. |
+| Texte | Phrases courtes et complètes, **gras** sur l'idée clé. **Chaque règle est expliquée** (d'où elle vient, ce qu'elle évite, une image…), jamais posée seule. **Varier les tournures** d'un écran à l'autre et d'un cours à l'autre : l'élève fait des dizaines de cours, une même formule (« parce que… », « Pas tout à fait »…) répétée partout lasse. Titre, phrase et encadré ne se répètent pas ; **un message n'est écrit qu'une fois par écran** (pas de « Juste » dans l'écran puis encore en bas). Écrit pour être lu à voix haute (pas d'abréviation, calculs lisibles en clair) : le bouton Écouter lit titre, phrase et consigne. |
 | Rythme | L'élève avance avec « Suite » ; rien ne défile seul. |
 | Couleurs | Jaune = « regarde ici » (leçon seulement). Vert / rouge **seulement après une réponse**, **jamais d'indice par la couleur pendant une question**. Une scène affichée pendant une question est neutre (grise). Négatifs orange, positifs bleu dans les calculs de nombres ; **dans les équations, tout reste noir** (indigo pour l'opération faite, orange pour un sens d'inégalité qui change). |
 | Réponses | Tout ce qu'on touche est **en bas de l'écran** ; la manière de répondre est **écrite dans la consigne**. Clavier toujours complet. |
 | Écrire ses étapes | Les exercices de fin acceptent **toute ligne juste**, quelle que soit la méthode (plusieurs opérations d'un coup, x à droite…) ; seule une ligne recopiée est refusée. L'opération faite s'affiche sous la ligne, la méthode du cours est donnée par l'indice (marqué « avec aide ») et par « Voir la méthode du cours ». |
-| Retours d'erreur | **Chaque mauvaise réponse prévisible a son message**, précis (jamais la règle générale seule). Question pour deviner ratée : titre « Pas tout à fait, et c'est normal. », puis un message qui ne le répète pas. |
+| Retours d'erreur | **Chaque mauvaise réponse prévisible a son message**, qui **nomme ce qui est faux** (la valeur, le signe, le crochet…) et **dit quoi faire** ; jamais la règle générale seule, jamais « Regarde… » sans dire quoi. Exemple : « Le crochet de −5 doit être fermé : −5 est compris. » Question pour deviner ratée : titre « Pas tout à fait, et c'est normal. », puis un message qui ne le répète pas. |
 | Tolérance | Dans le cours qui enseigne une règle, aucune erreur sur cette règle n'est tolérée. |
 | Fin ratée | Dit **quoi** a manqué et **quoi relire** : `ErrorDef.rule` rempli pour chaque erreur reconnue (`partIndex` = place de l'écran d'étapes de la règle dans `parts`). |
 | Déjà codé | Repassage des questions ratées, sons, notation : ne rien réinventer. |
@@ -72,9 +72,9 @@ Une action remplace « Suite » : erreur → message court, elle réessaie, rien
 
 Chaque cours est audité avant sa pull request (étape 8 de la Méthode). L'audit **confirme** : un cours écrit selon ce skill doit revenir **vert**. Vérifier soi-même, avant l'audit :
 - **Ça marche** : sans erreur, le cours finit « validé » ; en se trompant toujours, jamais ; chaque mauvaise réponse a son message (parcours automatiques à 4 profils).
-- **Juste** : chaque phrase, exemple, encadré et message est exact en maths, sans abus ni cas oublié.
+- **Juste dans tous les cas** : lister les formes que prennent les exercices (signes, zéro, place ou nombre d'inconnues…) ; essayer chaque règle et chaque phrase sur chacune ; chaque forme des exercices est montrée au moins une fois dans la leçon. Chaque phrase, exemple, encadré et message est exact, sans abus.
 - **Conforme** : le cours enseigne ses acquis (fiche), ni plus ni moins, avec les mots et notations du programme de seconde ; rien d'utilisé avant d'être expliqué.
-- **À la portée d'un élève de 15 ans**, dyslexique : phrases courtes, mots expliqués à leur première apparition, aucune étape sautée.
+- **À la portée d'un élève de 15 ans**, dyslexique : phrases courtes ; **un mot nouveau par écran au plus**, expliqué à sa première apparition ; **tout ce que fait le cours est dit en clair** (chaque passage d'une ligne à la suivante, chaque changement d'idée : rien ne se fait « dans la tête »).
 - **Écran de téléphone** (390 × 664) : rien ne déborde en largeur ; un écran de leçon tient sans faire défiler (40 px au plus) ; **90 mots au plus par écran** ; la bonne réponse des questions à choix **change de place** d'une question à l'autre.
 - **Couleurs** : la règle du tableau ci-dessus, sans exception (aucune couleur qui donne la réponse pendant une question).
 - **Intuitif et agréable** : à chaque écran on sait quoi faire sans réfléchir ; l'accroche donne envie ; un message d'erreur aide, ne juge pas, et **ne se répète pas à l'identique** d'un exercice de fin à l'autre quand l'erreur diffère ; l'élève qui se trompe souvent repart toujours.

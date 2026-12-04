@@ -275,12 +275,14 @@ export const autres = (screen: Autres): LessonPart => ({ type: 'autres', ...scre
 export const NOT_COUNTED_GUESS = 'Question pour découvrir : elle ne compte pas dans la note.';
 export const NOT_COUNTED_UNDERSTAND = 'Question pour comprendre : elle ne compte pas dans la note.';
 
-/** Dernier écran de la leçon : ce qu'il faut réussir (4 sur 5 et 80 %) et ce qui se passe sinon. Texte fixe (allégé le 2026-12-03 : moins de chiffres et de mots d'appli). */
+/**
+ * Dernier écran de la leçon : ce qu'il faut réussir (4 sur 5 et 80 % des réponses) et ce qui se passe sinon. Texte fixe.
+ * Un seul écran (2026-12-04 : les 3 étapes faisaient 3 lectures d'affilée, relevées par tous les audits ; « 8 sur 10 »
+ * était faux, le nombre de questions notées change d'un cours à l'autre).
+ */
 export const annonceFin = (): LessonPart =>
   etapes('Place aux 5 exercices de fin', [
-    step('Maintenant, **5 exercices sans aide**, comme en contrôle.'),
-    step('Pour valider le cours : **4 exercices justes sur 5**, et **8 bonnes réponses sur 10** en tout.'),
-    step("Sinon, ce n'est pas grave : tu feras une **série de validation**, 5 exercices sans refaire la leçon."),
+    step("**5 exercices sans aide**, comme en contrôle. Il en faut **4 justes**, et peu d'erreurs dans tout le cours. Sinon, pas grave : une autre série de 5, sans refaire la leçon."),
   ]);
 
 // ——— Scènes et petites questions : les mêmes briques dans tous les cours ———
