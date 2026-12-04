@@ -6,6 +6,7 @@ import { equationsProduitNul } from './equations-produit-nul';
 import { inequationsIntervalles } from './inequations-intervalles';
 import { inequationsIntervallesV3 } from './inequations-intervalles-v3';
 import { inequationsIntervallesV1 } from './inequations-intervalles-v1';
+import { inequationsIntervallesV4 } from './inequations-intervalles-v4';
 import { inequationsResoudrePremierDegre } from './inequations-resoudre-premier-degre';
 import { inequationsSigneAffine } from './inequations-signe-affine';
 import { inequationsTableauSignesProduit } from './inequations-tableau-signes-produit';
@@ -30,6 +31,7 @@ export const ESSAIS_COURSES: CourseDef[] = [
   inequationsIntervallesV1,
   inequationsIntervalles,
   inequationsIntervallesV3,
+  inequationsIntervallesV4,
   inequationsResoudrePremierDegre,
   inequationsSigneAffine,
   inequationsTableauSignesProduit,
