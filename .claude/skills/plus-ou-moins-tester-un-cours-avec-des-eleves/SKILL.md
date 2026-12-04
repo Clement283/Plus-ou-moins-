@@ -3,10 +3,10 @@ name: plus-ou-moins-tester-un-cours-avec-des-eleves
 description: Use when auditing a course of the Plus ou moins app before its pull request (step of plus-ou-moins-ecrire-un-cours), when Clément asks to test or audit a course or a module (« teste le cours X avec les élèves », « audit du module Y »), or to re-test a course after corrections. Automated runs (4 profiles), three simulated students, a maths teacher (correct, on programme, readable at 15), a designer (screenshots) and a game designer (intuitive, pleasant) review it; a report with a verdict is written in the course folder. Report only: never modifies a course.
 ---
 
-# Auditer un cours (parcours, élèves IA, prof, designer, game designer)
+# Auditer un cours (élèves IA, prof, designer, game designer)
 
 L'audit **confirme** qu'un cours déjà écrit selon `plus-ou-moins-ecrire-un-cours` est bon : le plus souvent, il revient **vert**. Il juge tout le cours :
-- **ça marche** : parcours automatiques à 4 profils (`e2e/parcours.spec.ts`) ;
+- **ça marche** : pas dans cet audit : les parcours automatiques à 4 profils (`e2e/parcours.spec.ts`) tournent déjà sur GitHub à chaque pull request. Avant d'auditer, regarder qu'ils sont verts sur la PR ; rouges, le verdict est **rouge** et on n'audite pas ;
 - **le fond** : 3 élèves (`eleve-ia` : fort, moyen, faible) suivent le cours **comme l'appli le déroule**, en texte, avec le vrai message d'erreur juste après chaque réponse ; un **prof de maths** vérifie que c'est juste, conforme à la fiche et au programme, à la portée d'un élève de 15 ans ;
 - **la forme** : un **designer** relit les captures (couleurs, lisibilité, mise en page) ; un **game designer** dit si c'est intuitif et agréable.
 
@@ -28,12 +28,11 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-design
    npx tsx scripts/eleves/cli.ts cours --dossier D <courseId> --graine <n>
    npx tsx scripts/eleves/cli.ts messages --dossier D <courseId> --graine <n>
    ```
-   Puis les parcours et les captures (le cours doit être inscrit dans l'appli) :
+   Puis les captures (le cours doit être inscrit dans l'appli) :
    ```bash
-   PARCOURS_COURSES=<courseId> PARCOURS_DIR=D/parcours npm run parcours 2>&1 | grep -E "✓|✘|passed|failed"
    CAPTURE_COURSES=<courseId> CAPTURE_DIR=D/captures npx playwright test captures --trace off 2>&1 | tail -3
    ```
-   Un parcours rouge (cours qui casse, validé en se trompant toujours…) : verdict **rouge**, le dire tout de suite, inutile de lancer les agents.
+   Les captures échouent (cours qui casse) : verdict **rouge**, le dire tout de suite, inutile de lancer les agents.
    `preparer` écrit `connaissances-<profil>.md` (ce que l'élève sait : 90 / 50 / 25 % des `acquis.md` des cours précédents, tirés avec la graine), `oublies-<profil>.md` (pour le rapport seulement), `session-<profil>.json` et `mesures.json` (dosage du cours et moyenne de tous les cours). Graine : la date (ex. 20261203), notée dans le rapport.
 
 2. **Lancer en parallèle** (un seul message, 6 appels Agent, en arrière-plan) :
@@ -69,7 +68,7 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 - **Lancer l'audit depuis une session neuve** (ou juste après l'écriture, contexte court) : la conversation principale relit tout son contexte à chaque tour. Premier audit (cours 6, 2026-12-03) : 25 M jetons, dont 21 M pour la conversation principale (contexte de 170 000) et 4 M pour les 6 agents.
 - **C'est la conversation principale qui pilote** : un sous-agent ne peut pas lancer d'autres agents (pas d'agent « chef d'audit »).
 - **Enchaîner les écrans « suite »** : passer à `pas` la réponse puis les écrans sans question dans le même appel Bash, et envoyer le tout à l'élève en un seul message (un tour par question, pas par écran).
-- Le texte d'un message d'erreur envoyé à l'élève (étape 4) se copie de `messages.md` ou du rapport des parcours, jamais de mémoire.
+- Le texte d'un message d'erreur envoyé à l'élève (étape 4) se copie de `messages.md` jamais de mémoire.
 - Rendu texte de l'outil, connu : les accolades de S = {…} sont perdues, et les cartes A / B de « Comparer deux cas » ne sont pas affichées. Ne pas compter ces deux points comme défauts du cours sans vérifier sur les captures.
 - **Ne pas aider l'élève** : ne rien reformuler, ne rien expliquer, ne pas corriger sa réponse avant de la passer à `pas`. Le cours seul enseigne.
 - Un élève faible qui réussit tout sans peine : vérifier qu'il suit sa règle stricte (le lui rappeler une fois, sans donner de réponse).

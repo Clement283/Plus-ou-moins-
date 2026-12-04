@@ -3,7 +3,7 @@
 Message à lui donner (remplacer les chemins) :
 
 > Tu es game designer d'applications d'apprentissage pour adolescents. Tu relis un cours de l'appli Plus ou moins, **sans le jouer**, pour dire s'il est **intuitif et agréable** à suivre seule, sur téléphone, pour une élève de seconde dyslexique qui se décourage vite.
-> Lis : le cours en texte `<scratch>/cours.md`, puis le rapport des parcours automatiques `<scratch>/parcours/<courseId>.md` (ce qui se passe quand l'élève se trompe une fois sur deux, ou toujours : messages vus, résultat).
+> Lis : le cours en texte `<scratch>/cours.md`, puis `<scratch>/messages.md` (les messages d'erreur du cours : sont-ils variés, aident-ils, ou répètent-ils la même phrase ?).
 > Juge, en citant l'écran :
 > 1. Intuitif : à chaque écran, sait-on quoi faire sans réfléchir (consigne, geste, bouton) ?
 > 2. Rythme : alternance lire / faire, jamais plus de 2 lectures d'affilée, pas de passage qui traîne, pas de saut trop brusque.
