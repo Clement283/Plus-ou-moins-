@@ -25,27 +25,38 @@ jobs:
 
   audit:
     name: Audit des cours modifiés
-    # Garde-fou : tout cours ajouté ou modifié par la pull request a son rapport d'audit (docs/modules/NN-nom/<cours>/tests/*-audit.md)
-    # dans la même pull request. Étiquette « sans-audit » sur la pull request : contrôle sauté (petite retouche décidée par Clément).
+    # Garde-fou (audit par échantillon, docs/audits.md) : tout cours ajouté par la pull request a sa ligne dans docs/audits.md ;
+    # s'il y est « audité », son rapport d'audit (docs/modules/NN-nom/<cours>/tests/*-audit.md) est dans la même pull request.
+    # Une correction de cours existant ne demande rien. Étiquette « sans-audit » sur la pull request : contrôle sauté.
     if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'sans-audit')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Chaque cours modifié a son rapport d'audit
+      - name: Chaque nouveau cours a sa ligne de suivi, et son rapport s'il est audité
         run: |
-          git diff --name-only "${{ github.event.pull_request.base.sha }}"...HEAD > changed.txt
+          base="${{ github.event.pull_request.base.sha }}"
+          git diff --name-only "$base"...HEAD > changed.txt
+          git diff "$base"...HEAD -- docs/audits.md | grep -E '^\+\|' > suivi.txt || true
           manque=0
-          for f in $(grep -E '^packages/engine/src/courses/[^/]+/[^/]+\.ts$' changed.txt); do
+          for f in $(git diff --name-only --diff-filter=A "$base"...HEAD | grep -E '^packages/engine/src/courses/[^/]+/[^/]+\.ts$'); do
             id=$(basename "$f" .ts)
             dir=$(ls -d docs/modules/*/"$id" 2>/dev/null | head -1)
             [ -z "$dir" ] && continue  # fichier commun (index, shared…) : pas un cours
-            if grep -qE "^$dir/tests/[^/]+-audit\.md$" changed.txt; then
-              echo "✓ $id : rapport d'audit présent"
-            else
-              echo "::error::Le cours $id est modifié sans rapport d'audit ($dir/tests/AAAA-MM-JJ-audit.md). Skill : plus-ou-moins-tester-un-cours-avec-des-eleves."
+            ligne=$(grep -F "| $id " suivi.txt | head -1)
+            if [ -z "$ligne" ]; then
+              echo "::error::Le nouveau cours $id n'a pas sa ligne dans docs/audits.md (« audité » ou « pas d'audit », selon le rythme en tête du fichier)."
               manque=1
+            elif echo "$ligne" | grep -q "| audité |"; then
+              if grep -qE "^$dir/tests/[^/]+-audit\.md$" changed.txt; then
+                echo "✓ $id : audité, rapport présent"
+              else
+                echo "::error::Le cours $id est marqué « audité » dans docs/audits.md sans rapport ($dir/tests/AAAA-MM-JJ-audit.md). Skill : plus-ou-moins-tester-un-cours-avec-des-eleves."
+                manque=1
+              fi
+            else
+              echo "✓ $id : pas d'audit demandé par le rythme"
             fi
           done
           exit $manque

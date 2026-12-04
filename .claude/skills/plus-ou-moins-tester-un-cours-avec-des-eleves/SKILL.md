@@ -1,6 +1,6 @@
 ---
 name: plus-ou-moins-tester-un-cours-avec-des-eleves
-description: Use when auditing a course of the Plus ou moins app before its pull request (step of plus-ou-moins-ecrire-un-cours), when Clément asks to test or audit a course or a module (« teste le cours X avec les élèves », « audit du module Y »), or to re-test a course after corrections. Automated runs (4 profiles), three simulated students, a maths teacher (correct, on programme, readable at 15), a designer (screenshots) and a game designer (intuitive, pleasant) review it; a report with a verdict is written in the course folder. Report only: never modifies a course.
+description: Use when auditing a course of the Plus ou moins app before its pull request, when docs/audits.md asks for it (step of plus-ou-moins-ecrire-un-cours), when Clément asks to test or audit a course or a module (« teste le cours X avec les élèves », « audit du module Y »), or to re-test a course after corrections. Automated runs (4 profiles), three simulated students, a maths teacher (correct, on programme, readable at 15), a designer (screenshots) and a game designer (intuitive, pleasant) review it; a report with a verdict is written in the course folder. Report only: never modifies a course.
 ---
 
 # Auditer un cours (parcours, élèves IA, prof, designer, game designer)
@@ -16,7 +16,7 @@ Ce qu'on cherche : 1. phrases et mots difficiles ; 2. dosage trop lourd ou trop 
 
 Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-designer.md` (consignes), `rapport.md` (modèle). Commandes : `npx tsx scripts/eleves/cli.ts …` (code dans `scripts/eleves/`).
 
-**Verdict** en tête du rapport : **vert** (rien de bloquant, au plus des détails), **orange** (à corriger avant de montrer aux élèves, sans urgence), **rouge** (faux en maths, cours qui casse, trou qui bloque l'élève faible). Le fichier du rapport finit par `-audit.md` : le garde-fou GitHub le cherche pour tout cours nouveau ou modifié d'une pull request.
+**Couleur de chaque point** (trois questions, dans l'ordre ; noter la couleur et sa raison dans le rapport) : 🔴 **rouge** : un élève peut-il apprendre une chose fausse, ou rester bloqué ? (erreur de maths à l'écran, cours qui plante, élève faible sans issue) ; 🟠 **orange** : un élève risque-t-il de se tromper ou de mal comprendre à cause du cours ? (message qui n'aide pas, étape sautée, mot pas expliqué, règle incomplète) ; 🟢 **vert** : la correction rendrait-elle seulement le cours plus agréable ? (répétition, écran un peu long, couleur). **Verdict** en tête du rapport = la couleur du point le plus grave. Le fichier du rapport finit par `-audit.md` : le garde-fou GitHub le cherche quand `docs/audits.md` marque le cours « audité ».
 
 **Jetons** : noter l'heure de début (`date -u +%FT%TZ`) ; à la fin, `npx tsx scripts/jetons.ts --etapes "Audit@<heure>"` donne le détail (par sous-agent) ; le recopier en section 7.
 
@@ -60,7 +60,8 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-design
      ```
      Cadres en pixels de 390 × 664. Assembler les images annotées en une planche et l'ouvrir pour vérifier que chaque cadre tombe au bon endroit. Un problème de message d'erreur se **montre** : refaire les captures en se trompant exprès (`CAPTURE_FAUX=<n° des questions de leçon>` ou `CAPTURE_FAUX_FIN=<n° des exercices de fin>`, mêmes autres variables) et annoter l'écran de retour, cadre sur la réponse fausse et sur le message. Les noms du dossier des captures (`08-partie-2`…) ne sont pas les numéros d'écran : ouvrir l'image pour vérifier (une planche de plusieurs captures réduites coûte moins cher qu'une image par écran). Vérifier aussi sur les captures tout problème qui ne vient que du rendu texte des élèves.
    - `tests/AAAA-MM-JJ-audit-detail.md` : le détail, pour l'IA qui corrigera (sections 0 à 7 : problèmes avec phrase exacte et réécriture, messages d'erreur, prérequis, avis, parcours écran par écran, tableau de `scripts/jetons.ts`). Dosage : `mesures.json` ; prérequis : avis du prof + blocages faute d'un savoir absent de `prerequis.md`.
-   Commit des deux fichiers seuls, push ; à Clément : le contenu du résumé, tel quel. `git diff --stat` ne doit toucher que `tests/`.
+6. **Suivi** : ajouter la ligne du cours dans `docs/audits.md` (date, cours, « audité », verdict, nombre de points orange et rouge) et mettre à jour le rythme en tête du fichier (vert : un cran plus espacé ; orange ou rouge : retour à chaque cours).
+   Commit des fichiers du rapport et de `docs/audits.md`, push ; à Clément : le contenu du résumé, tel quel. `git diff --stat` ne doit toucher que `tests/` et `docs/audits.md`.
 
 Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`, un rapport par cours, puis `docs/modules/NN-nom/tests-module-AAAA-MM-JJ.md` pour les problèmes qui traversent plusieurs cours.
 

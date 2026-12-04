@@ -29,7 +29,7 @@ describe.each(COURSES.map((c) => [c.id, c] as [string, CourseDef]))('contrat de 
     expect(n, 'écrans pour apprendre').toBeGreaterThanOrEqual(8);
     expect(n, 'écrans pour apprendre').toBeLessThanOrEqual(15);
     for (const p of c.parts) {
-      if (p.type !== 'etapes' || isAnnonce(p)) continue;
+      if (p.type !== 'etapes') continue; // l'annonce de la fin compte aussi (3 lectures relevées par tous les audits avant le 2026-12-04)
       let run = 0;
       for (const s of p.steps) {
         run = s.action ? 0 : run + 1;
@@ -38,6 +38,12 @@ describe.each(COURSES.map((c) => [c.id, c] as [string, CourseDef]))('contrat de 
       }
       expect(p.steps.length, p.title).toBeLessThanOrEqual(5);
     }
+  });
+
+  it('deux erreurs différentes n’ont jamais le même message (sur le même exercice)', () => {
+    const ex = c.errors[0]!.trap(1, seededRng(7));
+    const texts = c.errors.map((e) => e.explain(ex).rule);
+    expect(new Set(texts).size, texts.join(' | ')).toBe(texts.length);
   });
 
   it('chaque étape à phrase à trous montre ce dont elle parle (hl dans la scène après l’action)', () => {

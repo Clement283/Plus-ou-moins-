@@ -5,6 +5,7 @@ import { type Rng, pick } from '../../rng';
 import type { Outcome, Question } from '../../exercises/types';
 import type { CourseDef, ErrorDef, EtapeStep, Exercise, LessonPart, Level, Scene, SceneToken } from '../types';
 import {
+  annonceFin,
   MODULE_ID, SIGN_CLASSES, absIs, autres, buildErrors, chain, chance, choix, decouverte, draw, etapes, exemple,
   explanation, is, isOpposite, lecon, makeExercise, operands, pratique, redraw, saisie, sg, signBox, signed,
   smallChoix, step, stepped, texted, toText, trou, txt
@@ -491,11 +492,7 @@ const parts: LessonPart[] = [
   // 12 — Exemple 2, case 2 : le résultat (notée)
   texted(exemple(trou(ex1(3, -4, -2), '= \\square', 24)), { above: ['= +(3 \\times 4 \\times 2)'], mention: '' }),
   // 13 — Annonce des exercices de fin
-  etapes('Place aux 5 exercices de fin', [
-    step("Maintenant, **5 exercices sans aide**, comme en contrôle."),
-    step('Pour valider le cours : **4 exercices justes sur 5**, et **8 bonnes réponses sur 10** en tout.'),
-    step("Sinon, ce n'est pas grave : tu feras une **série de validation**, 5 exercices sans refaire la leçon."),
-  ]),
+  annonceFin(),
 ];
 
 export const c07: CourseDef = {
