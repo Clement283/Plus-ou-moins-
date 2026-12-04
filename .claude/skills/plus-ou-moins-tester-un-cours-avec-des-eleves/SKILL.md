@@ -6,7 +6,6 @@ description: Use when auditing a course of the Plus ou moins app before its pull
 # Auditer un cours (élèves IA, prof, designer, game designer)
 
 L'audit **confirme** qu'un cours déjà écrit selon `plus-ou-moins-ecrire-un-cours` est bon : le plus souvent, il revient **vert**. Il juge tout le cours :
-- **ça marche** : pas dans cet audit : les parcours automatiques à 4 profils (`e2e/parcours.spec.ts`) tournent déjà sur GitHub à chaque pull request. Avant d'auditer, regarder qu'ils sont verts sur la PR ; rouges, le verdict est **rouge** et on n'audite pas ;
 - **le fond** : 3 élèves (`eleve-ia` : fort, moyen, faible) suivent le cours **comme l'appli le déroule**, en texte, avec le vrai message d'erreur juste après chaque réponse ; un **prof de maths** vérifie que c'est juste, conforme à la fiche et au programme, à la portée d'un élève de 15 ans ;
 - **la forme** : un **designer** relit les captures (couleurs, lisibilité, mise en page) ; un **game designer** dit si c'est intuitif et agréable.
 
@@ -58,7 +57,7 @@ Fichiers : `profils.md` (les 3 élèves), `prof.md`, `designer.md`, `game-design
      python3 .claude/skills/plus-ou-moins-tester-un-cours-avec-des-eleves/annoter.py <capture.png> tests/AAAA-MM-JJ-captures/ecran-NN.png "3. Écran 6" "<problème>" "<correction>" x,y,l,h
      ```
      Cadres en pixels de 390 × 664. Assembler les images annotées en une planche et l'ouvrir pour vérifier que chaque cadre tombe au bon endroit. Un problème de message d'erreur se **montre** : refaire les captures en se trompant exprès (`CAPTURE_FAUX=<n° des questions de leçon>` ou `CAPTURE_FAUX_FIN=<n° des exercices de fin>`, mêmes autres variables) et annoter l'écran de retour, cadre sur la réponse fausse et sur le message. Les noms du dossier des captures (`08-partie-2`…) ne sont pas les numéros d'écran : ouvrir l'image pour vérifier (une planche de plusieurs captures réduites coûte moins cher qu'une image par écran). Vérifier aussi sur les captures tout problème qui ne vient que du rendu texte des élèves.
-   - `tests/AAAA-MM-JJ-audit-detail.md` : le détail, pour l'IA qui corrigera (sections 0 à 7 : problèmes avec phrase exacte et réécriture, messages d'erreur, prérequis, avis, parcours écran par écran, tableau de `scripts/jetons.ts`). Dosage : `mesures.json` ; prérequis : avis du prof + blocages faute d'un savoir absent de `prerequis.md`.
+   - `tests/AAAA-MM-JJ-audit-detail.md` : le détail, pour l'IA qui corrigera (sections 0 à 7 : problèmes avec phrase exacte et réécriture, messages d'erreur, prérequis, avis, déroulé écran par écran, tableau de `scripts/jetons.ts`). Dosage : `mesures.json` ; prérequis : avis du prof + blocages faute d'un savoir absent de `prerequis.md`.
    Commit des deux fichiers seuls, push ; à Clément : le contenu du résumé, tel quel. `git diff --stat` ne doit toucher que `tests/`.
 
 Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`, un rapport par cours, puis `docs/modules/NN-nom/tests-module-AAAA-MM-JJ.md` pour les problèmes qui traversent plusieurs cours.
@@ -69,6 +68,7 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 - **C'est la conversation principale qui pilote** : un sous-agent ne peut pas lancer d'autres agents (pas d'agent « chef d'audit »).
 - **Enchaîner les écrans « suite »** : passer à `pas` la réponse puis les écrans sans question dans le même appel Bash, et envoyer le tout à l'élève en un seul message (un tour par question, pas par écran).
 - Le texte d'un message d'erreur envoyé à l'élève (étape 4) se copie de `messages.md` jamais de mémoire.
+- Le clavier de saisie des lignes de calcul n'a pas de parenthèses (chiffres, x, + − × ÷ =) : l'outil texte n'en accepte pas non plus (« ÷ (−6) » refusé, « ÷ −6 » accepté). Ne pas compter le refus comme erreur de l'élève ; lui dire d'écrire sans parenthèses.
 - Rendu texte de l'outil, connu : les accolades de S = {…} sont perdues, et les cartes A / B de « Comparer deux cas » ne sont pas affichées. Ne pas compter ces deux points comme défauts du cours sans vérifier sur les captures.
 - **Ne pas aider l'élève** : ne rien reformuler, ne rien expliquer, ne pas corriger sa réponse avant de la passer à `pas`. Le cours seul enseigne.
 - Un élève faible qui réussit tout sans peine : vérifier qu'il suit sa règle stricte (le lui rappeler une fois, sans donner de réponse).
@@ -77,4 +77,4 @@ Module entier (« teste le module Y ») : les cours dans l'ordre de `module.md`,
 
 Contexte de départ d'un `eleve-ia`, mesuré le 2026-12-03 en session cloud : **environ 80 000 tokens** (dont l'essentiel en cache), avec `tools: ListAgents` comme avec une liste d'outils interdits. L'environnement cloud ajoute à tout sous-agent ses propres outils (MCP, Artifact…), quoi que dise le fichier de l'agent : le plancher n'est pas réductible depuis le projet. L'élève n'a ni Bash, ni lecture de fichiers. À remesurer sur un autre environnement (`subagent_tokens` du premier message court).
 
-Si `eleve-ia` est introuvable (« Agent type not found ») : agent général, `model: sonnet`, avec le corps de `.claude/agents/eleve-ia.md` en tête du premier message. Plus cher (environ 75 000 tokens de départ, surtout en cache), même méthode.
+Si `eleve-ia` est introuvable (« Agent type not found ») ou refusé (« would be spawned with zero tools », vu le 2026-12-03 en session cloud : c'est le cas courant) : agent général, `model: sonnet`, avec le corps de `.claude/agents/eleve-ia.md` en tête du premier message. Plus cher (environ 75 000 tokens de départ, surtout en cache), même méthode.
