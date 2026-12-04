@@ -71,9 +71,9 @@ function typedLatex(typed: string): string | null {
  *  Le clavier du téléphone ne s'ouvre jamais. */
 function LineKeypad({ inequality, onKey, onDelete, onSubmit, canSubmit }: { inequality: boolean; onKey: (k: string) => void; onDelete: () => void; onSubmit: () => void; canSubmit: boolean }) {
   const rel = inequality ? ['<', '>', '⩽', '⩾'] : ['='];
-  const label: Record<string, string> = { '×': 'multiplier', '÷': 'diviser (fraction)', [MINUS]: 'moins', '+': 'plus' };
-  const key = (k: string, sign: boolean) => (
-    <button key={k} className={`key${sign ? ' key--sign' : ''}${k === 'x' ? ' key--x' : ''}`} type="button" aria-label={label[k]} onClick={() => onKey(k)}>
+  const label: Record<string, string> = { '×': 'multiplier', '÷': 'diviser (fraction)', [MINUS]: 'moins', '+': 'plus', '(': 'parenthèse ouvrante', ')': 'parenthèse fermante' };
+  const key = (k: string, sign: boolean, extra = '') => (
+    <button key={k} className={`key${sign ? ' key--sign' : ''}${k === 'x' ? ' key--x' : ''}${extra ? ` ${extra}` : ''}`} type="button" aria-label={label[k]} onClick={() => onKey(k)}>
       {k}
     </button>
   );
@@ -94,9 +94,22 @@ function LineKeypad({ inequality, onKey, onDelete, onSubmit, canSubmit }: { ineq
       {key('×', true)}
       {key('÷', true)}
       {key('0', false)}
-      {rel.map((k) => key(k, true))}
-      {/* équation : « Valider » finit la rangée du 0 ; inéquation : la rangée < > ⩽ ⩾ est pleine, « Valider » prend toute la largeur dessous */}
-      <button className={`key key--submit ${inequality ? 'key--full' : 'key--span3'}`} type="button" disabled={!canSubmit} onClick={() => canSubmit && onSubmit()}>
+      {/* équation : 0, ( ), puis = (deux colonnes), « Valider » prend toute la largeur dessous ;
+          inéquation : 0 < > ⩽ ⩾ remplit la rangée, puis ( ) et « Valider » (trois colonnes) */}
+      {inequality ? (
+        <>
+          {rel.map((k) => key(k, true))}
+          {key('(', true)}
+          {key(')', true)}
+        </>
+      ) : (
+        <>
+          {key('(', true)}
+          {key(')', true)}
+          {key('=', true, 'key--span2')}
+        </>
+      )}
+      <button className={`key key--submit ${inequality ? 'key--span3' : 'key--full'}`} type="button" disabled={!canSubmit} onClick={() => canSubmit && onSubmit()}>
         Valider
       </button>
     </div>
