@@ -4,6 +4,7 @@ import { equationsAjouterRetirer } from './equations-ajouter-retirer';
 import { equationsInconnueDeuxCotes } from './equations-inconnue-deux-cotes';
 import { equationsProduitNul } from './equations-produit-nul';
 import { inequationsIntervalles } from './inequations-intervalles';
+import { inequationsIntervallesV3 } from './inequations-intervalles-v3';
 import { inequationsIntervallesV1 } from './inequations-intervalles-v1';
 import { inequationsResoudrePremierDegre } from './inequations-resoudre-premier-degre';
 import { inequationsSigneAffine } from './inequations-signe-affine';
@@ -28,6 +29,7 @@ export const ESSAIS_COURSES: CourseDef[] = [
   equationsProduitNul,
   inequationsIntervallesV1,
   inequationsIntervalles,
+  inequationsIntervallesV3,
   inequationsResoudrePremierDegre,
   inequationsSigneAffine,
   inequationsTableauSignesProduit,
