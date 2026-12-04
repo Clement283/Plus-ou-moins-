@@ -26,3 +26,4 @@ Le verdict d'un audit est la couleur de son point le plus grave.
 | 2026-12-04 | equations-resoudre-premier-degre | audité | orange | 5 | chaque cours |
 | 2026-12-04 | equations-produit-nul (2e audit) | audité | orange | 5 | chaque cours |
 | 2026-12-05 | equations-inconnue-deux-cotes | audité | orange | 5 | chaque cours |
+| 2026-12-04 | inequations-intervalles-v1 (cours 7, version 1) | audité | orange | 3 | chaque cours |
