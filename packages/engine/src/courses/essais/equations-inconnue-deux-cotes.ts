@@ -11,7 +11,7 @@ import type { Rng } from '../../rng';
 import type { Outcome, Question } from '../../exercises/types';
 import type { CourseDef, ErrorDef, EtapeStep, Exercise, LessonPart, Level } from '../types';
 import {
-  NOT_COUNTED_GUESS, NOT_COUNTED_UNDERSTAND, SIGN_CLASSES, annonceFin, buildErrors, choix, decouverte, draw, etapes, exemple, explanation,
+  NOT_COUNTED_GUESS, NOT_COUNTED_UNDERSTAND, SIGN_CLASSES, buildErrors, choix, decouverte, draw, etapes, exemple, explanation,
   hl, is, lecon, linesScene, makeExercise, options3, redraw, small, step, texted, toks, trouOf, txt, type ErrorSpec,
 } from '../calculs/shared';
 
@@ -137,7 +137,7 @@ function feedbackText(qu: Question, o: Outcome): string | null {
 // ——— Leçon, réécrite le 2026-12-03 avec d'autres cas ———
 const REGLE1 = '**Je retire les x de droite des deux côtés : ils disparaissent à droite.**';
 const REGLE2 = '**Je compte les x qui restent à gauche : je soustrais les nombres devant x. x veut dire 1x.**';
-const REGLE3 = '**Je finis comme avant : je retire le nombre seul, puis je divise par le nombre devant x.**';
+const REGLE3 = '**Je finis comme avant : je fais l’opération contraire du nombre seul (retirer + 4, ajouter − 4), puis je divise par le nombre devant x.**';
 
 const guess = choix(
   mk(1, 5, 1, 2, 10),
@@ -152,7 +152,7 @@ const guess = choix(
 );
 
 const retirer: EtapeStep[] = [
-  step('Il y a des x des deux côtés. Pour résoudre, je veux **tous les x du même côté**.', {
+  step('Il y a des x des deux côtés. Pour résoudre, je veux **tous les x du même côté**. Ici, il y en a moins à droite : je retire ceux-là.', {
     scene: linesScene(['', hl('6x'), ' + 2 = ', hl('2x'), ' + 14']),
   }),
   step('Pour faire disparaître 2x à droite, on fait le contraire de « plus 2x » : on le retire, des deux côtés.', {
@@ -166,7 +166,7 @@ const retirer: EtapeStep[] = [
 ];
 
 const compter: EtapeStep[] = [
-  step('Prenons **7x + 3 = x + 21**. Je retire x des deux côtés : à gauche, il reste 7x − x.', {
+  step('Prenons **7x + 3 = x + 21**. Je retire x des deux côtés. À gauche, je regroupe les x : il reste 7x − x.', {
     scene: linesScene(['7x + 3 = x + 21'], ['7x + 3 − x = x + 21 − x'], ['7x + 3 − x = 21']),
   }),
   step('x veut dire 1x. Je soustrais donc les nombres devant x : 7 − 1.', {
@@ -239,17 +239,19 @@ const parts: LessonPart[] = [
   ),
   etapes(RULE_3.label, finir),
   lecon(
-    small(mk(1, 5, 6, 3, 2), '2x + 6 = 2', 'On a mis les x du même côté : il reste 2x + 6 = 2. Que vaut 2x ?', [
+    small(mk(1, 5, 6, 3, 2), '2x + 6 = 2', 'On a mis les x du même côté : il reste 2x + 6 = 2. On retire 6 des deux côtés, mais 2 est plus petit que 6. Que vaut 2x ?', [
       ['2x = −4', 'Oui : on retire 6 des deux côtés, 2 − 6 = −4 : on passe sous zéro.'],
       ['2x = 8', 'On retire 6, on ne l’ajoute pas : 2 − 6, et non 2 + 6.'],
-      ['2x = 4', '2 − 6 passe sous zéro : le résultat est négatif, −4.'],
+      ['2x = 4', '2 − 6 passe sous zéro : on recule de 6 depuis 2, le résultat est négatif, −4.'],
     ], 0),
   ),
   texted(exemple({ kind: 'resoudre', ex: exGuide, start: eqOf(exGuide), guided: true }), {
     title: 'On le fait ensemble',
     subtitle: 'Résous 5x − 2 = 2x − 14. À chaque ligne, une aide te dit quoi faire.',
   }),
-  annonceFin(),
+  etapes('Place aux 5 exercices de fin', [
+    step('**5 exercices sans aide**, comme en contrôle. Il faut en réussir **4**. Sinon, ce n’est pas grave : tu feras une autre série de 5, sans refaire la leçon.'),
+  ]),
 ];
 
 export const equationsInconnueDeuxCotes: CourseDef = {
@@ -278,7 +280,7 @@ export const equationsInconnueDeuxCotes: CourseDef = {
     ruleBullets: [
       'Je retire les x de droite des deux côtés.',
       'Je compte les x qui restent à gauche : je soustrais les nombres devant x.',
-      'Je finis comme avant : le nombre seul, puis la division.',
+      'Je finis comme avant : je fais l’opération contraire du nombre seul, puis je divise.',
     ],
     examples: ['4x + 5 = x + 14 ; 3x + 5 = 14 ; 3x = 9 ; x = 3', '5x − 4 = 2x + 8 ; 3x − 4 = 8 ; 3x = 12 ; x = 4'],
     mistake: { wrong: '7x + 1 = 3x + 13, donc x = 12 ÷ 7', why: 'On a oublié de retirer **3x** : à gauche, 7x − 3x = 4x, donc x = 12 ÷ 4 = 3.' },
