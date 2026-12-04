@@ -59,7 +59,11 @@ Ce que seuls les élèves IA ont trouvé : surtout l'élève **faible** (cours 4
 
 **Couche 3, audit complet en échantillon** : premier cours de chaque module, cours qui introduit un nouveau type d'écran, et un cours sur quatre tiré au hasard. Version allégée : prof, designer, game designer et l'élève faible seulement (l'élève fort n'apporte presque rien).
 
-**Boucle d'apprentissage** : chaque point d'audit est rangé dans un registre des défauts avec sa couche de correction (0, 1, 2, ou « seulement visible par un élève »). Indicateur : le nombre de points nouveaux par audit. S'il baisse, on espace les audits.
+**Boucle d'apprentissage, sans document à part** : chaque point d'audit devient l'une de trois choses : une correction du code partagé (une fois pour toutes), un test qui refuse le défaut, ou une ligne de la skill d'écriture (remplacer plutôt qu'ajouter, pour qu'elle reste courte). La skill et les tests sont la mémoire du système ; leur historique Git suffit. Indicateur : le nombre de points nouveaux par audit. S'il baisse, on espace les audits.
+
+Deux constats du 2026-12-04 :
+- « Trois lectures d'affilée » (6 audits sur 6) et « sur 10 » contre « sur 8 » viennent de `annonceFin()` (`packages/engine/src/courses/calculs/shared.ts`) : un texte fixe en 3 étapes que la skill interdit de réécrire. Aucune amélioration de la skill ne peut le corriger ; une seule modification du code le corrige pour tous les cours.
+- « Chaque mauvaise réponse prévisible a son message, précis » est déjà dans la skill (ligne 59), et les messages vagues reviennent pourtant dans 6 audits sur 6 : une règle écrite n'est pas toujours suivie. Quand une règle se vérifie mécaniquement, un test qui échoue est plus sûr qu'une phrase de plus.
 
 Coût visé (estimation) : création + 20 à 25 % pour chaque cours, plus un audit complet amorti sur 4 à 5 cours, soit environ **1,5 fois la création** au lieu de 5 à 6 fois.
 
