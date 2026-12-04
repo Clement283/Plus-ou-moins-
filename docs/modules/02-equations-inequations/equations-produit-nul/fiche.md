@@ -2,7 +2,7 @@
 Module : Équations et inéquations (`docs/modules/02-equations-inequations/module.md`) · Précédent : cours 5 « Résoudre ax + b = cx + d » · Sources : cycle 4 p. 11 ; seconde 2026 p. 8 ; 1re 2019 p. 7 (forme factorisée du second degré).
 
 ## Points importants
-- À retenir : (1) un produit est nul si l'un de ses facteurs est nul (seulement quand il vaut 0) ; (2) je résous chaque facteur égal à 0 comme une équation ordinaire ; (3) chaque facteur donne une solution : j'écris les deux, S = {−4 ; 1}.
+- À retenir : (1) si un produit vaut 0, l'un de ses facteurs vaut 0 (seulement quand il vaut 0) ; (2) je résous chaque facteur égal à 0 comme une équation ordinaire ; (3) chaque facteur donne une solution : j'écris les deux, S = {−4 ; 1}.
 - Pièges : signe oublié (x + 2 = 0 → 2) ; diviser oublié (2x − 8 = 0 → 8) ; donner l'autre solution ; croire qu'un produit égal à 6 a un facteur égal à 6.
 - Vu dans ce cours : facteur, produit nul, « ou » entre deux équations, S = {… ; …} avec deux valeurs ; chaque facteur se résout comme au cours précédent.
 - Écarts et choix : exercices de fin : saisie des deux solutions (question `solutions` : S = { ▢ ; ▢ }, valeurs distinctes) et « À toi de résoudre » sur un seul facteur (px + q = 0, produit non affiché) ; la saisie d'une seule solution (« la plus petite » ou « la plus grande ») reste un format de révision ; pas de solution double ni de x(x − 3) = 0 ; solutions entières distinctes.
@@ -12,7 +12,7 @@ Module : Équations et inéquations (`docs/modules/02-equations-inequations/modu
 
 ## Fiche
 ### Règles (3) : une phrase chacune, et l'erreur qu'elle évite
-1. Un produit est nul si l'un de ses facteurs est nul (et seulement si le produit vaut 0, pas 6).
+1. Si un produit vaut 0, l'un de ses facteurs vaut 0 (et seulement si le produit vaut 0, pas 6).
 2. Je résous chaque facteur égal à 0 comme une équation ordinaire : x + 2 = 0 donne x = −2 (erreurs : signe oublié, division oubliée).
 3. Chaque facteur donne une solution : j'écris les deux (erreur : s'arrêter à une seule).
 ### Idée de départ (le pourquoi, avant toute règle)

@@ -17,7 +17,7 @@ import {
 } from '../calculs/shared';
 
 const ID = 'equations-produit-nul';
-const RULE = 'Un produit est nul si l’un de ses facteurs est nul : je résous chaque facteur égal à 0, et j’obtiens deux solutions.';
+const RULE = 'Si un produit vaut 0, l’un de ses facteurs vaut 0 : je résous chaque facteur égal à 0, et j’obtiens deux solutions.';
 
 // ——— Exercice : (px + q)(rx + s) = 0, deux solutions entières distinctes ———
 interface Params { p: number; q: number; r: number; s: number; ask: 'min' | 'max' }
@@ -166,16 +166,16 @@ function feedbackText(qu: Question, o: Outcome): string | null {
 }
 
 // ——— Leçon, réécrite le 2026-12-03 avec d'autres cas ———
-const REGLE1 = '**Un produit est nul si l’un de ses facteurs est nul.**';
+const REGLE1 = '**Si un produit vaut 0, alors l’un de ses facteurs vaut 0.**';
 const REGLE2 = '**Je mets chaque facteur égal à 0 et je cherche x : x + 6 = 0 donne x = −6.**';
 const REGLE3 = '**Chaque facteur donne une solution : j’écris les deux.**';
 
 const guess = choix(
   mk(1, 1, 4, 1, -1, 'max'),
-  'À ton avis, quel nombre rend (x + 4)(x − 1) égal à 0 ?',
+  'À ton avis, quel nombre rend ce produit égal à 0 ?',
   options3(
-    ['4', '(4 + 4)(4 − 1) = 8 × 3 = 24, pas 0. Le cours explique comment trouver les bons nombres.'],
-    ['−1', '(−1 + 4)(−1 − 1) = 3 × (−2) = −6, pas 0. Le cours explique comment trouver les bons nombres.'],
+    ['4', '(4 + 4)(4 − 1) = 8 × 3 = 24, pas 0. Cherche un nombre qui rend une des deux parenthèses égale à 0.'],
+    ['−1', '(−1 + 4)(−1 − 1) = 3 × (−2) = −6, pas 0. Cherche un nombre qui rend une des deux parenthèses égale à 0.'],
     ['1', 'Oui : (1 + 4)(1 − 1) = 5 × 0 = 0. Le cours explique pourquoi, et s’il y en a d’autres.'],
   ),
   2,
@@ -200,7 +200,7 @@ const produitNul: EtapeStep[] = [
 ];
 
 const facteur: EtapeStep[] = [
-  step('Dans **(x + 6)(x − 2) = 0**, les facteurs sont **x + 6** et **x − 2**. L’un des deux vaut 0.', {
+  step('Dans **(x + 6)(x − 2) = 0**, les facteurs sont **x + 6** et **x − 2**. Pour que le produit soit 0, il faut que **x + 6** vaille 0, ou que **x − 2** vaille 0.', {
     scene: linesScene(['(', hl('x + 6'), ')(', hl('x − 2'), ') = 0']),
   }),
   step('Je prends x + 6 et je le mets égal à 0 : le nombre qui, plus 6, donne 0 est −6.', {
@@ -227,7 +227,7 @@ const deux: EtapeStep[] = [
       1: 'Chaque facteur donne une solution : x − 2 = 0 donne 2, et x + 5 = 0 donne −5. Il y en a deux.',
     }),
   }),
-  step('On note **S** l’ensemble des solutions : toutes les solutions, rangées ensemble entre accolades.', {
+  step('On note **S** la liste de toutes les solutions, de la plus petite à la plus grande, entre accolades { }.', {
     scene: linesScene(['x = 2   ou   x = −5'], [hl('S'), ' = {−5 ; 2}']),
   }),
   step(undefined, { scene: linesScene(['x = 2   ou   x = −5'], ['S = {−5 ; 2}']), rule: { n: 3, text: REGLE3 } }),
@@ -249,8 +249,8 @@ const parts: LessonPart[] = [
         'Dans quelle équation peut-on dire qu’un des facteurs vaut 0 ?',
         options3(
           ['Dans A, le produit vaut 0', 'Oui : un produit qui vaut 0 a un facteur nul.'],
-          ['Dans B, le produit vaut 12', 'Un produit de 12 ne dit rien d’un facteur seul : 3 × 4 = 12, et aucun n’est nul.'],
-          ['Dans les deux', 'Cela ne marche que si le produit vaut 0.'],
+          ['Dans B, le produit vaut 12', 'Pas forcément : 3 × 4 = 12, et aucun des deux facteurs n’est nul.'],
+          ['Dans les deux', 'Dans B, le produit vaut 12, pas 0 : seule l’équation A a un facteur nul.'],
         ),
         0,
       ),
@@ -260,12 +260,12 @@ const parts: LessonPart[] = [
       intro: ['Regarde le nombre à droite du signe =.'],
       mention: NOT_COUNTED_UNDERSTAND,
       compare: {
-        a: { label: 'Équation A', latex: '(x + 4)(x - 1) = 0' },
-        b: { label: 'Équation B', latex: '(x + 4)(x - 1) = 12' },
+        a: { label: 'Équation A', latex: '4 \\times B = 0' },
+        b: { label: 'Équation B', latex: '4 \\times B = 12' },
         note: '',
         inPlace: true,
-        highlight: { a: toks('(x + 4)(x − 1) = ', hl('0')), b: toks('(x + 4)(x − 1) = ', hl('12')) },
-        after: ['Dans A, un facteur vaut 0.', 'Dans B, on ne peut rien dire d’un facteur seul.'],
+        highlight: { a: toks('4 × B = ', hl('0')), b: toks('4 × B = ', hl('12')) },
+        after: ['Dans A, un facteur vaut 0 : c’est B.', 'Dans B, aucun facteur n’est forcément nul : 4 × 3 = 12.'],
       },
     },
   ),
@@ -281,8 +281,8 @@ const parts: LessonPart[] = [
   lecon(
     small(mk(1, 1, 3, 1, -7, 'max'), '(x + 3)(x − 7) = 0', 'Quelles sont les solutions ?', [
       ['−3 et 7', 'Oui : x + 3 = 0 donne −3, et x − 7 = 0 donne 7.'],
-      ['3 et −7', 'Ce sont les contraires : x + 3 = 0 donne x = −3, pas 3.'],
-      ['3 et 7', 'x + 3 = 0 donne x = −3 : le signe change.'],
+      ['3 et −7', 'Pour x + 3 = 0, on retire 3 : x = −3, pas 3. Pour x − 7 = 0, on ajoute 7 : x = 7, pas −7.'],
+      ['3 et 7', 'Pour x + 3 = 0, on retire 3 : x = −3, pas 3. L’autre valeur est juste : x − 7 = 0 donne x = 7.'],
     ], 0),
   ),
   texted(exemple({ ...(solutionsQ(exGuide) as Extract<Question, { kind: 'solutions' }>), guided: true as const }), {
@@ -317,7 +317,7 @@ export const equationsProduitNul: CourseDef = {
   memo: {
     rule: RULE,
     ruleBullets: [
-      'Un produit est nul si l’un de ses facteurs est nul.',
+      'Si un produit vaut 0, l’un de ses facteurs vaut 0.',
       'Je mets chaque facteur égal à 0 et je cherche x.',
       'Chaque facteur donne une solution : j’écris les deux.',
     ],
