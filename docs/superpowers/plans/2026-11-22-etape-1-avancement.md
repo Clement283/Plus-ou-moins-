@@ -202,3 +202,8 @@ Voir la liste « minor (deferred) » relevée par les relectures : applyEvent en
 - Décision de Clément : les parcours automatiques (`e2e/parcours.spec.ts`, 4 profils) ne sont plus lancés dans l'audit d'un cours (skill `plus-ou-moins-tester-un-cours-avec-des-eleves`) : ils tournent sur GitHub à chaque pull request. À retravailler : les tests automatiques de GitHub (parcours et autres e2e).
 - Constat du premier audit du cours 3 : les parcours sont verts même quand des élèves IA trouvent de vrais défauts (clavier de saisie sans parenthèses, alors que le cours écrit « ÷ (−3) »). Ils prouvent que le cours ne casse pas, pas qu'il est bon. Piste : un parcours qui tape les lignes comme le cours les écrit, parenthèses comprises.
 - Le skill d'audit ne pilote plus les parcours : le designer et le game designer lisent les captures et `messages.md`.
+
+## Bouton « Écouter » retiré, mots de l'intervalle (2026-12-04)
+- Décision de Clément : le bouton « Écouter » (lecture de tout l'écran à voix haute) ne servait pas ; retiré des écrans de leçon et de la fiche mémo. `ListenButton.tsx` et `listen/speak.ts` restent dans le code (test `apps/web/test/listen.test.tsx`).
+- **À faire plus tard** : un petit bouton de prononciation sur certains mots d'un cours (par exemple −∞ « moins l'infini »), à partir de `listen/speak.ts`. Maquette avant de coder.
+- Moteur, question `intervalle` : l'indice et les messages disent « borne incluse / exclue » et « crochet tourné vers elle / à l'opposé » (plus « comprise », « ouvert », « s'en éloigne »), pour parler comme les cours (audit de la v5 du cours 7).

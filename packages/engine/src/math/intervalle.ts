@@ -134,12 +134,12 @@ export function judgeInterval(expected: Interval, input: IntervalInput): Interva
 }
 
 export const INTERVAL_ERROR_TEXT: Record<IntervalErrorId, { title: string; message: string }> = {
-  'crochet-infini': { title: 'Contre ∞, le crochet est toujours ouvert.', message: 'On n’atteint jamais l’infini : retourne ce crochet.' },
+  'crochet-infini': { title: 'Contre ∞, le crochet est toujours tourné à l’opposé.', message: '∞ n’est pas un nombre, il est toujours exclu : retourne ce crochet, comme dans ]−∞ , 3] ou [3 , +∞[.' },
   ordre: { title: 'Les bornes sont à l’envers.', message: 'On écrit la plus petite borne à gauche, la plus grande à droite.' },
   cote: { title: 'C’est l’autre côté.', message: 'Regarde le sens de l’inégalité : les valeurs sont-elles plus petites ou plus grandes que la borne ?' },
   crochet: {
     title: 'Regarde le crochet.',
-    message: 'Si la borne est comprise (≤ ou ≥), le crochet est tourné vers elle. Si elle est exclue (< ou >), il s’en éloigne.',
+    message: 'Borne incluse (≤ ou ≥) : le crochet est tourné vers elle, comme [3. Borne exclue (< ou >) : il est tourné à l’opposé, comme ]3.',
   },
   'signe-borne': { title: 'Regarde le signe de la borne.', message: 'C’est le même nombre, mais pas du même signe.' },
   borne: { title: 'La borne n’est pas la bonne.', message: 'Relis l’inégalité : la borne est le nombre qui est dedans.' },

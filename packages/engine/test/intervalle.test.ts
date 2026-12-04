@@ -67,7 +67,7 @@ describe('question « intervalle »', () => {
     expect(checkAnswer(course, q, a)).toMatchObject({ correct: true, helped: false, expected: ']−∞ , 3[' });
     const bad = checkAnswer(course, q, { ...a, interval: iv('[', '−∞', '3', '[') });
     expect(bad).toMatchObject({ correct: false, errorType: 'crochet-infini' });
-    expect(bad.message).toContain('toujours ouvert');
+    expect(bad.message).toContain('toujours tourné à l’opposé');
   });
 
   it('cours 8 : −2x ⩾ 6 donne x ⩽ −3, le sens se retourne', () => {

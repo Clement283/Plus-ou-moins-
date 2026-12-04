@@ -123,47 +123,13 @@ test.describe('Demander à Clément', () => {
 });
 
 test.describe('Écouter', () => {
-  const listen = (page: Page) => page.getByRole('button', { name: 'Écouter cet écran à voix haute' });
-
-  test('avec la synthèse vocale : lit l’écran en français, se coupe quand on quitte l’écran', async ({ page }) => {
-    await page.addInitScript(() => {
-      const w = window as unknown as { __spoken: { text: string; lang: string }[]; __cancels: number };
-      w.__spoken = [];
-      w.__cancels = 0;
-      Object.defineProperty(window, 'speechSynthesis', {
-        configurable: true,
-        value: {
-          speak: (u: SpeechSynthesisUtterance) => w.__spoken.push({ text: u.text, lang: u.lang }),
-          cancel: () => void w.__cancels++,
-          getVoices: () => [],
-        },
-      });
-    });
+  // Bouton retiré le 2026-12-04 (décision de Clément) : il reviendra comme bouton de prononciation d'un mot.
+  test('pas de bouton « Écouter » sur la fiche mémo', async ({ page }) => {
     const { lou } = accounts();
     await login(page, lou.code);
     await goto(page, '#/cours/c00-bien-ecrire/fiche');
     await expect(page.getByRole('heading', { name: 'Fiche mémo · Cours 0' })).toBeVisible();
-    await listen(page).click();
-    const spoken = await page.evaluate(() => (window as unknown as { __spoken: { text: string; lang: string }[] }).__spoken);
-    expect(spoken).toHaveLength(1);
-    expect(spoken[0]!.lang).toBe('fr-FR');
-    expect(spoken[0]!.text).toContain('Fiche mémo');
-    const before = await page.evaluate(() => (window as unknown as { __cancels: number }).__cancels);
-    await page.getByRole('button', { name: 'Retour' }).click();
-    await expect.poll(() => page.evaluate(() => (window as unknown as { __cancels: number }).__cancels)).toBeGreaterThan(before);
-  });
-
-  test('sans synthèse vocale : le bouton est là et ne plante pas', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: undefined }));
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    const { lou } = accounts();
-    await login(page, lou.code);
-    await goto(page, '#/cours/c00-bien-ecrire/fiche');
-    await expect(listen(page)).toBeVisible();
-    await listen(page).click();
-    await listen(page).click();
-    await expect(page.getByRole('heading', { name: 'Fiche mémo · Cours 0' })).toBeVisible();
-    expect(errors).toEqual([]);
+    await expect(page.getByRole('button', { name: 'Écouter cet écran à voix haute' })).toHaveCount(0);
   });
 });
+

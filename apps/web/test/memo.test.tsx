@@ -57,9 +57,9 @@ describe('écran Fiche mémo', () => {
     expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
   });
-  it('contient le bouton « Écouter » (emplacement ListenButton)', async () => {
+  it('pas de bouton « Écouter » (retiré le 2026-12-04, en attendant un bouton de prononciation par mot)', async () => {
     const src = await import('../src/screens/Memo?raw');
-    expect(src.default).toContain('<ListenButton');
+    expect(src.default).not.toContain('<ListenButton');
   });
 });
 

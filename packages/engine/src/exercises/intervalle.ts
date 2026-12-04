@@ -94,8 +94,8 @@ export function gradeIntervalle(q: IntervalleQuestion, input: IntervalInput, sym
 /** L'indice : la règle des crochets, en une phrase. */
 export const intervalleHint = (q: IntervalleQuestion): string =>
   q.flip
-    ? 'Divise par un négatif : le sens se retourne. Puis : borne comprise (≤ ou ≥), crochet tourné vers elle ; sinon, tourné à l’opposé. Contre ∞, toujours ouvert.'
-    : 'Borne comprise (≤ ou ≥) : le crochet est tourné vers elle. Borne exclue (< ou >) : il s’en éloigne. Contre ∞, toujours ouvert.';
+    ? 'Divise par un négatif : le sens se retourne. Puis : borne incluse (≤ ou ≥), crochet tourné vers elle ; borne exclue (< ou >), tourné à l’opposé. Contre ∞, toujours tourné à l’opposé.'
+    : 'Borne incluse (≤ ou ≥) : le crochet est tourné vers elle. Borne exclue (< ou >) : il est tourné à l’opposé. Contre ∞, toujours tourné à l’opposé.';
 
 /** Le résultat attendu, en LaTeX, pour la correction. */
 export const intervalleExpectedLatex = (q: IntervalleQuestion): string => `S = ${intervalLatex(q.expected)}`;

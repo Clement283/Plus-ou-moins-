@@ -4,7 +4,6 @@ import {
   type Activity, type ActivityItem, type ActivityKind, type ActivityState, type Answer, type CurrentStep, type Feedback, type NewEvent, type Outcome, type PartTexts, type Question, type Rng,
 } from '@pom/engine';
 import { AskClement } from '../components/AskClement';
-import { ListenButton } from '../components/ListenButton';
 import { Etapes } from '../components/Etapes';
 import { AutresFacons } from '../components/Autres';
 import { FeedbackPanel } from '../components/Feedback';
@@ -210,13 +209,9 @@ export function ActivityScreen({ kind, items, chip, record, confirmQuit, onEnd, 
   );
 
   const pos: ChipPosition = { n: Math.min(results.length + (answered ? 0 : 1), total), total };
-  const bodyRef = useRef<HTMLElement | null>(null);
-  const lessonScreen =
-    view.step.type === 'explication' || ['lecon', 'exemple', 'decouverte'].includes(view.step.item.activity);
   const frame = (body: ReactNode) => (
-    <main ref={bodyRef} className="app-body app-body--grow" data-screen="activite" style={{ padding: 0, gap: 0 }}>
+    <main className="app-body app-body--grow" data-screen="activite" style={{ padding: 0, gap: 0 }}>
       {bar}
-      {lessonScreen && <ListenButton rootRef={bodyRef} />}
       {body}
       {dialog}
     </main>

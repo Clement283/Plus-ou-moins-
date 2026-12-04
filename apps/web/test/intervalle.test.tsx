@@ -42,7 +42,7 @@ describe('« Écrire un intervalle »', () => {
     t.key('+∞');
     t.valider(); // [3 , +∞] : crochet de droite fermé
     expect(t.calls[0]![1]).toMatchObject({ correct: false, errorType: 'crochet-infini' });
-    expect(t.calls[0]![1].message).toContain('toujours ouvert');
+    expect(t.calls[0]![1].message).toContain('toujours tourné à l’opposé');
   });
 
   it('un indice marque « avec aide »', () => {

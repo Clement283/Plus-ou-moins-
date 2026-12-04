@@ -1,7 +1,5 @@
-import { useRef } from 'react';
 import { getCourse } from '@pom/engine';
 import { Bold } from '../components/Bold';
-import { ListenButton } from '../components/ListenButton';
 import { go } from '../router';
 import { AppBar } from '../ui/AppBar';
 
@@ -10,7 +8,6 @@ import { AppBar } from '../ui/AppBar';
  * Un écran de leçon : les couleurs y sont permises. Aucun réseau : tout vient du moteur.
  */
 export default function Memo({ courseId }: { courseId: string }) {
-  const bodyRef = useRef<HTMLElement>(null);
   let course: ReturnType<typeof getCourse> | null = null;
   try {
     course = getCourse(courseId);
@@ -21,8 +18,8 @@ export default function Memo({ courseId }: { courseId: string }) {
   const back = () => go('#/cours');
   return (
     <>
-      <AppBar onClose={back} closeLabel="Fermer" trailing={<ListenButton rootRef={bodyRef} />} />
-      <main className="app-body" data-screen="fiche" ref={bodyRef}>
+      <AppBar onClose={back} closeLabel="Fermer" />
+      <main className="app-body" data-screen="fiche">
         {memo && course ? (
           <>
             <h1 className="t-h3">{`Fiche mémo · Cours ${course.order}`}</h1>
