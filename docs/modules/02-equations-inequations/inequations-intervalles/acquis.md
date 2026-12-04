@@ -1,12 +1,12 @@
 # Acquis — Écrire un ensemble de solutions en intervalle
 
 ## Je sais faire
-- Je lis x < 3 comme « x est plus petit que 3 » et x ≥ 2 comme « x est plus grand ou égal à 2 ».
+- Je lis x < 4 comme « x est plus petit que 4 » et x ≥ 6 comme « x est plus grand ou égal à 6 ».
 - J'écris l'ensemble des solutions d'une inégalité avec un intervalle : deux bornes entre crochets, la plus petite à gauche.
-- Je trouve la borne infinie : les valeurs vont vers la gauche, c'est −∞ ; vers la droite, +∞. x < 3 donne ]−∞ , 3[ ; x > 3 donne ]3 , +∞[.
+- Je trouve la borne infinie : les valeurs vont vers la gauche, c'est −∞ ; vers la droite, +∞. x < 4 donne ]−∞ , 4[ ; x > 4 donne ]4 , +∞[.
 - Je choisis le crochet de la borne : ≤ ou ≥, la borne est comprise, crochet fermé ([2 , +∞[) ; < ou >, elle est exclue, crochet ouvert (]2 , +∞[).
 - Contre ∞, le crochet est toujours ouvert : x ≤ 5 donne ]−∞ , 5].
-- Je garde le signe de la borne : x > −2 donne ]−2 , +∞[.
+- Je garde le signe de la borne : x ≤ −4 donne ]−∞ , −4].
 - Je lis un intervalle comme une inégalité : [−1 , +∞[ est x ≥ −1.
 
 ## Mots nouveaux

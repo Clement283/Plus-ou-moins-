@@ -1,6 +1,6 @@
 # Prérequis — Résoudre ax + b = c
 
-*Repris exercice par exercice : leçon, exemple guidé (−3x + 4 = −11) et exercices de fin (niveau 1 : nombre devant x de ±2 à ±5, nombre seul de ±1 à ±9, x de ±1 à ±9, membre de droite jamais 0 ; niveaux 2 et 3 : jusqu'à ±12, ±30, ±15).*
+*Repris exercice par exercice : leçon, exemple guidé (−5x − 3 = 12) et exercices de fin (niveau 1 : nombre devant x de ±2 à ±5, nombre seul de ±1 à ±9, x de ±1 à ±9, membre de droite jamais 0 ; niveaux 2 et 3 : jusqu'à ±12, ±30, ±15).*
 
 - Ce que je fais d'un côté, je le fais de l'autre ; retirer ou ajouter le nombre seul des deux côtés, opération contraire : x + 3 = 7 donne x + 3 − 3 = 7 − 3 — *Équations › Retirer ou ajouter le même nombre des deux côtés*
 - Calculer un membre qui passe sous zéro : 4 − 9 = −5 — *Équations › Retirer ou ajouter le même nombre des deux côtés*

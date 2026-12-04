@@ -135,15 +135,15 @@ const REGLE2 = '**Sous la valeur du haut, on écrit 0. Sous la valeur du bas, on
 const REGLE3 = '**La valeur interdite est toujours exclue : crochet ouvert, même avec ≤ ou ≥. Les 0 du haut sont gardés.**';
 
 const guess = choix(
-  mk(1, { a: 1, b: 1 }, { a: 1, b: -2 }),
-  'Pour x = 2, peut-on calculer (x + 1) ÷ (x − 2) ?',
+  mk(1, { a: 1, b: 3 }, { a: 1, b: -4 }),
+  'Pour x = 4, peut-on calculer (x + 3) ÷ (x − 4) ?',
   options3(
-    ['Oui : 3 ÷ 0 = 0', '3 ÷ 0 n’a aucun résultat : diviser par 0 est impossible.'],
-    ['Oui : 3 ÷ 0 = 3', '3 ÷ 0 n’a aucun résultat : diviser par 0 est impossible.'],
-    ['Non, on diviserait par 0', 'Oui : x − 2 vaut 0 pour x = 2, et on ne divise jamais par 0.'],
+    ['Oui : 7 ÷ 0 = 0', '7 ÷ 0 n’a aucun résultat : diviser par 0 est impossible.'],
+    ['Non, on diviserait par 0', 'Oui : x − 4 vaut 0 pour x = 4, et on ne divise jamais par 0.'],
+    ['Oui : 7 ÷ 0 = 7', '7 ÷ 0 n’a aucun résultat : diviser par 0 est impossible.'],
   ),
-  2,
-  '(x + 1) \\div (x - 2)',
+  1,
+  '(x + 3) \\div (x - 4)',
 );
 
 /** Une scène en lignes d'écriture, avec le tableau de signes (`upTo`, `rows` : jusqu'où il est dessiné ; `ghost` : colonnes qui conviennent) et S en intervalles. */
@@ -166,114 +166,114 @@ const piece = (lo: number | null, hi: number | null, loClosed: boolean, hiClosed
 });
 
 const lignes: EtapeStep[] = [
-  step('Le bas x − 2 vaut 0 quand x = 2. Le quotient n’existe pas.', {
-    scene: linesScene(['(x + 1) ÷ (', hl('x − 2'), ')'], ['x − 2 = 0 : x = 2']),
+  step('Le bas x − 4 vaut 0 quand x = 4. Le quotient n’existe pas.', {
+    scene: linesScene(['(x + 3) ÷ (', hl('x − 4'), ')'], ['x − 4 = 0 : x = 4']),
   }),
-  step('Pour x = 2, le bas vaut 0 : on dit que 2 est une valeur [ ? ].', {
-    scene: linesScene(['(x + 1) ÷ (x − 2)'], ['x − 2 = 0 : x = 2']),
-    after: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'valeurs' }, [['x = ', hl('2'), ' : valeur interdite']]),
-    action: trouOf('Pour x = 2, le bas vaut 0 : on dit que 2 est une valeur [ ? ].', ['permise', 'interdite'], 1, {
-      0: 'En 2, le quotient n’existe pas : cette valeur est interdite.',
+  step('Pour x = 4, le bas vaut 0 : on dit que 4 est une valeur [ ? ].', {
+    scene: linesScene(['(x + 3) ÷ (x − 4)'], ['x − 4 = 0 : x = 4']),
+    after: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'valeurs' }, [['x = ', hl('4'), ' : valeur interdite']]),
+    action: trouOf('Pour x = 4, le bas vaut 0 : on dit que 4 est une valeur [ ? ].', ['interdite', 'permise'], 0, {
+      1: 'En 4, le quotient n’existe pas : cette valeur est interdite.',
     }),
   }),
   step(undefined, {
-    scene: tab({ factors: [F(2, -4), F(1, 3)], upTo: 'lignes' }, [['(2x − 4) ÷ (x + 3)'], ['haut : 2x − 4 = 0 pour x = 2'], ['bas : x + 3 = 0 pour x = −3, interdit']]),
+    scene: tab({ factors: [F(2, -6), F(1, 4)], upTo: 'lignes' }, [['(2x − 6) ÷ (x + 4)'], ['haut : 2x − 6 = 0 pour x = 3'], ['bas : x + 4 = 0 pour x = −4, interdit']]),
     rule: { n: 1, text: REGLE1 },
   }),
 ];
 
 const signes: EtapeStep[] = [
   step('Le tableau se remplit comme celui d’un produit.', {
-    scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', rows: 2 }, [['(x + 1) ÷ (x − 2)']]),
+    scene: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes', rows: 2 }, [['(x + 3) ÷ (x − 4)']]),
   }),
-  step('Sous la valeur interdite 2, on écrit une double barre ‖ : le quotient n’existe pas.', {
-    scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', rows: 2 }, [['(x + 1) ÷ (x − 2)']]),
+  step('Sous la valeur interdite 4, on écrit une double barre ‖ : le quotient n’existe pas.', {
+    scene: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes', rows: 2 }, [['(x + 3) ÷ (x − 4)']]),
   }),
-  step('Sous −1, le haut vaut 0 : on écrit [ ? ].', {
-    scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', rows: 2 }, [['(x + 1) ÷ (x − 2)']]),
-    after: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes' }, [['Sous −1, on écrit ', hl('0')]]),
-    action: trouOf('Sous −1, le haut vaut 0 : on écrit [ ? ].', ['0', '‖'], 0, {
-      1: 'La double barre va sous la valeur du bas. Ici le haut vaut 0, donc le quotient vaut 0.',
+  step('Sous −3, le haut vaut 0 : on écrit [ ? ].', {
+    scene: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes', rows: 2 }, [['(x + 3) ÷ (x − 4)']]),
+    after: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes' }, [['Sous −3, on écrit ', hl('0')]]),
+    action: trouOf('Sous −3, le haut vaut 0 : on écrit [ ? ].', ['‖', '0'], 1, {
+      0: 'La double barre va sous la valeur du bas. Ici le haut vaut 0, donc le quotient vaut 0.',
     }),
   }),
   step(undefined, {
-    scene: tab({ factors: [F(-1, 1), F(1, 3)], upTo: 'signes' }, [['(−x + 1) ÷ (x + 3)']]),
+    scene: tab({ factors: [F(-1, 2), F(1, 1)], upTo: 'signes' }, [['(−x + 2) ÷ (x + 1)']]),
     rule: { n: 2, text: REGLE2 },
   }),
 ];
 
 const lecture: EtapeStep[] = [
   step('On garde les colonnes + et 0, mais jamais la double barre.', {
-    scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [['(x + 1) ÷ (x − 2) ≥ 0 : on garde ', hl('+ et 0')]]),
+    scene: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes', ghost: '>=' }, [['(x + 3) ÷ (x − 4) ≥ 0 : on garde ', hl('+ et 0')]]),
   }),
-  step('En 2, la valeur est interdite : le crochet de 2 est [ ? ], même avec ≥.', {
-    scene: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [['(x + 1) ÷ (x − 2) ≥ 0']]),
-    after: tab({ factors: [F(1, 1), F(1, -2)], upTo: 'signes', ghost: '>=' }, [[']−∞ , −1] ∪ ]', hl('2'), ' , +∞[']], [piece(null, -1, false, true), piece(2, null, false, false)]),
-    action: trouOf('En 2, la valeur est interdite : le crochet de 2 est [ ? ], même avec ≥.', ['fermé', 'ouvert'], 1, {
-      0: 'Le quotient n’existe pas en 2 : 2 ne peut pas être une solution, donc le crochet est ouvert.',
+  step('En 4, la valeur est interdite : le crochet de 4 est [ ? ], même avec ≥.', {
+    scene: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes', ghost: '>=' }, [['(x + 3) ÷ (x − 4) ≥ 0']]),
+    after: tab({ factors: [F(1, 3), F(1, -4)], upTo: 'signes', ghost: '>=' }, [[']−∞ , −3] ∪ ]', hl('4'), ' , +∞[']], [piece(null, -3, false, true), piece(4, null, false, false)]),
+    action: trouOf('En 4, la valeur est interdite : le crochet de 4 est [ ? ], même avec ≥.', ['ouvert', 'fermé'], 0, {
+      1: 'Le quotient n’existe pas en 4 : 4 ne peut pas être une solution, donc le crochet est ouvert.',
     }),
   }),
   step(undefined, {
-    scene: tab({ factors: [F(-1, 1), F(1, 3)], upTo: 'signes', ghost: '<=' }, [['(−x + 1) ÷ (x + 3) ≤ 0 : on garde ', hl('− et 0')], [']−∞ , −3[ ∪ [1 , +∞[']], [piece(null, -3, false, false), piece(1, null, true, false)]),
+    scene: tab({ factors: [F(-1, 2), F(1, 1)], upTo: 'signes', ghost: '<=' }, [['(−x + 2) ÷ (x + 1) ≤ 0 : on garde ', hl('− et 0')], [']−∞ , −1[ ∪ [2 , +∞[']], [piece(null, -1, false, false), piece(2, null, true, false)]),
     rule: { n: 3, text: REGLE3 },
   }),
 ];
 
-const exGuide = mk(1, { a: 2, b: -6 }, { a: 1, b: 1 }); // (2x − 6) ÷ (x + 1), haut en 3, valeur interdite −1
+const exGuide = mk(1, { a: -1, b: 6 }, { a: 2, b: 4 }); // (−x + 6) ÷ (2x + 4), haut en 6, valeur interdite −2
 
 const parts: LessonPart[] = [
   texted(decouverte(guess), {
     title: 'Diviser par zéro',
-    intro: ['Un quotient est une division : le haut est divisé par le bas.', 'Ici, le haut est x + 1 et le bas est x − 2.'],
+    intro: ['Un quotient est une division : le haut est divisé par le bas.', 'Ici, le haut est x + 3 et le bas est x − 4.'],
     mention: NOT_COUNTED_GUESS,
   }),
   etapes(RULE_1.label, lignes),
   etapes(RULE_2.label, signes),
   lecon(
-    small(mk(1, { a: 1, b: -3 }, { a: 1, b: 2 }), '\\frac{x - 3}{x + 2}', 'Sous −2, la valeur du bas, que met-on dans la ligne du quotient ?', [
-      ['0', '0 se met sous la valeur du haut, ici 3. Sous la valeur du bas, le quotient n’existe pas.'],
-      ['+', 'Le quotient n’existe pas en −2 : il n’a pas de signe, on met la double barre.'],
-      ['La double barre ‖', 'Oui : le bas vaut 0 en −2, le quotient n’existe pas.'],
-    ], 2),
+    small(mk(1, { a: 1, b: -5 }, { a: 1, b: 3 }), '\\frac{x - 5}{x + 3}', 'Sous −3, la valeur du bas, que met-on dans la ligne du quotient ?', [
+      ['La double barre ‖', 'Oui : le bas vaut 0 en −3, le quotient n’existe pas.'],
+      ['0', '0 se met sous la valeur du haut, ici 5. Sous la valeur du bas, le quotient n’existe pas.'],
+      ['+', 'Le quotient n’existe pas en −3 : il n’a pas de signe, on met la double barre.'],
+    ], 0),
   ),
   etapes('Lire S', lecture),
   lecon(
-    small(mk(1, { a: 1, b: -3 }, { a: 1, b: 2 }), '\\frac{x - 3}{x + 2} \\leqslant 0', 'Le tableau donne + ‖ − 0 + : la barre est en −2 et le 0 en 3. Quel est S ?', [
-      [']−2 , 3]', 'Oui : −2 est interdit (crochet ouvert) et le 0 en 3 est gardé (crochet fermé).'],
-      ['[−2 , 3]', '−2 est la valeur interdite : son crochet est ouvert.'],
-      [']−2 , 3[', 'Avec ≤, le 0 du haut est gardé : en 3 le crochet est fermé.'],
-    ], 0),
+    small(mk(1, { a: 1, b: -5 }, { a: 1, b: 3 }), '\\frac{x - 5}{x + 3} \\leqslant 0', 'Le tableau donne + ‖ − 0 + : la barre est en −3 et le 0 en 5. Quel est S ?', [
+      ['[−3 , 5]', '−3 est la valeur interdite : son crochet est ouvert.'],
+      [']−3 , 5]', 'Oui : −3 est interdit (crochet ouvert) et le 0 en 5 est gardé (crochet fermé).'],
+      [']−3 , 5[', 'Avec ≤, le 0 du haut est gardé : en 5 le crochet est fermé.'],
+    ], 1),
   ),
   texted(
     decouverte(
       choix(
-        mk(1, { a: 1, b: 1 }, { a: 1, b: -2 }),
-        'Dans laquelle des deux inéquations le nombre 2 est-il une solution ?',
+        mk(1, { a: 1, b: 3 }, { a: 1, b: -4 }),
+        'Dans laquelle des deux inéquations le nombre 4 est-il une solution ?',
         options3(
-          ['Dans B, le quotient', 'En 2, le quotient n’existe pas : 2 ne peut pas être une solution.'],
-          ['Dans A, le produit', 'Oui : en 2, le produit vaut 0, et 0 ≥ 0 est vrai.'],
-          ['Dans les deux', 'Dans B, on diviserait par 0 : 2 est exclu.'],
+          ['Dans B, le quotient', 'En 4, le quotient n’existe pas : 4 ne peut pas être une solution.'],
+          ['Dans les deux', 'Dans B, on diviserait par 0 : 4 est exclu.'],
+          ['Dans A, le produit', 'Oui : en 4, le produit vaut 0, et 0 ≥ 0 est vrai.'],
         ),
-        1,
+        2,
       ),
     ),
     {
       title: 'Comparer deux cas',
-      intro: ['Même tableau de signes, mais regarde la valeur 2.'],
+      intro: ['Même tableau de signes, mais regarde la valeur 4.'],
       mention: NOT_COUNTED_UNDERSTAND,
       compare: {
-        a: { label: 'Inéquation A', latex: '(x + 1)(x - 2) \\geqslant 0' },
-        b: { label: 'Inéquation B', latex: '\\frac{x + 1}{x - 2} \\geqslant 0' },
+        a: { label: 'Inéquation A', latex: '(x + 3)(x - 4) \\geqslant 0' },
+        b: { label: 'Inéquation B', latex: '\\frac{x + 3}{x - 4} \\geqslant 0' },
         note: '',
         inPlace: true,
-        highlight: { a: toks('(x + 1)', hl('(x − 2)'), ' ≥ 0'), b: toks('(x + 1) ÷ ', hl('(x − 2)'), ' ≥ 0') },
-        after: ['Dans A, en 2 le produit vaut 0 : S finit par [2 , +∞[.', 'Dans B, en 2 le quotient n’existe pas : S finit par ]2 , +∞[.'],
+        highlight: { a: toks('(x + 3)', hl('(x − 4)'), ' ≥ 0'), b: toks('(x + 3) ÷ ', hl('(x − 4)'), ' ≥ 0') },
+        after: ['Dans A, en 4 le produit vaut 0 : S finit par [4 , +∞[.', 'Dans B, en 4 le quotient n’existe pas : S finit par ]4 , +∞[.'],
       },
     },
   ),
   texted(exemple({ ...tableauOf(exGuide), guided: true as const }), {
     title: 'On le fait ensemble',
-    subtitle: 'Construis le tableau de signes de (2x − 6) ÷ (x + 1). À chaque étape, une aide te dit quoi faire.',
+    subtitle: 'Construis le tableau de signes de (−x + 6) ÷ (2x + 4). À chaque étape, une aide te dit quoi faire.',
   }),
   annonceFin(),
 ];
