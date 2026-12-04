@@ -84,6 +84,10 @@ function LineKeypad({ inequality, onKey, onDelete, onSubmit, canSubmit }: { ineq
   );
   return (
     <div className="keypad keypad--line" aria-label="Clavier de la ligne">
+      {/* Le signe du milieu (= < > ⩽ ⩾) ne sert qu'une fois par ligne : il a sa propre rangée, au-dessus des chiffres. */}
+      <div className="keypad__rel" style={{ gridTemplateColumns: `repeat(${rel.length}, 1fr)` }}>
+        {rel.map((k) => key(k, true, 'key--rel'))}
+      </div>
       {['7', '8', '9'].map((k) => key(k, false))}
       {key('x', false)}
       {del}
@@ -94,22 +98,9 @@ function LineKeypad({ inequality, onKey, onDelete, onSubmit, canSubmit }: { ineq
       {key('×', true)}
       {key('÷', true)}
       {key('0', false)}
-      {/* équation : 0, ( ), puis = (deux colonnes), « Valider » prend toute la largeur dessous ;
-          inéquation : 0 < > ⩽ ⩾ remplit la rangée, puis ( ) et « Valider » (trois colonnes) */}
-      {inequality ? (
-        <>
-          {rel.map((k) => key(k, true))}
-          {key('(', true)}
-          {key(')', true)}
-        </>
-      ) : (
-        <>
-          {key('(', true)}
-          {key(')', true)}
-          {key('=', true, 'key--span2')}
-        </>
-      )}
-      <button className={`key key--submit ${inequality ? 'key--span3' : 'key--full'}`} type="button" disabled={!canSubmit} onClick={() => canSubmit && onSubmit()}>
+      {key('(', true)}
+      {key(')', true)}
+      <button className="key key--submit key--span2" type="button" disabled={!canSubmit} onClick={() => canSubmit && onSubmit()}>
         Valider
       </button>
     </div>
