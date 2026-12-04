@@ -1,5 +1,6 @@
 // Lire une ligne tapée par l'élève : « 2x+3=7 », « −x + 4 ⩾ 2x », « x = −3 ».
 // Le clavier de l'appli n'a que : chiffres, x, +, −, × (3×x se lit 3x), ÷ (une fraction : 12/3, 3x/3, −6/−2), =, <, >, ⩽, ⩾ (et l'espace, ignoré).
+// Les parenthèses autour d'un entier signé sont acceptées : « −3x ÷ (−3) = 12 ÷ (−3) » se lit comme « −3x ÷ −3 = 12 ÷ −3 ».
 import { type Equation, type Member, type Relation, cst, xt } from './equation';
 
 export type ParseError =
@@ -63,7 +64,9 @@ export function parseEquation(text: string): ParseResult {
     .replace(/[−–]/g, '-')
     .replace(/X/g, 'x')
     .replace(/÷/g, '/')
-    .replace(/[*·]/g, '×');
+    .replace(/[*·]/g, '×')
+    // « ÷ (−3) », « × (−3) » : les parenthèses autour d'un entier signé sont lues comme « ÷ −3 ».
+    .replace(/\((-?\d+)\)/g, '$1');
   if (s === '') return { ok: false, error: 'vide' };
   const rels = s.match(/<=|>=|[=<>⩽⩾≤≥]/g) ?? [];
   if (rels.length === 0) return { ok: false, error: 'sans-signe' };

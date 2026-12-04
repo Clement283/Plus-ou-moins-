@@ -192,6 +192,7 @@ export type StepErrorId =
   | 'sens-change-a-tort'
   | 'soustraire-coef'
   | 'signe-perdu-division'
+  | 'signe-division' // x = −b/a au lieu de b/a, avec a positif
   | 'sens-non-change';
 
 const tryEq = (f: () => Equation): Equation | null => {
@@ -221,6 +222,8 @@ export function wrongNext(prev: Equation): { id: StepErrorId; eq: Equation }[] {
   if (b - a !== 0) out.push({ id: 'soustraire-coef', eq: { left: [xt(1)], right: [cst(b - a)], rel: prev.rel } });
   if (a < 0 && b % a === 0 && b !== 0)
     out.push({ id: 'signe-perdu-division', eq: { left: [xt(1)], right: [cst(b / -a)], rel: flipRel(prev.rel) } });
+  if (a > 0 && b % a === 0 && b !== 0)
+    out.push({ id: 'signe-division', eq: { left: [xt(1)], right: [cst(-b / a)], rel: prev.rel } });
   if (ineq && a < 0) out.push({ id: 'sens-non-change', eq: tryEq(() => ({ ...applyOp(prev, op), rel: prev.rel })) });
   return out.filter((w): w is { id: StepErrorId; eq: Equation } => w.eq !== null && !equivalent(w.eq, prev));
 }

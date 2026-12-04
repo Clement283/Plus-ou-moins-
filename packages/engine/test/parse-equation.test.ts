@@ -20,6 +20,18 @@ describe('parseEquation', () => {
     expect(ok('x ≤ 2').rel).toBe('<=');
     expect(ok('x>=2').rel).toBe('>=');
   });
+  it('reads parentheses around a signed integer, as the course writes them', () => {
+    expect(ok('−3x ÷ (−3) = 12 ÷ (−3)')).toEqual(ok('−3x ÷ −3 = 12 ÷ −3'));
+    expect(ok('x = (−4)')).toEqual(ok('x = −4'));
+    expect(parseEquation('(2x) = 4')).toEqual({ ok: false, error: 'mal-ecrit' });
+  });
+
+  it('names a sign error when dividing by a positive number', () => {
+    const prev = equation([xt(5)], [cst(-15)], '=');
+    expect(judgeLine(prev, ok('x = 3')).errorId).toBe('signe-division');
+    expect(judgeLine(prev, ok('x = −3')).correct).toBe(true);
+  });
+
   it('reads × between a number and x, or two numbers', () => {
     expect(equationLatex(ok('3×x+4=−5'))).toBe('3x + 4 = -5');
     expect(equationLatex(ok('x×3=−6'))).toBe('3x = -6');

@@ -12,7 +12,7 @@ import {
 } from './lineaire';
 
 const ID = 'equations-resoudre-premier-degre';
-const RULE = "Pour résoudre une équation comme 2x + 3 = 7, j'enlève d'abord le nombre seul des deux côtés, puis je divise les deux membres par le nombre devant x.";
+const RULE = "Pour résoudre une équation comme 2x + 3 = 7, j'annule d'abord le nombre seul des deux côtés, puis je divise les deux membres par le nombre devant x.";
 
 // ——— Générateur : ax + b = c, x entier non nul, c jamais 0 ; le niveau agrandit a, b et x ———
 type Range = [number, number];
@@ -60,7 +60,7 @@ const steps = (ex: Exercise): string => {
 };
 
 // ——— Erreurs reconnues ———
-const R1 = "D'abord, enlever le nombre seul";
+const R1 = "D'abord, annuler le nombre seul";
 const R2 = 'Ensuite, diviser par le nombre devant x';
 const R3 = 'Vérifier en remplaçant';
 const RULES: Record<string, NonNullable<ErrorDef['rule']>> = {
@@ -115,7 +115,7 @@ const errors: ErrorDef[] = buildErrors(
       text: (ex) => {
         const { a, b, c } = paramsOf(ex);
         const same = c - b < 0 === a < 0;
-        return `Une fois le nombre seul enlevé, on divise ${sgn(c - b)} par ${paren(a)} : ${same ? 'les deux nombres ont le même signe, donc x est positif' : 'les signes sont contraires, donc x est négatif'}. Le bon résultat est x = ${sgn(xOf(ex))}.`;
+        return `Une fois le nombre seul annulé, on divise ${sgn(c - b)} par ${paren(a)} : ${same ? 'les deux nombres ont le même signe, donc x est positif' : 'les signes sont contraires, donc x est négatif'}. Le bon résultat est x = ${sgn(xOf(ex))}.`;
       },
       draw: (level, rng) => redraw(() => generate(level, rng), (ex) => paramsOf(ex).a < 0 || paramsOf(ex).c - paramsOf(ex).b < 0),
       sample: (ex) => -xOf(ex),
@@ -131,7 +131,7 @@ function feedbackText(q: Question, o: Outcome): string | null {
   if (o.unfinished || o.errorFamily === 'ecriture' || o.correct) return null;
   if (q.kind === 'trou' && q.promptLatex !== 'x = \\square') {
     const { a, b, c } = paramsOf(q.ex);
-    // la case « ax = ▢ » : le membre de droite après avoir enlevé b
+    // la case « ax = ▢ » : le membre de droite après avoir annulé b
     if (q.promptLatex !== `${a}x = \\square`) return null;
     return `Il faut ${removeInf(b)} des deux côtés. À droite : ${sgn(c)} ${b > 0 ? '−' : '+'} ${Math.abs(b)} = ${sgn(c - b)}.`;
   }
@@ -142,7 +142,7 @@ function feedbackText(q: Question, o: Outcome): string | null {
 }
 
 // ——— Leçon : 8 écrans avant l'annonce de la fin (déroulé guidé), réécrite le 2026-12-03 avec d'autres cas ———
-const REGLE1 = '**Je commence par enlever le nombre seul, des deux côtés.**';
+const REGLE1 = '**Je commence par annuler le nombre seul, des deux côtés : + 2 se retire, − 4 s’ajoute.**';
 const REGLE2 = '**Ensuite, je divise les deux membres par le nombre devant x, avec son signe.**';
 const REGLE3 = '**Je vérifie : je remplace x par ma réponse dans l’équation de départ. Je dois retrouver le membre de droite.**';
 
@@ -164,15 +164,15 @@ const idee: EtapeStep[] = [
   step('Dans 3x + 2 = 11, le 2 est **seul** : il n’est pas devant x. On l’appelle **le nombre seul**.', {
     scene: linesScene(['3x ', hl('+ 2'), ' = 11']),
   }),
-  step('On enlève d’abord le nombre seul. Comme sur une balance, on le fait **des deux côtés**.', {
+  step('On annule d’abord le nombre seul. Si on divisait d’abord, il faudrait aussi diviser le + 2 : ça se complique. Comme sur une balance, on le fait **des deux côtés**.', {
     scene: linesScene(['3x + 2 = 11']),
     after: linesScene(['3x + 2 = 11'], [hl('3x + 2 − 2 = 11 − 2')]),
-    action: trouOf('On enlève le 2 [ ? ].', ['des deux côtés', 'à gauche seulement', 'à droite seulement'], 0, {
+    action: trouOf('On retire le 2 [ ? ].', ['des deux côtés', 'à gauche seulement', 'à droite seulement'], 0, {
       1: 'À gauche seulement, la balance penche. Ce qu’on fait d’un côté, on le fait de l’autre.',
       2: 'À droite seulement, la balance penche. Ce qu’on fait d’un côté, on le fait de l’autre.',
     }),
   }),
-  step(`Rappel du cours « Soustraire ». Si le membre de droite est négatif : ${M}3 − 5 = ${M}3 + (${M}5) = ${M}8.`, {
+  step(`Pour annuler + 5, on retire 5 des deux côtés. À droite, ${M}3 − 5 = ${M}8 : on part de ${M}3 et on recule de 5.`, {
     scene: linesScene([`2x + 5 = ${M}3`], [`2x + 5 − 5 = ${M}3 − 5`], ['2x = ', hl(`${M}8`)]),
   }),
   step(undefined, {
@@ -202,9 +202,12 @@ const regle2: EtapeStep[] = [
     scene: linesScene(['5x = 35']),
     after: linesScene(['5x = 35'], [hl('5x ÷ 5 = 35 ÷ 5')]),
     action: trouOf('5x = 35 : on divise les deux membres par [ ? ].', ['1', '5', '35'], 1, {
-      0: '1 est le nombre qu’on a déjà enlevé. On divise par le nombre devant x : dans 5x, c’est 5.',
+      0: '1 est le nombre qu’on a déjà annulé. On divise par le nombre devant x : dans 5x, c’est 5.',
       2: '35 est le nombre de droite. On divise par le nombre devant x : dans 5x, c’est 5.',
     }),
+  }),
+  step(`Même chose avec un nombre négatif devant x : ${M}2x = 6. On divise par ${M}2, avec son signe. Les signes sont contraires, donc x est négatif.`, {
+    scene: linesScene([`${M}2x = 6`], [`${M}2x ÷ (${M}2) = 6 ÷ (${M}2)`], [`x = ${M}3`]),
   }),
   step(undefined, {
     scene: linesScene(['5x + 1 = 36'], ['5x = 35'], ['5x ÷ 5 = 35 ÷ 5'], ['x = 7']),
@@ -242,9 +245,9 @@ const parts: LessonPart[] = [
   etapes(R1, idee),
   lecon(
     small(eq4(4, 1, 3), '4x + 1 = 13', 'Dans 4x + 1 = 13, que fait-on en premier, des deux côtés ?', [
-      ['On divise par 4', 'Si on divise par 4, il faut aussi diviser le + 1 : ça se complique. On enlève d’abord le nombre seul.'],
-      ['On retire 4', '4 est devant x : il multiplie x, il ne s’enlève pas. On enlève le nombre seul, 1, puis on divise par 4.'],
-      ['On retire 1', 'Oui : on enlève d’abord le nombre seul, 1. À droite : 13 − 1 = 12.'],
+      ['On divise par 4', 'Si on divise par 4, il faut aussi diviser le + 1 : ça se complique. On annule d’abord le nombre seul.'],
+      ['On retire 4', '4 est devant x : il multiplie x, il ne s’enlève pas. On annule le nombre seul, 1, puis on divise par 4.'],
+      ['On retire 1', 'Oui : on annule d’abord le nombre seul, 1. À droite : 13 − 1 = 12.'],
     ], 2),
   ),
   texted(decouverte(compareQ), {
@@ -302,7 +305,7 @@ export const equationsResoudrePremierDegre: CourseDef = {
   memo: {
     rule: RULE,
     ruleBullets: [
-      "J'enlève le nombre seul des deux côtés.",
+      "J'annule le nombre seul des deux côtés.",
       'Je divise les deux membres par le nombre devant x, avec son signe.',
       'Je vérifie en remplaçant x dans l’équation de départ.',
     ],
@@ -312,7 +315,7 @@ export const equationsResoudrePremierDegre: CourseDef = {
     ],
     mistake: {
       wrong: '2x + 3 = 7, donc 2x = 7 + 3 = 10',
-      why: 'Pour **enlever 3**, on fait 7 − 3 à droite, pas 7 + 3 : on fait la même opération des deux côtés.',
+      why: 'Pour **annuler + 3**, on retire 3 : on fait 7 − 3 à droite, pas 7 + 3 : on fait la même opération des deux côtés.',
     },
     tip: 'Une opération par ligne : d’abord le nombre seul, ensuite la division, puis la vérification.',
   },

@@ -35,6 +35,10 @@ export const STEP_ERROR_TEXT: Record<StepErrorId, { title: string; message: stri
     message: 'Le nombre devant x multiplie : on divise les deux membres par ce nombre.',
   },
   'signe-perdu-division': { title: 'Le signe s’est perdu.', message: 'Tu divises par un nombre négatif : le résultat change de signe.' },
+  'signe-division': {
+    title: 'Regarde le signe du résultat.',
+    message: 'Même signe : le résultat est positif. Signes contraires : le résultat est négatif.',
+  },
   'sens-non-change': { title: 'Le sens doit changer.', message: 'Tu as divisé par un nombre négatif : < devient >, ⩽ devient ⩾.' },
 };
 
@@ -48,7 +52,7 @@ const PARSE_TEXT: Record<ParseError, string> = {
 
 const UNKNOWN = {
   title: 'Cette ligne n’a plus les mêmes solutions.',
-  message: 'Reprends la ligne d’avant : ce que tu fais à un membre, fais-le à l’autre.',
+  message: 'Reprends la ligne d’avant : refais le calcul de chaque côté, en vérifiant chaque signe.',
 };
 
 export type LineResult =
